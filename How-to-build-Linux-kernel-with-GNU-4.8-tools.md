@@ -52,13 +52,22 @@ Configure and build kernel image. For hardware platforms:
     $ make ARCH=arc defconfig
     $ make ARCH=arc
 
-For nSIM Virtual Platform use nsimosci_defconfig and update .config file for a correct ramfs path:
+For nSIM Virtual Platform use nsimosci_defconfig and update .config file for a correct ramfs path. Since platform doesn't use DHCP it is required to set IP address manually in ramfs:
 
     $ cd $SRC_ROOT/linux
     $ make ARCH=arc nsimosci_defconfig
     $ sed -i -e 's|CONFIG_INITRAMFS_SOURCE=".*"|CONFIG_INITRAMFS_SOURCE="../arc_initramfs/"|' .config
+    $ sed -i ../arc_initramfs/etc/init.d/rcS \
+          -e '/\/sbin\/udhcpc eth0/ d' \
+          -e '/Bringing up eth0/ a \
+          ifconfig eth0 192.168.218.2 netmask 255.255.255.0'
     $ make ARCH=arc
 
 `vmlinux` kernel image is ready.
 
 Please note, that default configuration for ARC Linux is not a run-on-everything configuration. Many critical hardware parameters like cache characteristics, RAM size, etc are hardcoded into kernel configuration and need to be edited to match target hardware. Also peripheral devices may need additional drivers.
+
+Notes on Kernel for Virtual Platform in Headless Mode
+------------------------------------------------------
+
+Default configuration for nSIM Virtual Platform contains drivers for Pixel Graphics Unit, PS/2-like input and UART16550 terminal. None of drivers will with Platform built in headless mode. In kernel configuration disable `INPUT_KEYBOARD`, `INPUT_MOUSE`, `SERIAL_8250` and framebuffer devices `FB`.
