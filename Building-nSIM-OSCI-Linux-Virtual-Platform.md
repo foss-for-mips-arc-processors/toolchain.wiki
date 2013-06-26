@@ -17,7 +17,7 @@ Environment:
 
 * In its default configuration platform creates xterm windows, so it requires to be started from GUI. If you from terminal interface, then build platform in *headless mode*.
 * Ethernet implementation 
-* Ethernet implementation requires networking capabilities to be set for Platform binary. Setting those capabilities requires `sudo` access on host system. You can use Platform without `sudo` but without Ethernet. Capabilities can be set only on *local* file system, they can not be set on NFS. For full experience you need to have `sudo` access and local file system on host machine.
+* Ethernet implementation requires networking capabilities to be set for Platform binary. Setting those capabilities requires `sudo` access on host system. You can use Platform without `sudo` but without Ethernet. Capabilities can be set only on *local* file system, they can not be set on NFS. For full experience you need to have `sudo` access and run platform from local file system.
 
 Following document refers to $NSIM_HOME as path to nSIM installation. It is recommended to set this as an environment variable.
 
