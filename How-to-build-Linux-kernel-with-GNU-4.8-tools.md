@@ -43,6 +43,9 @@ Get Busybox, configure it, build and install. By default uClibc toolchain has IP
     $ make
     $ make install
 
+Building Kernel
+---------------
+
 Configure and build kernel image. For hardware platforms:
 
     $ cd $SRC_ROOT/linux
