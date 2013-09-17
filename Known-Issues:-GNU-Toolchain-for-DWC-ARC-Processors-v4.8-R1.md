@@ -1,4 +1,3 @@
-
 ### 9000639612: GCC with option -gdwarf-2 still generates some info in DWARF-4
 
 #### Description: 
