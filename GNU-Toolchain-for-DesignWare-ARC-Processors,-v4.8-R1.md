@@ -1,4 +1,3 @@
-
 ### Build instructions:
 
 1. [How to build the GNU 4.8 Toolchain](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/blob/arc_4_8-toolchain-dev/README.md)
