@@ -78,3 +78,4 @@ Execution should stop at function `exit()`, invoked with argument `3`.
 
 * Communication between OpenOCD and hardware target is slow in some situations. To avoid possible communication issues between GDB and OpenOCD it is recommended to set remote timeout to around 10-15 seconds (default is 2). That also means that loading application into target could take noticeable amount of time, depending on size of application.
 * Out of the box it is impossible to perform any input/output operations, like printf, scanf, file IO, etc. Calling any of those function in application will result in a hang (unhandled system call to be exact). It is possible to use UART for text console I/O operations, consult EM Starter Kit documentation and examples for details.
+* Baremetal applications has nowhere to exit, and default implementation of function `exit()` is a infinite loop. To catch exit from application you should set breakpoint at function `exit()` like in the example. 
