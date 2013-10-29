@@ -14,6 +14,11 @@ EM4 template has ICCM starting at 0x100 and DCCM at 0x80000000. Linker script an
     $ arc-elf-gcc -mEM -Wl,-Tem4.lds -nostartfiles crt0.s test.c
 
 
+## EM4_16CR
+
+GNU tools for ARC do not support cores with reduced register set.
+
+
 ## EM6
 
 EM6 template has ICCM starting at 0x100 address and 256 MiB RAM starting at 0x10000000. It is assumed that both code and data segments are mapped to RAM and ICCM is not used. Linker script and custom start up file can be downloaded this Gist <https://gist.github.com/anthony-kolesov/7214970>. To compile applciation use following command:
