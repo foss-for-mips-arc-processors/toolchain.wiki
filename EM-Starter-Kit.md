@@ -3,7 +3,7 @@
 This document describes how to use GNU tools for ARC with EM Starter Kit.
 
 
-# Compiling applications for different templates
+# Building application
 
 Different core templates in EM Starter Kit use different memory maps, and custom linker scripts are required to compile applications that work properly on those templates.
 
