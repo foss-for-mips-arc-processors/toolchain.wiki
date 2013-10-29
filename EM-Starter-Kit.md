@@ -2,6 +2,25 @@
 
 This document describes how to use GNU tools for ARC with EM Starter Kit.
 
+
+# Compiling applications for different templates
+
+Different core templates in EM Starter Kit use different memory maps, and custom linker scripts are required to compile applications that work properly on those templates.
+
+## EM4
+
+EM4 template has ICCM starting at 0x100 and DCCM at 0x80000000. Linker script and custom crt0.s file can be downloaded from Gist: <https://gist.github.com/anthony-kolesov/7214970>. To compile applciation use following command:
+
+    $ arc-elf-gcc -mEM -Wl,-Tem4.lds -nostartfiles crt0.s test.c
+
+
+## EM6
+
+EM6 template has ICCM starting at 0x100 address and 256 MiB RAM starting at 0x10000000. It is assumed that both code and data segments are mapped to RAM and ICCM is not used. Linker script and custom start up file can be downloaded this Gist <https://gist.github.com/anthony-kolesov/7214970>. To compile applciation use following command:
+
+    $ arc-elf-gcc -mEM -Wl,-Tem6.lds -nostartfiles crt0.s test.c
+
+
 # Prerequisites
 
 ## Windows
