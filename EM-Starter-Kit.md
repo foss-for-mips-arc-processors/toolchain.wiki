@@ -73,16 +73,16 @@ int main(void) {
 }
 ```
 
-Compile it:
+Compile it (refer to "Building application" section for details):
 
-    $ arc-elf32-gcc -mEM  -g -o simple.elf simple.c
+    $ arc-elf-gcc -mEM -Wl,-Tem4.lds -nostartfiles crt0.s simple.c
 
 Run GDB, connect to target and run it:
 
     $ arc-elf32-gdb --quiet simple.elf
     # connect
     (gdb) target remote :3333
-    # Increase timeout, because OpenOCD can be slow at a times
+    # Increase timeout, because OpenOCD sometimes can be slow
     (gdb) set remotetimeout 15
     # load application into target
     (gdb) load
@@ -93,13 +93,14 @@ Run GDB, connect to target and run it:
     (gdb) step
     (gdb) next
     # Go to end of the application
-    (gdb) break exit
+    (gdb) break _exit_halt
     (gdb) continue
+    (gdb) info reg r0 
 
-Execution should stop at function `exit()`, invoked with argument `3`.
+Execution should stop at function `_exit_halt()`. Value of register `r0` should be `3`.
 
 # Known Issues and Limitations
 
 * Communication between OpenOCD and hardware target is slow in some situations. To avoid possible communication issues between GDB and OpenOCD it is recommended to set remote timeout to around 10-15 seconds (default is 2). That also means that loading application into target could take noticeable amount of time, depending on size of application.
 * Out of the box it is impossible to perform any input/output operations, like printf, scanf, file IO, etc. Calling any of those function in application will result in a hang (unhandled system call to be exact). It is possible to use UART for text console I/O operations, consult EM Starter Kit documentation and examples for details.
-* Baremetal applications has nowhere to exit, and default implementation of function `exit()` is a infinite loop. To catch exit from application you should set breakpoint at function `exit()` like in the example. 
+* Baremetal applications has nowhere to exit, and default implementation of exit is an infinite loop. To catch exit from application you should set breakpoint at function `_exit_halt()` like in the example. Note that `_exit_halt()` is defined in `crt0.s`.
