@@ -1,5 +1,3 @@
-> This is a draft document, it is not complete and may describe features that may not yet exist.
-
 This document describes how to use GNU tools for ARC with EM Starter Kit.
 
 
