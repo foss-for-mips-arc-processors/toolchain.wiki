@@ -99,8 +99,44 @@ Run GDB, connect to target and run it:
 
 Execution should stop at function `_exit_halt()`. Value of register `r0` should be `3`.
 
+
 # Known Issues and Limitations
 
 * Communication between OpenOCD and hardware target is slow in some situations. To avoid possible communication issues between GDB and OpenOCD it is recommended to set remote timeout to around 10-15 seconds (default is 2). That also means that loading application into target could take noticeable amount of time, depending on size of application.
 * Out of the box it is impossible to perform any input/output operations, like printf, scanf, file IO, etc. Calling any of those function in application will result in a hang (unhandled system call to be exact). It is possible to use UART for text console I/O operations, consult EM Starter Kit documentation and examples for details.
 * Baremetal applications has nowhere to exit, and default implementation of exit is an infinite loop. To catch exit from application you should set breakpoint at function `_exit_halt()` like in the example. Note that `_exit_halt()` is defined in `crt0.s`.
+
+
+# Big-endian Targets Support
+
+Both OpenOCD and GDB support big-endian applications and target. No special
+build of those applications is required to support big-endian, however other
+parts of toolchain must be build for big-endian. Refer to toolchain readme for
+details on building big-endian toolchain.
+
+EM Starter Kit doesn't have built-in big-endian configuration, however it is
+possible to program its FPGA with big-endian image. Consult EM Starter Kit
+databook for details on FPGA programming. Following steps assume that your FPGA
+system (either EM Starter Kit, or another) is already flashed with big-endian
+image.
+
+Build target application:
+
+    $ arceb-elf-gcc -mEM -Wl,-Tem4.lds -nostartfiles crt0.s simple.c
+
+Edit OpenOCD configuration script (EM Starter Kit is assumed):
+
+<pre><code>--- snps_starter_kit_arc-em.cfg 2013-11-13 17:03:21.556183900 +0400
++++ snps_starter_kit_arc-em_eb.cfg      2013-11-13 17:03:17.858983900 +0400
+@@ -36,7 +36,7 @@
+ echo "Using dbgbase = [format 0x%x $_dbgbase]"
+
+ target create $_TARGETNAME arc32 -chain-position $_TARGETNAME \
+-  -coreid 0 -dbgbase $_dbgbase -endian little
++  -coreid 0 -dbgbase $_dbgbase -endian big
+
+ # SRAM: 56KiB at 0x4030.0000
+ $_TARGETNAME configure -work-area-phys 0x00000000 \</code></pre>
+
+Subsequent steps are same as for littl-endian targets. Note that there is no
+real difference between arc-elf32-gdb and arceb-elf32-gdb GDB executables.
