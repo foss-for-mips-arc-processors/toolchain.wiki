@@ -12,39 +12,6 @@ Start gdbserver with full path to target program, for example "gdbserver :10000 
 ***
 
 
-### 9000639612: GCC with option -gdwarf-2 still generates some info in DWARF-4
-
-#### Description: 
-GCC 4.8 now generates debug information in DWARF-4 format by default.  Use of option ``-gdwarf-2`` will force gcc to generate debug information in DWARF-2 format.  This is required for example in order to debug gcc compiled code with the MetaWare debugger.     In some case, ARC users may find some section are still in DW4 format and can not be interpreted by downstream tools like objdump.  
-
-Example:   
-
-    $ arc-elf32-gcc -gdwarf-2 -mARC700 hello.c
-    $ arc-elf32-gcc --version
-    arc-elf32-gcc (ARCompact elf32 toolchain (built 20130620)) 4.8.0
-    Copyright (C) 2013 Free Software Foundation, Inc.
-    This is free software; see the source for copying conditions.  There is NO
-    warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
-    
-    $ arc-elf32-objdump -g -G a.out >/dev/null
-    arc-elf32-objdump: Warning: CU at offset 93 contains corrupt or unsupported version number: 4.
-    arc-elf32-objdump: Warning: CU at offset 985 contains corrupt or unsupported version number: 4.
-    ....... Skipping similiar lines .......
-    arc-elf32-objdump: Warning: CU at offset ba12 contains corrupt or unsupported version number: 4.
-    arc-elf32-objdump: Warning: CU at offset c3ba contains corrupt or unsupported version number: 4.
-    arc-elf32-objdump: Warning: There are 16642 unused bytes at the end of section .debug_loc
-    arc-elf32-objdump: Error: No range lists in .debug_info section!
-
-#### Workaround: 
-This problem only occurs after linking, and is seen when the library being linked in is built with 4.8 debug information(i.e. DWARF-4).
-
-Users needing to work in a purely DWARF-2 environment need to build the library with DWARF-2 debug information as well. The build-all.sh argument `--target-cflags` can be used to achieve this.    
-
-
-
-***
-
-
 ### ARS0102823: linker coalescing elf segments with -z max-page-size=16384
 #### Description: 
 Dynamically linked ARC Linux user applications may fail for kernels configured for a page size of 16K (default is 8K)  Enabling 16k page size support in the ARC GNU toolchain requires the elf loadable segments (program segments) to be mapped at 16k boundary (the current alignment is 4k) which causes the kernel to fail when loading the main executable (in both static and dynamically linked scenarios). 
