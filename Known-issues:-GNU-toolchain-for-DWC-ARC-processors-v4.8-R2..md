@@ -8,26 +8,37 @@ There are no negative effects from these messages and debugging works fine.
 #### Workaround: 
 Start gdbserver with full path to target program, for example "gdbserver :10000 /usr/bin/hello".  
 
+***
+
+### 9000629566: Unresolvable relocation in uClibc toolchain with option –fPIE
+#### Description: 
+The `–fPIE` option is not yet supported in the uclibc port for ARC GNU and use of the option may result in seg faults.
+
+#### Workaround: 
+Don’t use `–fPIE`.
 
 ***
 
-
-### ARS0102823: linker coalescing elf segments with -z max-page-size=16384
+### 9000628297: libgcc is linked even when -nostdlib is specified
 #### Description: 
-Dynamically linked ARC Linux user applications may fail for kernels configured for a page size of 16K (default is 8K)  Enabling 16k page size support in the ARC GNU toolchain requires the elf loadable segments (program segments) to be mapped at 16k boundary (the current alignment is 4k) which causes the kernel to fail when loading the main executable (in both static and dynamically linked scenarios). 
+According to [gcc.gnu.org/onlinedocs/gcc/Link-Options.html](gcc.gnu.org/onlinedocs/gcc/Link-Options.html), `-nostdlib` should not link libgcc but previous releases of ARC GNU toolchain linked libgcc regardless under this option.    The ARC GNU toolchain supported option `–reallynostdlib` for `–nostdlib` behavior. 
+In ARC GNU 4.8 the `–reallynostdlib` has been deprecated and the toolchain implements standard `–nostdlib` behavior, meaning libgcc is not linked under `–nostdlib`. 
 
 #### Workaround: 
-The work-around is to use linker option `-Wl,-z,max-page-size=16384`    
-
-
+The GCC documentation explicitly mentions that users usually still need libgcc when wanting to avoid other standard libraries.  The recommendation is for users to  specify `–lgcc` as well when specifying `–nostdlib` to avoid any problems.     
+    
+ 
 ***
 
-### 9000496174: Option -fno-omit-frame-pointer broken
+### 9000599571: Getting SIG32 while remotely debugging apps with pthreads
 #### Description: 
-Turning on the use of the frame pointer via the `–fno-omit-frame-pointer` option can result in crashes.  
+Under certain debugging conditions, the gdb client program can be halted due to signals (SIG32, SIG33) received from libpthreads that can’t be handled by gdb since libraries are stripped of symbols. 
 
 #### Workaround: 
-The work-around is to enable `-fomit-frame-pointer`.    
+These signals are not harmful and may be ignored.  Add the following commands to `.gdbinit` file to ignore these signals: 
+
+    handle SIG32 noprint nostop pass 
+    handle SIG33 noprint nostop pass    
 
 
 ***
@@ -53,36 +64,22 @@ If `.gdbinit` is placed in the current folder as a workaround, the `target sim` 
 
 ***
 
-### 9000599571: Getting SIG32 while remotely debugging apps with pthreads
+### 9000496174: Option -fno-omit-frame-pointer broken
 #### Description: 
-Under certain debugging conditions, the gdb client program can be halted due to signals (SIG32, SIG33) received from libpthreads that can’t be handled by gdb since libraries are stripped of symbols. 
+Turning on the use of the frame pointer via the `–fno-omit-frame-pointer` option can result in crashes.  
 
 #### Workaround: 
-These signals are not harmful and may be ignored.  Add the following commands to `.gdbinit` file to ignore these signals: 
-
-    handle SIG32 noprint nostop pass 
-    handle SIG33 noprint nostop pass    
-
+The work-around is to enable `-fomit-frame-pointer`.    
 
 ***
 
-### 9000628297: libgcc is linked even when -nostdlib is specified
+
+### ARS0102823: linker coalescing elf segments with -z max-page-size=16384
 #### Description: 
-According to [gcc.gnu.org/onlinedocs/gcc/Link-Options.html](gcc.gnu.org/onlinedocs/gcc/Link-Options.html), `-nostdlib` should not link libgcc but previous releases of ARC GNU toolchain linked libgcc regardless under this option.    The ARC GNU toolchain supported option `–reallynostdlib` for `–nostdlib` behavior. 
-In ARC GNU 4.8 the `–reallynostdlib` has been deprecated and the toolchain implements standard `–nostdlib` behavior, meaning libgcc is not linked under `–nostdlib`. 
+Dynamically linked ARC Linux user applications may fail for kernels configured for a page size of 16K (default is 8K)  Enabling 16k page size support in the ARC GNU toolchain requires the elf loadable segments (program segments) to be mapped at 16k boundary (the current alignment is 4k) which causes the kernel to fail when loading the main executable (in both static and dynamically linked scenarios). 
 
 #### Workaround: 
-The GCC documentation explicitly mentions that users usually still need libgcc when wanting to avoid other standard libraries.  The recommendation is for users to  specify `–lgcc` as well when specifying `–nostdlib` to avoid any problems.     
+The work-around is to use linker option `-Wl,-z,max-page-size=16384`    
 
-
-***
-
-### 9000629566: Unresolvable relocation in uClibc toolchain with option –fPIE
-#### Description: 
-The `–fPIE` option is not yet supported in the uclibc port for ARC GNU and use of the option may result in seg faults.
-
-#### Workaround: 
-Don’t use `–fPIE`.    
- 
 
 ***
