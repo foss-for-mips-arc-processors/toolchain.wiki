@@ -13,7 +13,38 @@ You can run Linux kernel for ARC on following target systems:
 
 Preparing ramfs
 ---------------
+There are two ways to prepare a ramfs:
+* using Buildroot
+* manually
 
+### Prepare a ramfs using Buildroot
+[Buildroot](http://buildroot.org) is an open source project that simplifies the process of building a toolchain, cross-compiling various packages and combining those into a file system image.
+
+Essentially, Buildroot itself is 'just' a set of Makefiles. The packages are downloaded by these Makefiles and are not included in Buildroot itself.
+
+To get started, a Buildroot git repository needs to be cloned. There are two choices:
+* Upstream Buildroot
+* Buildroot on [foss-for-synopsys-dwc-arc-processors github](https://github.com/foss-for-synopsys-dwc-arc-processors/buildroot): this is where the latest ARC-specific patches live until they are accepted upstream. 
+
+To clone, use one of the following two commands:
+
+    $ git clone git://github.com/foss-for-synopsys-dwc-arc-processors/buildroot.git
+    $ git clone git://git.busybox.net/buildroot
+
+To configure Buildroot for DesignWare ARC processors, type the following commands:
+
+    $ cd buildroot
+    $ make menuconfig
+
+This will bring up a kernel-style menuconfig interface. The only change that is essential to make is to select the right Target Architecture (e.g. ARC little endian). After that (and saving the configuration changes!), the final step is just:
+
+    $ make
+
+You will find the root file system in output/images/rootfs.tar.gz. For inclusion in your kernel (as initramfs) you may want to enable the option 'BR2_TARGET_ROOTFS_CPIO'. This creates a .cpio, which can be read directly by the kernel build system.
+
+For a more extensive explanation of Buildroot, please go to [this white paper](http://www.synopsys.com/Company/Publications/DWTB/Pages/dwtb-arc-processors-2013Q3.aspx) or to the [Buildroot website](http://buildroot.org).
+
+### Prepare a ramfs manually
 Download default ramfs archive from our [repository](https://github.com/foss-for-synopsys-dwc-arc-processors/arc_initramfs_archives) and update it.
 
     $ wget https://github.com/foss-for-synopsys-dwc-arc-processors/arc_initramfs_archives/blob/master/arc_initramfs_10_2012_dyn_dev.tgz?raw=true
