@@ -1,13 +1,3 @@
-### 9000638746: Digilent HS2 Cable not supported with openOCD 
-
-#### Description: 
-GCC's link time optimization feature in 4.8 has not yet been ported to ARC.  
-
-#### Workaround: 
-Do not compile with -flto options. 
-
-***
-
 ### 9000631432: GCC 4.8 link time optimizations (lto) not supported for ARC
 
 #### Description: 
