@@ -22,13 +22,8 @@ There are two ways to prepare a ramfs:
 
 Essentially, Buildroot itself is 'just' a set of Makefiles. The packages are downloaded by these Makefiles and are not included in Buildroot itself.
 
-To get started, a Buildroot git repository needs to be cloned. There are two choices:
-* Upstream Buildroot
-* Buildroot on [foss-for-synopsys-dwc-arc-processors github](https://github.com/foss-for-synopsys-dwc-arc-processors/buildroot): this is where the latest ARC-specific patches live until they are accepted upstream. 
+To get started, a Buildroot git repository needs to be cloned:
 
-To clone, use one of the following two commands:
-
-    $ git clone git://github.com/foss-for-synopsys-dwc-arc-processors/buildroot.git
     $ git clone git://git.busybox.net/buildroot
 
 To configure Buildroot for DesignWare ARC processors, type the following commands:
@@ -44,7 +39,9 @@ You will find the root file system in output/images/rootfs.tar.gz. For inclusion
 
 For a more extensive explanation of Buildroot, please go to [this white paper](http://www.synopsys.com/Company/Publications/DWTB/Pages/dwtb-arc-processors-2013Q3.aspx) or to the [Buildroot website](http://buildroot.org).
 
-### Prepare a ramfs manually
+The latest ARC specific patches are posted on the [foss-for-synopsys-dwc-arc-processors github site](https://github.com/foss-for-synopsys-dwc-arc-processors/buildroot). Alternatively this repository can be used. 
+
+### Prepare a ramfs manually (advanced users!)
 Download default ramfs archive from our [repository](https://github.com/foss-for-synopsys-dwc-arc-processors/arc_initramfs_archives) and update it.
 
     $ wget https://github.com/foss-for-synopsys-dwc-arc-processors/arc_initramfs_archives/blob/master/arc_initramfs_10_2012_dyn_dev.tgz?raw=true
