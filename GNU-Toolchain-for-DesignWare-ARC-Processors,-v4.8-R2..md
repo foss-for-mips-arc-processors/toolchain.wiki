@@ -6,4 +6,4 @@
 1. [How to use the GNU 4.8-R2 Toolchain with EM Starter Kit] (https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/EM-Starter-Kit)
 1. [How to build nSIM OSCI Linux Virtual Platform](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/Building-nSIM-OSCI-Linux-Virtual-Platform)   
 
-### [Known Issues](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/Known-Issues:-GNU-Toolchain-for-DWC-ARC-Processors-v4.8-R2)
+### [Known Issues](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/Known-issues:-GNU-toolchain-for-DWC-ARC-processors-v4.8-R2.)
