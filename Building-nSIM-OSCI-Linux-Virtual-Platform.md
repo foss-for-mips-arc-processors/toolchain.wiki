@@ -31,10 +31,13 @@ Build and install SystemC:
     $ tar xzf systemc-2.3.0.tgz
     $ mkdir systemc-2.3.0/BUILD
     $ pushd systemc-2.3.0/BUILD
+    $ mkdir -p /path/to/systemc-install
     $ ../configure --prefix=/path/to/systemc-install
     $ make
     $ make install
     $ popd
+
+**Note.** SystemC does not create the install directory for you, which is why we create it _before_ configuring.
 
 The same for SCML (use `make install`, `make` will not work):
 
