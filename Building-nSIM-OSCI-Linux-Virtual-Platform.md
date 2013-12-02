@@ -24,7 +24,7 @@ Following document refers to $NSIM_HOME as path to nSIM installation. It is reco
 Building SystemC and SCML libraries
 -----------------------------------
 
-Create directories where you will install SystemC and SCML before building them.
+**Note.** You need to create directories where you will install SystemC and SCML before building them, which is why we use `mkdir` in the instructions below.
 
 Build and install SystemC:
 
@@ -37,13 +37,12 @@ Build and install SystemC:
     $ make install
     $ popd
 
-**Note.** SystemC does not create the install directory for you, which is why we create it _before_ configuring.
-
 The same for SCML (use `make install`, `make` will not work):
 
     $ tar xzf scml-2.1.3.tgz
     $ mkdir scml-2.1.3/BUILD
     $ pushd scml-2.1.3/BUILD
+    $ mkdir -p /path/to/scml-install
     $ ../configure --prefix=/path/to/scml-install --with-systemc=/path/to/systemc-install CPPFLAGS='-fpermissive'
     $ make install
     $ popd
