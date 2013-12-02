@@ -56,7 +56,7 @@ Source `$NSIM_HOME/systemc/scripts/setup.sh`. This setup environment for the Pla
 Building the Platform
 ---------------------
 
-Change dir to Platform directory.
+Change dir to Platform directory. This is the location of the SystemC Linux VP example - typically in `$NSIM_HOME/systemc/examples/Linux_VP`
 
 Update reference to TLM directory in Makefile, because for some reasons TLM which goes with SystemC uses another directory structure than the one which is shipped separatly: 
 
