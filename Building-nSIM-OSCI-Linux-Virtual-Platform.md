@@ -71,9 +71,13 @@ Build platform:
 
     $ make
 
+If you have a particularly picky compiler you may need to add `EXTRA_CXXFLAGS=-fpermissive`.
+
 Or if you want to build Platform in *headless* mode then:
 
     $ make EXTRA_CXXFLAGS=-DHEADLESS_MODE
+
+Again you may need to add `-fpermissive` for some compilers.
 
 If you are going to use Ethernet, then set capabilities:
 
