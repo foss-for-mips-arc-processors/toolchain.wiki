@@ -35,7 +35,7 @@ After that Buildroot must be configured. There are multiliple ways to do that, t
     BR2_PACKAGE_HOST_GDB=y
     BR2_LINUX_KERNEL=y
     BR2_PACKAGE_GDB=y
-    BR2_TARGET_ROOTFS_CPIO=y
+    BR2_TARGET_ROOTFS_INITRAMFS=y
     # BR2_TARGET_ROOTFS_TAR is not set' > defconfig
 
 This configuration file will tell Buildroot to create a little-endian ARC tool chain and build a Linux kernel image using latest stable release from [https://www.kernel.org]. To use latest development version from ARC Linux Git repository on GitHub, append following lines to `defconfig` file:
