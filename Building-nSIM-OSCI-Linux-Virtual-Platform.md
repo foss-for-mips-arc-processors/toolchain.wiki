@@ -18,11 +18,6 @@ Environment:
 * In its default configuration platform creates xterm windows, so it requires to be started from GUI. If you from terminal interface, then build platform in *headless mode*.
 * Ethernet implementation 
 * Ethernet implementation requires networking capabilities to be set for Platform binary. Setting those capabilities requires `sudo` access on host system. You can use Platform without `sudo` but without Ethernet. Capabilities can be set only on *local* file system, they can not be set on NFS. For full experience you need to have `sudo` access and run platform from local file system.
-Or it is possible to set special capabilities to built executable like this:
-```bash
-sudo setcap cap_net_admin,cap_net_bind_service=pe sc_top
-```
-With these capabilities set model (sc_top) could be executed by normal user still Ethernet connection will be available.
 
 Following document refers to $NSIM_HOME as path to nSIM installation. It is recommended to set this as an environment variable.
 
@@ -86,7 +81,7 @@ Again you may need to add `-fpermissive` for some compilers.
 
 If you are going to use Ethernet, then set capabilities:
 
-    $ sudo /usr/sbin/setcap cap_net_admin,cap_net_bind_service=pe ./sc_top
+    $ sudo setcap cap_net_admin,cap_net_bind_service=pe ./sc_top
 
 Running the Platform
 --------------------
