@@ -42,7 +42,7 @@ This configuration file will tell Buildroot to create a little-endian ARC tool c
 
     BR2_LINUX_KERNEL_CUSTOM_GIT=y
     BR2_LINUX_KERNEL_CUSTOM_REPO_URL="https://github.com/foss-for-synopsys-dwc-arc-processors/linux.git"
-    BR2_LINUX_KERNEL_CUSTOM_REPO_VERSION="arc-3.11"
+    BR2_LINUX_KERNEL_CUSTOM_REPO_VERSION="arc-3.13"
     BR2_LINUX_KERNEL_DEFCONFIG="nsimosci"
 
 When `defconfig` file is ready, use to configure Buildroot:
@@ -59,7 +59,7 @@ This will bring up a kernel-style menuconfig interface. After that (and saving t
 
 You will find the root file system in `output/images/rootfs.cpio` and kernel image in `output/images/vmlinux`.
 
-If build process will fail, then open kenel configuration file `build/linux-arc-3.11/.config` in your text editor of choise and replace following line:
+If build process will fail, then open kenel configuration file `build/linux-arc-3.13/.config` in your text editor of choise and replace following line:
 
     CONFIG_INITRAMFS_SOURCE="../buildroot/output/images/rootfs.cpio.gz"
 
