@@ -47,6 +47,21 @@ mkdir -p /path/to/scml-install
 make install
 popd
 ```
+
+Please note that **make install** command should be used for scml building and installation at once instead of separate execution of **make** and **make install**.
+
+On attempt to execute **make** after configuration this kind of error messages may appear:
+```bash
+In file included from ../../../src/scml2_testing/memory_element_value_proxy.cc:12:0:
+../../../src/scml2_testing/../scml2_testing/test_memory_element.h:13:19: fatal error: scml2.h: No such file or directory
+ #include <scml2.h>
+                   ^
+compilation terminated.
+In file included from ../../../src/scml2_testing/initiator_socket_proxy_base.cc:11:0:
+../../../src/scml2_testing/../scml2_testing/initiator_socket_proxy_base.h:14:19: fatal error: scml2.h: No such file or directory
+ #include <scml2.h>
+```
+
 Configure nSIM with your newly built libraries. In `$NSIM_HOME/systemc/scripts/config.sh` set `SYSTEMC_HOME` and `SCML_HOME` to the installation paths of respective libraries. Set `TLM_HOME` to the same value as `SYSTEMC_HOME`. Set `MW_HOME` to empty string, set `NSIM_HOME` to the nSIM installation path.
 
 Source `$NSIM_HOME/systemc/scripts/setup.sh`. This setup environment for the Platform.
