@@ -84,16 +84,13 @@ sed -i.bak Makefile -e 's|LINK_OPTION=.*|LINK_OPTION := -Wl,-rpath=$(NSIM_HOME)/
 
 Build platform:
 ```bash
-make
+make EXTRA_CXXFLAGS=-fpermissive
 ```
 
-If you have a particularly picky compiler you may need to add `EXTRA_CXXFLAGS=-fpermissive`.
-
-Or if you want to build Platform in *headless* mode then:
+Or if you want to run Linux without UART and PGU then build Platform in "headless" mode:
 ```bash
-make EXTRA_CXXFLAGS=-DHEADLESS_MODE
+make EXTRA_CXXFLAGS="-fpermissive -DHEADLESS_MODE"
 ```
-Again you may need to add `-fpermissive` for some compilers.
 
 If you are going to use Ethernet, then set capabilities:
 ```bash
