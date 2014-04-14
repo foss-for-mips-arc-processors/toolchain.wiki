@@ -105,6 +105,6 @@ Environment variable `SC_SIGNAL_WRITE_CHECK` must be set to `DISABLE` to run Pla
 ```bash
 SC_SIGNAL_WRITE_CHECK=DISABLE ./sc_top
 ```
-If you've built normal Platform it will open an Xwindow with Linux terminal in it. If Ethernet is configured properly, than on your host system will be created TAP device with IP address 192.168.218.1, Linux on Platform will be available at IP 192.168.218.2. If you've built *headless* system then Ethernet will the only way to communicate with it (use `telnet 192.168.218.2` to access the system).
+If you've built normal Platform it will open an Xwindow with Linux terminal in it. If Ethernet is configured properly, than on your host system will be created TAP device with IP address 192.168.218.1, Linux on Platform will be available at IP 192.168.218.2. If you've built "headless" system then Ethernet will the only way to communicate with it (use `telnet 192.168.218.2` to access the system).
 
-To close system press Ctrl+C in the terminal which runs Platform (`kill -SIGINT` should work to). Command `halt` in Linux on Platform will halt the system, but Platform still will be running.
+To close system press Ctrl+C in the terminal which runs Platform (`kill -SIGINT` should work too). Command `halt` in Linux on Platform will halt the system, but Platform still will be running.
