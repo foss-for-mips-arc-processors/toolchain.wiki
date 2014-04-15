@@ -108,3 +108,24 @@ SC_SIGNAL_WRITE_CHECK=DISABLE ./sc_top
 If you've built normal Platform it will open an Xwindow with Linux terminal in it. If Ethernet is configured properly, than on your host system will be created TAP device with IP address 192.168.218.1, Linux on Platform will be available at IP 192.168.218.2. If you've built "headless" system then Ethernet will the only way to communicate with it (use `telnet 192.168.218.2` to access the system).
 
 To close system press Ctrl+C in the terminal which runs Platform (`kill -SIGINT` should work too). Command `halt` in Linux on Platform will halt the system, but Platform still will be running.
+
+Debugging bare-metal applications via GDB on the Platform
+---------------------------------------------------------
+Make sure GDB server is enabled in the platform configuration file **properties.ini** and port number on which GDB server will accept connections is specified.
+```ini
+[bool]
+top.nsim_1./debugger_config/gdb_server/enabled: true
+...
+[uint]
+top.nsim_1./debugger_config/gdb_server/port: 12345
+```
+
+Now start the platform as usual
+```bash
+SC_SIGNAL_WRITE_CHECK=DISABLE ./sc_top
+```
+
+In a separate terminal window start GDB client and proceed as with normal remote GDB debug session
+```bash
+
+```
