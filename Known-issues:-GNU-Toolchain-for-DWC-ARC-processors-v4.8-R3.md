@@ -1,3 +1,13 @@
+### 9000715071: as crash when length of path to binary exceeds 160 characters
+
+#### Description: 
+If the toolchain is install deep into a directory structure causing the length of the path to the as binary to exceed 160 characters, the executable segfaults
+
+#### Workaround: 
+Make sure the toolchain installation path is less than 160 characters long.
+
+***
+
 ### 9000631432: GCC 4.8 link time optimizations (lto) not supported for ARC
 
 #### Description: 
