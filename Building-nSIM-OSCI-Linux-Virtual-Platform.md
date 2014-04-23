@@ -11,7 +11,7 @@ Software:
 * libSDL development package needs to be installed
 * [SystemC 2.3.0](http://www.accellera.org/downloads/standards/systemc)
 * [SCML 2.1.3](http://www.synopsys.com/cgi-bin/slcw/kits/reg.cgi)
-* nSIM 2013.06
+* nSIM 2013.06 or later
 
 Environment:
 
