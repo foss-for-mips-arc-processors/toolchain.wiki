@@ -129,7 +129,7 @@ SC_SIGNAL_WRITE_CHECK=DISABLE ./sc_top
 In a separate terminal window start GDB client and proceed as with normal remote GDB debug session
 ```
 $ arc-elf32-gdb vmlinux 
-GNU gdb (ARCompact/ARCv2 ISA elf32 toolchain (GCC arc-4.8-R3-rc2)) 7.5.1
+GNU gdb (ARCompact/ARCv2 ISA elf32 toolchain (GCC arc-4.8-R3)) 7.5.1
 Copyright (C) 2012 Free Software Foundation, Inc.
 License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
 This is free software: you are free to change and redistribute it.
