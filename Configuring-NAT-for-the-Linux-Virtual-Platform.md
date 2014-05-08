@@ -24,7 +24,7 @@ Now we will add rules to the /etc/ufw/before.rules file. The default rules only 
     *nat
     :POSTROUTING ACCEPT [0:0]
 
-    # Forward traffic from eth1 through eth0.
+    # Forward traffic from tap0 through eth0.
     -A POSTROUTING -s 192.168.218.0/24 -o eth0 -j MASQUERADE
 
     # don't delete the 'COMMIT' line or these nat table rules won't be processed
