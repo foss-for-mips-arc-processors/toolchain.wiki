@@ -34,7 +34,7 @@ In the above example replace eth0 with the appropriate interface for your networ
 
 Finally, disable and re-enable ufw to apply the changes:
 
-    sudo ufw disable && sudo ufw enable
+    $ sudo ufw disable && sudo ufw enable
 
 
 # Setting up your ARC Linux
@@ -52,4 +52,28 @@ Those are DNS server provided by Google (https://developers.google.com/speed/pub
 
 > It is recommended that you reload UFW configuration before starting SystemC mode
 
+# Configure NFS
 
+It is usually convenient to setup a NFS share between host and target to speed up compile-run-debug cycle.
+
+Install NFS server:
+
+    $ sudo apt-get install nfsd
+
+Edit `/etc/exports`: describe you public folder there. For example:
+
+    /home/arc/snps/pub *(rw,no_subtree_check,anonuid=1000,anongid,all_squash)
+
+Restart NFS server:
+
+    $ sudo service nfs-kernel-server restart
+
+Open required ports in firewall. To make things easier this example will open *all* ports for the hosts in the tap0 network:
+
+    $ sudo ufw allow from 192.168.218.0/24 to 192.168.218.1
+
+Now you can mount your share on the target:
+
+    [ARCLinux]$ mount -t nfs -o nolock,rw 192.168.218.1:/home/arc/snps/pub /mnt
+
+Public share will be mounted to the `/mnt` directory.
