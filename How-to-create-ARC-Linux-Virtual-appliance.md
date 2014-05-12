@@ -5,7 +5,7 @@ This is a manual how to create a Virtual Machine using Virtual Box that would ha
 Specifications
 ==============
 * Use latest available Ubuntu LTS release. Lubuntu is suggested as it has least requirements. Unity-based ubuntu is not a good idea, because it doesn't work fast enough without HW 3D acceleration, which might be a problem on Linux-based servers;
-* Number of cores: 2, RAM 1GiB. Those can be changed when user imports appliance;
+* Number of cores: 2; RAM: 1GiB. Those can be changed when user imports appliance;
 * Login: arc. Password: arc. Ligin automatically. There are not secrets to hide here;
 * Synopsys' files in `~/snps` directory;
 * Virtual platform in the ~/snps/virtual-platform`;
@@ -18,6 +18,7 @@ Specifications
 * Vmlinux images included should already have netoworking parts preconfigured on them for this to work out of the box.
 * Vmlinux should mount NFS share from `~/snps/pub`. Don't forget to create one.
 * Do not set `LM_LICENSE_FILE` to any value. This should be set by the end user.
+* Disable USB 2.0 in the VM settings. It is of no use for us, but it requires user to install VirtualBox Extensions. User can enable this if required.
 
 Verifying
 =========
