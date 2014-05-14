@@ -32,6 +32,11 @@ Compile model:
     $ make clean
     $ make EXTRA_CXXFLAGS="-fpermissive"
 
+By default model for ARC 700 is built. To build model for ARC HS pass following variables to the `make`:
+* ARC 700 model: `make`
+* Single core ARC HS model: `make ARCV2HS=1`
+* Dual Core ARC HS model: `make CONFIG_SMP=1 ARCV2HS=1`
+
 Set required permissions to sc_top:
 
     sudo /sbin/setcap cap_net_admin,cap_net_bind_service=pe ./sc_top
@@ -68,3 +73,14 @@ Start GDB on host:
     (gdb) continue
     (gdb) continue
     (gdb) quit
+
+
+# FAQ
+
+* **Q: I've issued "halt" command to the target. Linux halted, but SystemC model is still running.**
+
+    A: It is a known issue in the current SystemC model: it doesn't exit when CPU was halted. You need too close SystemC model with CTRL+C combinations (or send SIGINT via `kill` command).
+
+* **Q: When SystemC model exits there is an error message about failed assertion.**
+
+    A: It is a known issue, which exibits itself only when exiting from the model, therefore it doesn't have any known real consequences.
