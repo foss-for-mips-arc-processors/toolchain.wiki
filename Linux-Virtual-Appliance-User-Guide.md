@@ -67,13 +67,17 @@ Start gdbserver on target system:
 Start GDB on host:
 
     $ arc-linux-gdb --quiet hello_world
-    (gdb) set sysroot /home/arc/toolchain-arc700/staging
+    (gdb) set sysroot /home/arc/toolchain-a7/sysroot
     (gdb) target remote 192.168.218.2:49101
     (gdb) break main
     (gdb) continue
     (gdb) continue
     (gdb) quit
 
+
+# Sharing files between host and virtual machine
+
+To share files between virtual machine and physical host, open Virtual Machine Settings, go to "Shared Folders" section, and add there a folder. It is recommended to set "auto-mount" to true, so that folder will be mounted automatically. Then reboot your virtual machine. Your shared folder should be mounted to /mnt/sf_<name_of_share>. For example if you named share as "Public", then it will be mounted to "/mnt/sf_Public". Note that shared folders require functioning guest extensions on the virtual machine, so if you updated the kernel in virtual machine you will need to rebuild VirtualBox guest extensions, to get shared folders back.
 
 # FAQ
 
