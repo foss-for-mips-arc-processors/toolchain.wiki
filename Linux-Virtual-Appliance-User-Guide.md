@@ -36,4 +36,35 @@ Set required permissions to sc_top:
 
     sudo /sbin/setcap cap_net_admin,cap_net_bind_service=pe ./sc_top
 
-Your recompiled model is ready. 
+Your recompiled model is ready.
+
+
+# Debugging application running on Linux
+
+Add toolchain to the `PATH`:
+
+    $ export PATH=/home/arc/snps/toolchain-arc700/host/usr/bin:$PATH
+
+Compile application (source code for hello world is already included):
+
+    $ cd snps/pub/examples
+    $ arc-linux-gcc -g -o hello_world hello_world.c
+
+For simplicity in this example we already work right in the NFS share. If you work
+in another directory then you will need to copy executable to the NFS share to make
+it available to the target.
+
+Start gdbserver on target system:
+
+    [ARCLinux] $ cd /mnt/examples
+    [ARCLinux] $ gdbserver :49101 hello_world
+
+Start GDB on host:
+
+    $ arc-linux-gdb --quiet hello_world
+    (gdb) set sysroot /home/arc/toolchain-arc700/staging
+    (gdb) target remote 192.168.218.2:49101
+    (gdb) break main
+    (gdb) continue
+    (gdb) continue
+    (gdb) quit
