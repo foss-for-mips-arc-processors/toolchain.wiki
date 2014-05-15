@@ -17,7 +17,7 @@ Configure ARC nSIM license information
 
      $ vi setenv.sh  
 
-Insert “export LM_LICENSE_FILE=<insert your license file location here>” and save. 
+Insert a line with “export LM_LICENSE_FILE= location of your license file” at the end of the file and save. 
 
 Source the updated environment
 
