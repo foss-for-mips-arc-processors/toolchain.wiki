@@ -13,6 +13,16 @@ This is a manual on how to use Virtual Appliance for ARC Linux Virtual Platform.
 
 Start Virtual appliance.
 
+Configure ARC nSIM license information
+
+$ vi setenv.sh
+
+Insert “export LM_LICENSE_FILE=<insert your license file location here>” and save. 
+
+Source the updated environment
+
+$ source ~/snps/setenv.sh
+
 Change current directory to the `~/snps/virtual-appliance`:
 
     $ cd ~/snps/virtual-appliance
