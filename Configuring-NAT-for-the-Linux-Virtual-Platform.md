@@ -58,7 +58,7 @@ It is usually convenient to setup a NFS share between host and target to speed u
 
 Install NFS server:
 
-    $ sudo apt-get install nfsd
+    $ sudo apt-get install nfs-kernel-server
 
 Edit `/etc/exports`: describe you public folder there. For example:
 
