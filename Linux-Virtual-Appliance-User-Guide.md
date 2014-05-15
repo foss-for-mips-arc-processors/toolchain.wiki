@@ -51,7 +51,7 @@ Set required permissions to sc_top:
 
     sudo /sbin/setcap cap_net_admin,cap_net_bind_service=pe ./sc_top
 
-Your recompiled model is ready.
+The sudo password for the appliance is arc.  Your recompiled model is ready.
 
 
 # Debugging application running on Linux
