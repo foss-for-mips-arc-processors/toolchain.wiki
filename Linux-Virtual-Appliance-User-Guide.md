@@ -7,7 +7,7 @@ This is a manual on how to use Virtual Appliance for ARC Linux Virtual Platform.
 
 1. Download latest VirtualBox distribution from https://www.virtualbox.org/wiki/Downloads. VirtualBox Extension Pack is not required. Install VirtualBox. Start it.
 2. Click menu item "File > Import Appliance". Choose *.ova file of this virtual appliance.
-3. When importing dialog will pop that will prompt for a VM parameters. Check them and edit of needed. Most likely candidates for editing: VM name, amount of CPU cores, amoount of RAM.
+3. When importing a dialog box will prompt you for certain VM parameters. Review default values and edit if required. Most likely candidates for editing: VM name, amount of CPU cores and amount of RAM.
 
 # Running ARC Linux Virtual Platform 
 
