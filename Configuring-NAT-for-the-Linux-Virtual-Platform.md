@@ -62,7 +62,7 @@ Install NFS server:
 
 Edit `/etc/exports`: describe you public folder there. For example:
 
-    /home/arc/snps/pub *(rw,no_subtree_check,anonuid=1000,anongid,all_squash)
+    /home/arc/snps/pub *(rw,no_subtree_check,anonuid=1000,anongid=1000,all_squash)
 
 Restart NFS server:
 
