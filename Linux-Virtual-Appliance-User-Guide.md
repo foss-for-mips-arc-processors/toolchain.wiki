@@ -11,6 +11,14 @@ This is a manual on how to use Virtual Appliance for ARC Linux Virtual Platform.
 
 # Running ARC Linux Virtual Platform 
 
+The Desktop contains the following shortcuts: 
+
+* Linux Virtual Platform Environment:  this will take you ~/snps
+* ARC700-VP:  this will open a terminal in the base directory for the ARC700 virtual platform and set the proper path to development tools for this platform. 
+* ARCHS-VP:  this will open a terminal in the base directory for the ARCHS virtual platform and set the proper path to development tools for this platform. 
+
+Select desired action from above list.
+
 Start Virtual appliance.
 
 Configure ARC nSIM license information
@@ -24,20 +32,15 @@ Source the updated environment
 
     $ source ~/snps/setenv.sh  
 
-Change current directory to `~/snps/arcv2hs_vp`:
-
-    $ cd ~/snps/arcv2hs_vp
-
-Start desired SystemC model using run_sim script:
+Start SystemC model for ARC HS platform using run_sim script:
 
     $ ./run_sim.sh 
 
-For dual core system running SMP linux, start:
+For dual core ARC HS platform running SMP linux, start:
 
     $ ./run_sim_smp.sh 
 
 Each run script starts appropriate prebuilt linux kernel on matching prebuilt SystemC model. 
-
 
 
 
