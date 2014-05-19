@@ -15,7 +15,7 @@ Start Virtual appliance.
 
 Configure ARC nSIM license information
 
-     $ vi setenv.sh  
+     $ vi ~/snps/setenv.sh  
 
 Update the line with “export LM_LICENSE_FILE=" by added the path to the nSIM license file after the "
 =" sign and save your changes. 
