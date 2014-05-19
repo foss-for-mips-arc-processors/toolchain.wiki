@@ -24,35 +24,21 @@ Source the updated environment
 
     $ source ~/snps/setenv.sh  
 
-Change current directory to the `~/snps/virtual-appliance`:
+Change current directory to `~/snps/arcv2hs_vp`:
 
-    $ cd ~/snps/virtual-appliance
+    $ cd ~/snps/arcv2hs_vp
 
-Start SystemC model:
+Start desired SystemC model using run_sim script:
 
-    $ SC_SIGNAL_WRITE_CHECK=DISABLE ./sc_top
+    $ ./run_sim.sh 
 
-Depending on the parameters used at compile time, one of the provided `properties.ini` will be used. For the default ARC 700 single core model `properties_up_a7.ini` will be used, which in turn will set appropriate nSIM properties file and vmlinux file.
+For dual core system running SMP linux, start:
 
-# Recompiling the model
+    $ ./run_sim_smp.sh 
 
-Set required environment variables: `NSIM_HOME`, `SYSTEMC_HOME`, `TLM_HOME` and `SCML_HOME`. You can  `source ~/snps/setenv.sh` to use packages provided with this virtual appliance.
+Each run script starts appropriate prebuilt linux kernel on matching prebuilt SystemC model. 
 
-Compile model:
 
-    $ make clean
-    $ make EXTRA_CXXFLAGS="-fpermissive"
-
-By default model for ARC 700 is built. To build model for ARC HS pass following variables to the `make`:
-* ARC 700 model: `make`
-* Single core ARC HS model: `make ARCV2HS=1`
-* Dual Core ARC HS model: `make CONFIG_SMP=1 ARCV2HS=1`
-
-Set required permissions to sc_top:
-
-    sudo /sbin/setcap cap_net_admin,cap_net_bind_service=pe ./sc_top
-
-The sudo password for the appliance is arc.  Your recompiled model is ready.
 
 
 # Debugging application running on Linux
@@ -99,3 +85,23 @@ To share files between virtual machine and physical host, open Virtual Machine S
 * **Q: When SystemC model exits there is an error message about failed assertion.**
 
     A: It is a known issue, which exibits itself only when exiting from the model, therefore it doesn't have any known real consequences.
+
+* **Q: How do I recompile the model?
+
+Set required environment variables: `NSIM_HOME`, `SYSTEMC_HOME`, `TLM_HOME` and `SCML_HOME`. You can  `source ~/snps/setenv.sh` to use packages provided with this virtual appliance.
+
+Compile model:
+
+    $ make clean
+    $ make EXTRA_CXXFLAGS="-fpermissive"
+
+By default model for ARC 700 model is built. To build model for ARC HS pass following variables to the `make`:
+* ARC 700 model: `make EXTRA_CXXFLAGS="-fpermissive"`
+* Single core ARC HS model: `make EXTRA_CXXFLAGS="-fpermissive" ARCV2HS=1'
+* Dual Core ARC HS model: `make EXTRA_CXXFLAGS="-fpermissive" CONFIG_SMP=1 ARCV2HS=1`
+
+Set required permissions to sc_top:
+
+    sudo /sbin/setcap cap_net_admin,cap_net_bind_service=pe ./sc_top
+
+The sudo password for the appliance is arc.  Your recompiled model is ready.
