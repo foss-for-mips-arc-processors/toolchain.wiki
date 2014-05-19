@@ -87,15 +87,15 @@ Start GDB on host:
 
     Compile model:
 
-       $ make clean
-       $ make EXTRA_CXXFLAGS="-fpermissive"
+       $ make clean   
+       $ make EXTRA_CXXFLAGS="-fpermissive"    
 
     By default model for ARC 700 model is built. To build model for ARC HS pass following variables to the `make`:
-       * ARC 700 model: `make EXTRA_CXXFLAGS="-fpermissive"`
+       * ARC 700 model: `make EXTRA_CXXFLAGS="-fpermissive"`    
 
    Set required permissions to sc_top:
 
-       sudo /sbin/setcap cap_net_admin,cap_net_bind_service=pe ./sc_top
+       sudo /sbin/setcap cap_net_admin,cap_net_bind_service=pe ./sc_top   
 
    The sudo password for the appliance is arc.  Your recompiled model is ready.
 
