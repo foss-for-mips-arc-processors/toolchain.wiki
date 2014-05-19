@@ -71,10 +71,6 @@ Start GDB on host:
     (gdb) quit
 
 
-# Sharing files between host and virtual machine
-
-To share files between virtual machine and physical host, open Virtual Machine Settings, go to "Shared Folders" section, and add there a folder. It is recommended to set "auto-mount" to true, so that folder will be mounted automatically. Then reboot your virtual machine. Your shared folder should be mounted to /mnt/sf_<name_of_share>. For example if you named share as "Public", then it will be mounted to "/mnt/sf_Public". Note that shared folders require functioning guest extensions on the virtual machine, so if you updated the kernel in virtual machine you will need to rebuild VirtualBox guest extensions, to get shared folders back.
-
 # FAQ
 
 * **Q: I've issued "halt" command to the target. Linux halted, but SystemC model is still running.**
@@ -102,3 +98,7 @@ To share files between virtual machine and physical host, open Virtual Machine S
        sudo /sbin/setcap cap_net_admin,cap_net_bind_service=pe ./sc_top
 
    The sudo password for the appliance is arc.  Your recompiled model is ready.
+
+* **Q: How do share files between host and virtual machine?**
+
+    A: To share files between virtual machine and physical host, open Virtual Machine Settings, go to "Shared Folders" section, and add there a folder. It is recommended to set "auto-mount" to true, so that folder will be mounted automatically. Then reboot your virtual machine. Your shared folder should be mounted to /mnt/sf_<name_of_share>. For example if you named share as "Public", then it will be mounted to "/mnt/sf_Public". Note that shared folders require functioning guest extensions on the virtual machine, so if you updated the kernel in virtual machine you will need to rebuild VirtualBox guest extensions, to get shared folders back.
