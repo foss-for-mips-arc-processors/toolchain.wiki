@@ -85,20 +85,20 @@ To share files between virtual machine and physical host, open Virtual Machine S
 
     A: It is a known issue, which exibits itself only when exiting from the model, therefore it doesn't have any known real consequences.
 
-* **Q: How do I recompile the model?
+* **Q: How do I recompile the model?**
 
-Set required environment variables: `NSIM_HOME`, `SYSTEMC_HOME`, `TLM_HOME` and `SCML_HOME`. You can  `source ~/snps/setenv.sh` to use packages provided with this virtual appliance.
+    A: Set required environment variables: `NSIM_HOME`, `SYSTEMC_HOME`, `TLM_HOME` and `SCML_HOME`. You can  `source ~/snps/setenv.sh` to use packages provided with this virtual appliance.
 
-Compile model:
+    Compile model:
 
-    $ make clean
-    $ make EXTRA_CXXFLAGS="-fpermissive"
+       $ make clean
+       $ make EXTRA_CXXFLAGS="-fpermissive"
 
-By default model for ARC 700 model is built. To build model for ARC HS pass following variables to the `make`:
-* ARC 700 model: `make EXTRA_CXXFLAGS="-fpermissive"`
+    By default model for ARC 700 model is built. To build model for ARC HS pass following variables to the `make`:
+       * ARC 700 model: `make EXTRA_CXXFLAGS="-fpermissive"`
 
-Set required permissions to sc_top:
+   Set required permissions to sc_top:
 
-    sudo /sbin/setcap cap_net_admin,cap_net_bind_service=pe ./sc_top
+       sudo /sbin/setcap cap_net_admin,cap_net_bind_service=pe ./sc_top
 
-The sudo password for the appliance is arc.  Your recompiled model is ready.
+   The sudo password for the appliance is arc.  Your recompiled model is ready.
