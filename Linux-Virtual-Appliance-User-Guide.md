@@ -15,7 +15,6 @@ The Desktop contains the following shortcuts:
 
 * Linux Virtual Platform Environment:  this will take you ~/snps
 * ARC700-VP:  this will open a terminal in the base directory for the ARC700 virtual platform and set the proper path to development tools for this platform. 
-* ARCHS-VP:  this will open a terminal in the base directory for the ARCHS virtual platform and set the proper path to development tools for this platform. 
 
 Select desired action from above list.
 
@@ -32,13 +31,10 @@ Source the updated environment
 
     $ source ~/snps/setenv.sh  
 
-Start SystemC model for ARC HS platform using run_sim script:
+Start SystemC model for ARC 700 platform using run_sim script:
 
     $ ./run_sim.sh 
 
-For dual core ARC HS platform running SMP linux, start:
-
-    $ ./run_sim_smp.sh 
 
 Each run script starts appropriate prebuilt linux kernel on matching prebuilt SystemC model. 
 
@@ -100,8 +96,6 @@ Compile model:
 
 By default model for ARC 700 model is built. To build model for ARC HS pass following variables to the `make`:
 * ARC 700 model: `make EXTRA_CXXFLAGS="-fpermissive"`
-* Single core ARC HS model: `make EXTRA_CXXFLAGS="-fpermissive" ARCV2HS=1'
-* Dual Core ARC HS model: `make EXTRA_CXXFLAGS="-fpermissive" CONFIG_SMP=1 ARCV2HS=1`
 
 Set required permissions to sc_top:
 
