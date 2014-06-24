@@ -5,7 +5,7 @@ This is a manual on how to use Virtual Appliance for ARC Linux Virtual Platform.
 
 # Installing
 
-1. Download latest VirtualBox distribution from https://www.virtualbox.org/wiki/Downloads. VirtualBox Extension Pack is not required. Install VirtualBox. Start it.
+1. Download latest VirtualBox distribution from https://www.virtualbox.org/wiki/Downloads. VirtualBox Extension Pack is not required. Install VirtualBox, following instructions from VirtualBox site. Start it.
 2. Click menu item "File > Import Appliance". Choose *.ova file of this virtual appliance.
 3. When importing a dialog box will prompt you for certain VM parameters. Review default values and edit if required. Most likely candidates for editing: VM name, amount of CPU cores and amount of RAM.
 
@@ -25,7 +25,7 @@ Configure ARC nSIM license information
      $ vi ~/snps/setenv.sh  
 
 Update the line with “export LM_LICENSE_FILE=" by added the path to the nSIM license file after the "
-=" sign and save your changes. 
+=" sign and save your changes.  *NB*: nSIM license must include support for the SystemC.
 
 Source the updated environment
 
@@ -95,10 +95,10 @@ Start GDB on host:
 
     Set required permissions to sc_top:
 
-          $sudo /sbin/setcap cap_net_admin,cap_net_bind_service=pe ./sc_top  
+          $ sudo /sbin/setcap cap_net_admin,cap_net_bind_service=pe ./sc_top  
  
     The sudo password for the appliance is arc.  Your recompiled model is ready.
 
 * **Q: How do share files between host and virtual machine?**
 
-    A: To share files between virtual machine and physical host, open Virtual Machine Settings, go to "Shared Folders" section, and add there a folder. It is recommended to set "auto-mount" to true, so that folder will be mounted automatically. Then reboot your virtual machine. Your shared folder should be mounted to /mnt/sf_<name_of_share>. For example if you named share as "Public", then it will be mounted to "/mnt/sf_Public". Note that shared folders require functioning guest extensions on the virtual machine, so if you updated the kernel in virtual machine you will need to rebuild VirtualBox guest extensions, to get shared folders back.
+    A: To share files between virtual machine and physical host, open Virtual Machine Settings, go to "Shared Folders" section, and navigate to host folder to be shared. It is recommended to set "auto-mount" to true, so that folder will be mounted automatically. Check-on option "Make permanent" in case it is available. You also need to make sure that sharing is enabled on the source folder on the host.  Then reboot your virtual machine. Your shared folder should be mounted to `/media/sf_` in the Linux virtual appliance. For example if shared folder on host is named "Public", it will be mounted to `/media/sf_Public`. Note that shared folders require functioning guest extensions on the virtual machine, so if you updated the kernel in virtual machine you will need to rebuild VirtualBox guest extensions, to get shared folders back
