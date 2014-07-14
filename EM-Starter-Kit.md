@@ -43,21 +43,17 @@ In a nutshell:
 
 # Starting OpenOCD
 
-OpenOCD for ARC cores works only with FTDI 2232H USB/UART chips only. These chips are used in Digilent HS-1 cable and EM Starter Kit.
-
-Download and install 2232H drivers from FTDI web page: http://www.ftdichip.com/Drivers/D2XX.htm
-
-Ensure that FTDI chip is recognized by your OS. On Linux it is possible to use `lsusb` command to see a list of USB devices. On Windows use "Devices Manager" configuration panel.
+First you need to build OpenOCD on your machine. Follow this document for instructions: https://github.com/foss-for-synopsys-dwc-arc-processors/openocd/blob/arc-0.8-dev-4.8-R3/doc/README.ARC
 
 Start OpenOCD:
 
     # On Linux:
-    $ openocd -f /usr/local/share/openocd/scripts/target/snps_starter_kit_arc-em.cfg -c init -c halt -c 'reset halt'
+    $ openocd -f /usr/local/share/openocd/scripts/board/snps_em_sk.cfg
 
     @rem on Windows:
-    > openocd -f C:\ARC48\share\openocd\scripts\target\snps_starter_kit_arc-em.cfg -c init -c halt -c "reset halt"
+    > openocd -f C:\ARC48\share\openocd\scripts\target\snps_em_sk.cfg
 
-OpenOCD will be waiting for GDB connections on TCP port 3333. It can be closed by CTRL+C. It is possible to start OpenOCD from Eclipse as an external application.
+OpenOCD will be waiting for GDB connections on TCP port 3333. OpenOCD can be closed by CTRL+C. It is possible to start OpenOCD from Eclipse as an external application.
 
 # Connecting GDB to OpenOCD
 
