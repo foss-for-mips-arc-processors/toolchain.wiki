@@ -1,0 +1,194 @@
+To debug applications on the AXS10x software development platforms you can use
+OpenOCD. Please use following instructions to download, build and install
+OpenOCD:
+https://github.com/foss-for-synopsys-dwc-arc-processors/openocd/blob/arc-0.8-dev-4.8-R3/doc/README.ARC.
+
+
+Board Configuration
+===================
+
+First you need to set jumpers and switches on the mainboard:
+
+*  PROG_M0, PROG_M1 and BS_EN jumpers should be removed (default position);
+*  PROG_SRC (JP1403) jumper should be removed (default); DEBUG_SRC (JP1402)
+*  jumper should be placed (default); SW2501, SW2502, SW2503 and SW2401 should
+   be set to their default positions according to the AXC00x CPU Card User
+   Guides depending on what CPU card you are using. Following changes should be
+   applied then:
+   - SW2401.10 switch should be set to "1" (moved to the left), this will
+     configure bootloader to setup clocks, memory maps and initialize DDR2
+     SDRAM.
+   - For the core you are going to debug choose "Boot mode" type
+     "Autonomously", this is done by moving top two switches of the respective
+     switch block to the position "1". Alternatively, if you leave default boot
+     mode "By CPU Start Button" you need to press "Start" button for this CPU,
+     before trying to connect to it with the OpenOCD.
+
+Configuration of the JTAG chain on the CPU card must match the configuration in
+the OpenOCD. By default OpenOCD is configured to expect complete JTAG chain
+that includes all of the CPU cores available on the card.
+
+*  For the AXC001 card jumpers TSEL0 and TSEL1 should be set.
+*  For the AXC002 card jumpers JP1200 and JP1201 should be set.
+
+Reset board configuration after changing any jumpers or switch position, for
+this press "Board RST" button SW2410 near the power switch. Two seven-segment
+displays should show a number respective to the core that is selected to start
+autonomously. Dot should appear on the first display as well, to notify that
+bootloader was executed in bypass mode. To sum up for the AXS101 you should see:
+
+*  1.0 for the AS221 core 1
+*  2.0 for the AS221 core 2
+*  3.0 for the EM6
+*  4.0 for the ARC 770D.
+
+For the AXS102 following numbers should appear:
+
+*  1.0 for HS34
+*  2.0 for HS36.
+
+
+Running OpenOCD
+===============
+
+Run OpenOCD for the AXS101 platform:
+
+    $ openocd -f board/snps_axs101.cfg
+
+Or run OpenOCD for the AXS102 platform:
+
+    $ openocd -f board/snps_axs102.cfg
+
+OpenOCD will open a GDBserver connection for each CPU core on target (4 for
+AXS101, 2 for AXS102). GDBserver for the first core listens on the TCP port
+3333, second on port 3334 and so on. Note that OpenOCD discovers cores in the
+reverse order to core position in the JTAG chain.
+
+Therefore for AXS101 port assignment is following:
+
+*  3333 - ARC 770D
+*  3334 - ARC EM
+*  3335 - AS221 core 2
+*  3336 - AS221 core 1.
+
+For AXS102 ports are:
+
+*  3333 - ARC HS36
+*  3334 - ARC HS34.
+
+
+Running GDB
+===========
+
+Run GDB:
+
+    $ arc-elf32-gdb ./application.to.debug
+
+Connect to the target GDB server:
+
+    (gdb) target remote <gdbserver-host>:<port-number>
+
+where `<gdbserver-host>` is a hostname/IP-address of the host that runs OpenOCD
+(can be omitted if it is localhost), and `<port-number>` is a number of port of
+the core you want to debug (see previous section).
+
+In most cases you need to load application into the target:
+
+    (gdb) load
+
+After that you are ready to debug your application.
+
+If you want to debug several cores on AXC00x card simultaneously, then start
+additional GDBs and connect to the required TCP ports. Cores are controlled
+independently from each other.
+
+
+Advanced Topics
+===============
+
+Using standalone Digilent HS debug cable
+----------------------------------------
+
+It is possible to use standalone Digilent HS1 or HS2 debug cable instead of the
+FT2232 chip embedded into the AXS10x mainboard. Follow AXS10x mainboard manual
+to learn how to connect Digilent cable to mainboard. In the nutshell:
+
+*  Connect cable to the DEBUG1 6-pin connector right under the CPU card. TMS
+   pin is on the left (closer to the JP1501 and JP1502 jumpers), VDD pin is on
+   the right, closer to the HDMI connector.
+*  Disconnect JP1402 jumper.
+
+Then modify board configuration file used (`board/snps_axs101.cfg` or
+`board/snps_axs102.cfg`): replace reference to `snps_sdp.cfg` with reference to
+`digilent-hs1.cfg` or `digilent-hs2.cfg` file, depending on what you are using.
+
+Reset board and restart OpenOCD.
+
+
+Using OpenOCD with only one core in the JTAG chain
+--------------------------------------------------
+
+It is possible to reduce JTAG chain on the CPU card to the single core. This
+reduces overhead on JTAG communication channel.
+
+Change positions of TSEL0/TSEL1 (on AXC001) or JP1200/JP1201 (on AXC002) to
+reduce JTAG chain to a particular core. Follow AXC00x CPU Card User Guide for
+details.
+
+Then modify OpenOCD command line to notify it that some core is not in the JTAG
+chain, for example:
+
+    $ openocd -c 'set HAS_HS34 0' -f board/snps_axs102.cfg
+
+In this case OpenOCD is notified that HS34 is not in the JTAG chain of the
+AXC002 card. Important notes:
+
+*  Option `-c 'set HAS_XXX 0'` must precede option `-f`, because they are
+   executed in the order they appear
+*  By default all such variables are set `1`, so you need to disable each core
+   one-by-one, so for AXS101 you will need to set two variables.
+*  Alternative solution is to modify `target/snps_axc001.cfg` or
+   `target/snps_axc002.cfg` files to suit your configuration, in this case
+   there will be no need to set variables each time you run OpenOCD.
+
+Those variables are used in the `target/snps_axc001.cfg` file: `HAS_EM6`,
+`HAS_770` and `HAS_AS221` (it is not possible to configure AXC001 to contain
+only single ARC 600 core in the JTAG chain). Those variables are used in the
+`target/snps_axc002.cfg` file: `HAS_HS34` and `HAS_HS36`.
+
+When JTAG chain is modified TCP port number for OpenOCD is modified
+accordingly. If only one core is in the chain, than it is assigned 3333 TCP
+port number. In case of AS221 TCP port 3333 is assigned to core 2, while port
+3334 is assigned to core 1.
+
+
+Troubleshooting
+===============
+
+*  **When I run OpenOCD it prints `JTAG scan chain interrogation failed: all
+   ones` then there is a lot of messages `Warn : target is still running!`**
+
+   You are using invalid JTAG adapter configuration: you are trying to connect
+   with standalone Digilent HS cable, while using configuration for embedded
+   FT2232 chip, or vice versa. To resolve problem fix file
+   `board/snps_axs101.cfg` or `board/snps_axs102.cfg` depending on what board
+   you are using.
+
+*  **OpenOCD prints `JTAG scan chain interrogation failed: all zeros`**
+
+   It is likely that position of JP1402 jumper does not match the debug
+   interface you are trying to use. Remove jumper if you are using separate
+   debug cable, or place jumper if you are using embedded FT2232 chip.
+
+*  **OpenOCD prints that is has found `UNEXPECTED` device in the JTAG chain**
+
+   This means that OpenOCD configuration of JTAG chain does not match settings
+   of jumpers on your CPU card.
+
+*  **I am loading application into target memory, however memory is still all
+   zeros**
+
+   This might happen if you are using AXC001 CPU card and bootloader has not
+   been executed. Run bootloader for the selected core or configure core to
+   start in autonomous mode and reset board.
+
