@@ -1,0 +1,113 @@
+> Ashling GDB Server is not a product of Synopsys. This guide indends to be as
+helpful as possible, however with all of the issues related with the Ashling
+GDB Server application you should call for support of [Ashling Microsystems
+Ltd.](http://www.ashling.com/)
+
+Ashling GDB Server can be used to debug application running on the AXS10x
+family of software development platforms. You need to use latest version of
+Ashling drivers and software package available, which, at the moment of this
+writing, is 1.0.5A.
+
+Board Configuration
+===================
+
+Board should be configured the same way as for the OpenOCD. Refer to our [wiki
+guide](AXS10x) and to the User Guide of the AXC00x CPU card you are using.
+
+
+Running Ashling GDB Server
+==========================
+
+Options of the Ashling GDB Server are described in its User Manual. It is
+highly recommended to read it. In the nutshell, to run GDB Server with multiple
+cores in the JTAG chain:
+
+    $ ./ash-arc-gdb-server --device arc --arc-reg-file <ARC_REG_FILE> \
+      --scan-file arc2core.xml  --tap-number 1,2
+
+That will open GDB server connections on port 2331 (core 1) and 2332 (core 2).
+Use GDB to connect to the core you want to debug. `<ARC_REG_FILE>` is a path to
+a file with AUX register definitions for the core you are going to debug. Files
+for ARC 600 and ARC 700 are shipped with Ashling GDB Server, file for EM and HS
+(they share one file) can be downloaded from
+<https://gist.github.com/anthony-kolesov/7193146>.
+
+To run with AXS101 with all four cores in a chain:
+
+    $ ./ash-arc-gdb-server --device arc --arc-reg-file <ARC_REG_FILE> \
+      --scan-file arc4core.xml  --tap-number 1,2,3,4
+
+File `arc4core.xml` is not shipped with Ashling GDB Server, but can be easily
+created after looking at `arc2core.xml` and reading User Manual.
+
+To run Ashling GDB Server with JTAG chain of a single core:
+
+    $ ./ash-arc-gdb-server --device arc --arc-reg-file <ARC_REG_FILE>
+
+
+Running GDB
+===========
+
+Run GDB:
+
+    $ arc-elf32-gdb ./application.to.debug
+
+Specify which target core will be debugged with Ashling GDB Server:
+
+    (gdb) set arc opella-target <OPELLA_TARGET>
+
+where `<OPELLA_TARGET>` is one of `arc600`, `arc700` or `arcem` (recall that EM
+and HS are the same in this context).
+
+Connect to the target GDB server:
+
+    (gdb) target remote <gdbserver-host>:<port-number>
+
+where `<gdbserver-host>` is a hostname/IP-address of the host that runs OpenOCD
+(can be omitted if it is localhost), and `<port-number>` is a number of port of
+the core you want to debug (see previous section).
+
+In most cases you need to load application into the target:
+
+    (gdb) load
+
+After that you are ready to debug your application.
+
+If you want to debug several cores on the AXC00x card simultaneously, then start
+additional GDBs and connect to the required TCP ports. Cores are controlled
+independently from each other.
+
+
+Known issues
+============
+
+*  Passing option `--tap-number 2` will cause GDB Server to print that it
+opened connection on port 2331 for core 2, however that is not true, instead
+GDB Server will create this connection for core 1. Therefore if your JTAG
+chains contains multiple ARC TAPs you _must_ specify all of them in the
+argument to `--tap-number` option.
+
+*  XML register file is specified only once in the GDB Server argument, that
+means that if your JTAG chain includes multiple cores of different model (e.g.
+ARC 700 and EM) you cannot debug them simultaneously, but you can debug
+multiple cores of they same type (e.g. all EM).
+
+*  HS36 core of the AXS102 cannot be used when both cores are in the JTAG
+chain - if you will command core to resume, GDB Server and GDB will behave like
+it is running and never halting, but in reality it never started to run. To
+workaround this issue remove HS34 from the JTAG chain (remove JP1200 jumper on
+the AXC002 card, remove `--scan-file` and `--tap-number` options from Ashling
+GDB Server command line). If you need both HS34 and HS36 in the JTAG chain use
+OpenOCD instead of Ashling GDB Server. Why this problem happens is a mystery,
+since HS36 works ok when it is single in the JTAG chain, and HS34 always work
+fine; this is likely a problem with Ashling GDB Server.
+
+*  GDB Server prints out those messages when working with ARC EM and ARC HS
+cores:
+```
+Error: Core is running (unexpected), attempting to halt...
+Error: Core is running (unexpected), attempting to halt...
+Error: Unable to halt core
+```
+   Despite "Error" status there are no known observable consequences for the
+the user. Ignore those.
