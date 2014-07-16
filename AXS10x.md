@@ -98,7 +98,7 @@ In most cases you need to load application into the target:
 
 After that you are ready to debug your application.
 
-If you want to debug several cores on AXC00x card simultaneously, then start
+If you want to debug several cores on the AXC00x card simultaneously, then start
 additional GDBs and connect to the required TCP ports. Cores are controlled
 independently from each other.
 
