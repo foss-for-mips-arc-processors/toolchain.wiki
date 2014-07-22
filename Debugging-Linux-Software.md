@@ -1,7 +1,7 @@
 This article describes how to debug user-space applications on the Linux on ARC.
 
 
-Building Tool chain
+Building tool chain
 ===================
 
 Refer to README.md file in the `toolchain` repository to learn how to build
@@ -20,7 +20,7 @@ There are two ways supported by Synopsys to run Linux on ARC cores: on the
 SystemC model based on nSIM simulator and on the AXS101 SDP.
 
 
-SystemC Model
+SystemC model
 -------------
 
 Source code of the SystemC model is supplied as an example with the nSIM
@@ -67,11 +67,11 @@ serial device. If you want to use another UART device of the target system,
 then you will need to change path to serial device to the desired value.
 
 
-Configuring Target System
+Configuring target system
 =========================
 
 
-Configuring Networking
+Configuring networking
 ----------------------
 
 By default target system will not bring up networking device. To do this:
@@ -116,7 +116,7 @@ has a working NFS share connect to it with following command:
 Network share will be mounted at `/mnt`.
 
 
-Additional Services
+Additional services
 -------------------
 
 Another thing that might be useful are network services like telnet, ftp, etc.
@@ -181,7 +181,7 @@ Reconfigure busybox with:
 Rebuild rootfs and vmlinux.
 
 
-Debugging Applications
+Debugging applications
 ======================
 
 It is assumed that one or another way you've copied target application to the
@@ -219,7 +219,7 @@ Then you can your debug session as usual. In the simplest case:
     (gdb) continue
 
 
-Debugging Applications with Native GDB
+Debugging applications with native GDB
 ======================================
 
 Starting from ARC GNU Toolchain release 2014.08 it is possible to build full
