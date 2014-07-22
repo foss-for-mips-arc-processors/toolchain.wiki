@@ -67,13 +67,118 @@ serial device. If you want to use another UART device of the target system,
 then you will need to change path to serial device to the desired value.
 
 
-Additional Configuration
-========================
+Configuring Target System
+=========================
+
+
+Configuring Networking
+----------------------
+
+By default target system will not bring up networking device. To do this:
+
+    # ifconfig eth0 up
+
+If network to which board or virtual platoform is attached has a working DHCP
+server, then you shoud run DHCP client:
+
+    # udhcpc
+
+If there is no DHCP server, then configure networking manually:
+
+    # ifconfig eth0 <IP_ADDRESS> netmast <IP_NETMASK>
+    # route add default gw <NETWORK_GATEWAY> eth0
+
+Where `<IP_ADDRESS>` is an IP address to assign to ARC Linux, `<IP_NETMASK>` is
+a mask of this network, `<NETWORK_GATEWAY>` is default gateway of your network.
+
+To gain access to the Internet configure DNS servers. Create `/etc/resolv.conf`
+which lists DNS servers. For example:
+
+    nameserver 8.8.8.8
+    nameserver 8.8.4.4
+
+This is not required if you are using DHCP.
+
+Those actions will connect your ARC Linux to the network.
+
+
+Configuring NFS
+---------------
 
 To ease process of delivering target application into the ARC Linux it is
 recommended to configure NFS share and mount it on the ARC Linux. Refer to
 [this article](Configuring-NAT-for-the-Linux-Virtual-Platform#configure-nfs)
-for details.
+for details on how to bring up NFS share on the Ubuntu machine. If you already
+has a working NFS share connect to it with following command:
+
+    # mount -t nfs -o nolock,rw <NFS_SERVER_IP>:<NFS_SHARE_PATH> /mnt
+
+Network share will be mounted at `/mnt`.
+
+
+Additional Services
+-------------------
+
+Another thing that might be useful are network services like telnet, ftp, etc.
+First you need to ensure that desired service is available in the Busybox
+configuration. Run `make menuconfig` from Busybox directory or `make
+busybox-menuconfig` if you are using Buildroot. Make sure that "inetd" server
+is enabled. Select required packages and save configuration. Rebuild busybox
+(run `make busybox-rebuild` in case of Buildroot).
+
+Then you need to configure inetd daemon. Refer to inetd documentation to learn
+how to do this. In the simple case you would like to create `/etc/inetd.conf`
+file on the target system with following contents:
+
+    ftp     stream  tcp nowait  root    /usr/sbin/ftpd      ftpd -w /
+    telnet  stream  tcp nowait  root    /usr/sbin/telnetd   telnetd -i -l /bin/sh
+
+Thus inetd will allow connections to ftpd and telnetd servers on the taget
+system. Add other services if required.
+
+Rebuild and update rootfs and vmlinux. Start rebuilt system and run `inetd` to
+start inetd daemon:
+
+    # inetd
+
+
+Making configuration changes permanent in Buildroot
+---------------------------------------------------
+
+In most cases it is better to make changes described in the previous section
+permanent, so that there will be no need to run each command each time when
+starting target system. Buildroot provides bare rootfs skeleton, that can be
+altered to automate those configuration commands and other things.
+
+Create a directory for skeleton overlay, that will contain files that you wish
+to add to the target system. Configure Buildroot to use this overlay: set
+`System configuration -> Root filesystem overlay directories` aka
+`BR2_ROOTFS_OVERLAY` to the path of the overlay directory.
+
+Then create any files you want to add to this skeleton. For example if you want
+to bring up networking when booting system add file `etc/init.d/S41eth0` with
+the command that brings up eth0. Add other scripts that will start other
+services as well (inetd, mount NFS) to `etc/init.d`.
+
+Copy `inetd.conf` to skeleton's `etc` directory if you are going to use it.
+Don't forget to start inetd from one of the scripts in the `etc/init.d`.
+
+If you already build target system in Buildroot and wish to update it's rootfs,
+then remove `<BUILDROOT_OUTPUT>/build/.root` file to force Buildroot to copy
+skeleton and overlay. Then run Buildroot:
+
+    $ rm -f build/.root
+    $ make
+
+If you made any changes to the busybox configuration, then to keep them copy
+`<BUILDROOT_OUTPUT>/build/busybox-*/.config` file to some permanent location,
+then configure Buildroot to use new configuration file with `Target packages ->
+BusyBox configuration file to use` aka `BR2_PACKAGE_BUSYBOX_CONFIG`.
+Reconfigure busybox with:
+
+    $ make busybox-reconfigure
+
+Rebuild rootfs and vmlinux.
 
 
 Debugging Applications
