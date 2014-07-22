@@ -26,7 +26,8 @@ SystemC Model
 Source code of the SystemC model is supplied as an example with the nSIM
 distribution.
 
-First you need to build model. Refer to our [wiki article](Building-nSIM-OSCI-Linux-Virtual-Platform) for details.
+First you need to build model. Refer to our [wiki
+article](Building-nSIM-OSCI-Linux-Virtual-Platform) for details.
 
 By default model already contains a prebuilt Linux image that can be used to
 run and debug target applications. If you wish to have your own Linux image,
@@ -38,7 +39,32 @@ the `Target packages / Debugging, profiling and benchmarking`.
 AXS101 SDP
 ----------
 
-> Section to be written.
+Follow [this article](How-to-build-Linux-kernel-with-GNU-4.8-tools) to build
+Linux kernel. You need to specify `axs101` as a defconfig. If you are using
+Buildroot, then you can do this in the `Kernel` configuration section,
+parameter `Defconfig name` aka `BR2_LINUX_KERNEL_DEFCONFIG`.
+
+After this follow [this article if you are using OpenOCD](AXS10x-and-OpenOCD)
+or [this article if you are using Ashling GDB
+Server](AXS10x-and-Ashling-GDB-Server). Load
+`<BUILDROOT_OUTPUT>/images/vmlinux` file into the target memory as with any
+baremetal application. Note that if you want to only load `vmlinux` into the
+target memory, you can use `arc-linux-gdb` for this, however if you are going
+to perform a debugging of the Linux kernel, thne you need to have a baremetal
+debugger: Metaware Debugger or ARC GNU ELF32 GDB.
+
+After loading image into memory start the core.
+
+To connect to UART terminal of Linux system, use `minicom` application. Run:
+
+    $ sudo minicom -s
+
+That will start minicom in configuration mode. Configure serial port to use
+serial device `/dev/ttyUSB0`, bps/par/bits are `115200 8N1` and both hardware
+and software flow controls are disabled. Save setup as default adn exit from
+Minicom. Restart minicom without `-s` and it will connect to the specified
+serial device. If you want to use another UART device of the target system,
+then you will need to change path to serial device to the desired value.
 
 
 Additional Configuration
