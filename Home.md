@@ -14,6 +14,11 @@ Debugging User Guides
 Intructions for building the GNU Toolchain related software
 ------------------------------------------------------------
 
-* [GNU Toolchain for DesignWare ARC Processors - Release 4.8-R1 ](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/GNU-Toolchain-for-DesignWare-ARC-Processors,-v4.8-R1)
-* [GNU Toolchain for DesignWare ARC Processors - Release 4.8-R2 ](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/GNU-Toolchain-for-DesignWare-ARC-Processors,-v4.8-R2.)
-* [GNU Toolchain for DesignWare ARC Processors - Release 4.8-R3 ](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/GNU-Toolchain-for-DesignWare-ARC-Processors,-v4.8-R3)
+### Build instructions:
+
+* [How to build the GNU 4.8-R3 Toolchain](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/blob/arc-4.8-R3/README.md)
+* [How to build the Linux kernel with GNU 4.8-R3 toolchain](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/How-to-build-Linux-kernel-with-GNU-4.8-tools)
+* [How to build and configure openOCD for bare metal debugger of DesignWare ARC targets](https://github.com/foss-for-synopsys-dwc-arc-processors/openocd/blob/arc-0.8-dev-4.8-R3/doc/README.ARC)
+* [How to use the GNU 4.8-R3 Toolchain with EM Starter Kit] (https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/EM-Starter-Kit)
+* [How to build nSIM OSCI Linux Virtual Platform](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/Building-nSIM-OSCI-Linux-Virtual-Platform)   
+* [How to use Buildroot for ARC](http://www.synopsys.com/Company/Publications/DWTB/Pages/dwtb-arc-processors-2013Q3.aspx)
