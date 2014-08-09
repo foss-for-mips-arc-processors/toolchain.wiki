@@ -14,7 +14,7 @@ EM4 template has ICCM starting at 0x100 and DCCM at 0x80000000. Linker script an
 
 ## EM4_16CR
 
-GNU tools for ARC do not support cores with reduced register set.
+The GNU toolchain for DesignWare ARC Processors does not support the EM4 core configured with reduced register set.  Users wishing to use this configuration need to use the MetaWare Development Toolkit.
 
 
 ## EM6
