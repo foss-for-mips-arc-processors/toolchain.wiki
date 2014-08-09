@@ -2,7 +2,7 @@
 Ltd.](http://www.ashling.com/) for further assistance. 
 
 Ashling GDB Server can be used to debug application running on the AXS10x
-family of software development platforms. You need to use latest version of
+family of software development platforms. Users need to use latest version of
 Ashling drivers and software package available, which, at the moment of this
 writing, is 1.0.5A.
 
@@ -17,7 +17,7 @@ Running Ashling GDB Server
 ==========================
 
 Options of the Ashling GDB Server are described in its User Manual. It is
-highly recommended to read it. In the nutshell, to run GDB Server with multiple
+highly recommended that users be familiar with Ashling GDB Server operation before proceeding. In a nutshell, to run GDB Server with multiple
 cores in the JTAG chain:
 
     $ ./ash-arc-gdb-server --device arc --arc-reg-file <ARC_REG_FILE> \
@@ -69,9 +69,9 @@ In most cases you need to load application into the target:
 
     (gdb) load
 
-After that you are ready to debug your application.
+The system is now ready to debug the application.
 
-If you want to debug several cores on the AXC00x card simultaneously, then start
+To debug several cores on the AXC00x card simultaneously, start
 additional GDBs and connect to the required TCP ports. Cores are controlled
 independently from each other.
 
@@ -91,7 +91,7 @@ ARC 700 and EM) you cannot debug them simultaneously, but you can debug
 multiple cores of they same type (e.g. all EM).
 
 *  HS36 core of the AXS102 cannot be used when both cores are in the JTAG
-chain - if you will command core to resume, GDB Server and GDB will behave like
+chain - if "resume" operation is initiated on the core, GDB Server and GDB will behave like
 it is running and never halting, but in reality it never started to run. To
 workaround this issue remove HS34 from the JTAG chain (remove JP1200 jumper on
 the AXC002 card, remove `--scan-file` and `--tap-number` options from Ashling
