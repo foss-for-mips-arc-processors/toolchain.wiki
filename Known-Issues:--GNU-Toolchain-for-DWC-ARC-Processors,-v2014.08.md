@@ -1,13 +1,3 @@
-### 9000715071: as crash when length of path to binary exceeds 160 characters
-
-#### Description: 
-If the toolchain is install deep into a directory structure causing the length of the path to the as binary to exceed 160 characters, the executable segfaults
-
-#### Workaround: 
-Make sure the toolchain installation path is less than 160 characters long.
-
-***
-
 ### 9000631432: GCC 4.8 link time optimizations (lto) not supported for ARC
 
 #### Description: 
@@ -63,6 +53,14 @@ These signals are not harmful and may be ignored.  Add the following commands to
 
 ***
 
+### 9000580493: Native GDB thread debugging doesn't work with uclibc linuxthreads library
+#### Description: 
+Native GDB thread debugging doesn't work with uclibc linuxthreads library and GDB stops at clone() syscall.  
+
+#### Workaround: 
+Use remote GDB connection to on target GDB server ("target remote" command from debug host) to debug threads.
+
+***
 ### 9000579470: "target sim" command not working in some cases
 #### Description: 
 “target sim” command fails with the following error message:
