@@ -1,7 +1,5 @@
-> Ashling GDB Server is not a product of Synopsys. This guide indends to be as
-helpful as possible, however with all of the issues related with the Ashling
-GDB Server application you should call for support of [Ashling Microsystems
-Ltd.](http://www.ashling.com/)
+> Note: the Ashling GDB Server software for ARC is implemented by Ashling and delivered as part of the Ashling Opella-XD probe for ARC processors product. This guide aims to provide all necessary information to successfully debug ARC applications using the GNU toolchain for ARC and the Ashling GDB server, however for all issues related to the Ashling GDB Server application, user should contact [Ashling Microsystems
+Ltd.](http://www.ashling.com/) for further assistance. 
 
 Ashling GDB Server can be used to debug application running on the AXS10x
 family of software development platforms. You need to use latest version of
