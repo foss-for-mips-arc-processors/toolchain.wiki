@@ -1,4 +1,4 @@
-How to Build Linux Kernel with GNU 4.8 Tools
+How to Build Linux Kernel with GNU Tools
 ============================================
 
 Choosing the right process
