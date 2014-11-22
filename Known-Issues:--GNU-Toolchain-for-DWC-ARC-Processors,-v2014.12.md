@@ -61,26 +61,6 @@ Native GDB thread debugging doesn't work with uclibc linuxthreads library and GD
 Use remote GDB connection to on target GDB server ("target remote" command from debug host) to debug threads.
 
 ***
-### 9000579470: "target sim" command not working in some cases
-#### Description: 
-“target sim” command fails with the following error message:
-
-    (gdb) target sim
-    Target byte order unspecified
-    unable to create simulator instance  
-
-#### Workaround: 
-Manual entry as shown below does not exhibit the problem: 
-
-    (gdb) target sim
-    Connected to the simulator.
-
-When the `target sim` command is added in `.gdbinit` file the error is seen when the `.gdbinit` file is located in the user’s home folder (“~”). 
-
-If `.gdbinit` is placed in the current folder as a workaround, the `target sim` command works as expected.   
-  
-
-***
 
 ### 9000496174: Option -fno-omit-frame-pointer broken
 #### Description: 
