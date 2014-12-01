@@ -1,49 +1,42 @@
-This document describes how to use GNU tools for ARC with EM Starter Kit.
+This document describes how to use GNU tools for ARC with EM Starter Kit v2. Almost all of the same comments apply to v1 and v1.1, with only different CPU configurations involved.
 
 
 # Building application
 
 Different core templates in EM Starter Kit use different memory maps, and custom linker scripts are required to compile applications that work properly on those templates.
 
-## EM4
+## EM5D
 
-EM4 template has ICCM starting at 0x100 and DCCM at 0x80000000. Linker script and custom crt0.s file can be downloaded from Gist: <https://gist.github.com/anthony-kolesov/7214970>. To compile the application use the following command:
+EM5D template has ICCM starting at 0x200 and DCCM at 0x80000000. Linker script and custom crt0.s file can be found in this "toolchain" repository in `extras/em_starter_kit` directory. To compile the application use the following command:
 
-    $ arc-elf-gcc -mEM -Wl,-Tem4.lds -nostartfiles crt0.s test.c
-
-
-## EM4_16CR
-
-The GNU toolchain for DesignWare ARC Processors does not support the EM4 core configured with reduced register set.  Users wishing to use this configuration need to use the MetaWare Development Toolkit.
+    $ arc-elf-gcc -mEM -Wl,-Tem5d.lds -nostartfiles crt0.S test.c
 
 
-## EM6
+## EM7D and EM7DFPU
 
-EM6 template has ICCM starting at 0x100 address and 256 MiB RAM starting at 0x10000000. It is assumed that both code and data segments are mapped to RAM and ICCM is not used. Linker script and custom start up file can be downloaded this Gist <https://gist.github.com/anthony-kolesov/7214970>. To compile the application use the following command:
+EM7 template has ICCM starting at 0x200 address and 128 MiB RAM starting at 0x10000000. Code is loaded into ICCM, while RAM is left for the data sections. Linker script and custom crt0.s file can be found in this "toolchain" repository in `extras/em_starter_kit` directory. To compile the application use the following command:
 
-    $ arc-elf-gcc -mEM -Wl,-Tem6.lds -nostartfiles crt0.s test.c
+    $ arc-elf-gcc -mEM -Wl,-Tem7d.lds -nostartfiles crt0.S test.c
 
 
 # Prerequisites
 
 ## Windows
-Windows installer can be downloaded [here](https://github.com/foss-for-synopsys-dwc-arc-processors/arc_gnu_eclipse/releases). It includes GNU tools, OpenOCD and Eclipse IDE with required ARC GNU plugins pre-installed.
+Software isntaller for Windows can be downloaded [here](https://github.com/foss-for-synopsys-dwc-arc-processors/arc_gnu_eclipse/releases). It includes GNU tools, OpenOCD and Eclipse IDE with required ARC GNU plugins pre-installed.
 
 ## Linux
-Toolchain for Linux hosts can be downloaded from the [GNU Toolchain Releases page](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases) as a prebuilt package. It includes GNU tools only. OpenOCD should be built separately. Documentation is available in [OpenOCD GitHub repository](https://github.com/foss-for-synopsys-dwc-arc-processors/openocd/blob/arc-0.7.0-dev-00222/doc/README.ARC). 
+Toolchain for Linux hosts can be downloaded from the [GNU Toolchain Releases page](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases) as a prebuilt package. It includes GNU tools only. OpenOCD should be built separately. Documentation is available in [OpenOCD GitHub repository](https://github.com/foss-for-synopsys-dwc-arc-processors/openocd/blob/arc-0.9-dev-2014.12/doc/README.ARC). 
 
 In a nutshell:
 
     $ git clone https://github.com/foss-for-synopsys-dwc-arc-processors/openocd.git
     $ cd openocd
     $ ./bootstrap
-    $ ./configure --enable-maintainer-mode --disable-werror
+    $ ./configure --disable-werror
     $ make
     $ make install
 
 # Starting OpenOCD
-
-First you need to build OpenOCD on your machine. Follow this document for instructions: https://github.com/foss-for-synopsys-dwc-arc-processors/openocd/blob/arc-0.8-dev-4.8-R3/doc/README.ARC
 
 Start OpenOCD:
 
@@ -51,14 +44,14 @@ Start OpenOCD:
     $ openocd -f /usr/local/share/openocd/scripts/board/snps_em_sk.cfg
 
     @rem on Windows:
-    > openocd -f C:\ARC48\share\openocd\scripts\target\snps_em_sk.cfg
+    > openocd -s C:\arc_gnu\share\openocd\scripts -f C:\arc_gnu\share\openocd\scripts\target\snps_em_sk.cfg
 
-OpenOCD will be waiting for GDB connections on TCP port 3333. OpenOCD can be closed by CTRL+C. It is possible to start OpenOCD from Eclipse as an external application.
+OpenOCD will be waiting for GDB connections on TCP port 3333. OpenOCD can be closed by CTRL+C. It is possible to start OpenOCD from Eclipse as an external application. TCP port 3333 is a default choise of OpenOCD, it is not ARC-specific, however it might be already occupied by other application. To use another port add argument: `-c "gdb_port <port-number>"` to the OpenOCD arguments *before* the `-f <cfg>` argument.
 
 # Connecting GDB to OpenOCD
 
 Write a sample application:
-```
+```c
 /* simple.c */
 int main(void) {
     int a, b, c;
@@ -71,12 +64,12 @@ int main(void) {
 
 Compile it (refer to "Building application" section for details):
 
-    $ arc-elf-gcc -mEM -Wl,-Tem4.lds -nostartfiles crt0.s simple.c
+    $ arc-elf-gcc -mEM -Wl,-Tem5d.lds -nostartfiles crt0.S simple.c -o simple.elf
 
 Run GDB, connect to target and run it:
 
     $ arc-elf32-gdb --quiet simple.elf
-    # connect
+    # connect. Replace 3333 with port of your choise if you changed it when starting OpenOCD
     (gdb) target remote :3333
     # Increase timeout, because OpenOCD sometimes can be slow
     (gdb) set remotetimeout 15
@@ -117,21 +110,25 @@ image.
 
 Build target application:
 
-    $ arceb-elf-gcc -mEM -Wl,-Tem4.lds -nostartfiles crt0.s simple.c
+    $ arceb-elf-gcc -mEM -Wl,-Tem5d.lds -nostartfiles crt0.s simple.c
 
 Edit OpenOCD configuration script (EM Starter Kit is assumed):
 
-<pre><code>--- snps_starter_kit_arc-em.cfg 2013-11-13 17:03:21.556183900 +0400
-+++ snps_starter_kit_arc-em_eb.cfg      2013-11-13 17:03:17.858983900 +0400
-@@ -36,7 +36,7 @@
- echo "Using dbgbase = [format 0x%x $_dbgbase]"
+```diff
+diff --git a/tcl/target/snps_em_sk_fpga.cfg b/tcl/target/snps_em_sk_fpga.cfg
+index 5250e15..e9e9924 100644
+--- a/tcl/target/snps_em_sk_fpga.cfg
++++ b/tcl/target/snps_em_sk_fpga.cfg
+@@ -17,7 +17,7 @@ set _coreid 0
+ set _dbgbase [expr 0x00000000 | ($_coreid &lt;&lt; 13)]
 
  target create $_TARGETNAME arc32 -chain-position $_TARGETNAME \
 -  -coreid 0 -dbgbase $_dbgbase -endian little
 +  -coreid 0 -dbgbase $_dbgbase -endian big
 
- # SRAM: 56KiB at 0x4030.0000
- $_TARGETNAME configure -work-area-phys 0x00000000 \</code></pre>
+ # There is no SRST, so do a software reset
+ $_TARGETNAME configure -event reset-assert arc_common_reset
+```
 
 Subsequent steps are same as for little-endian targets. Note that there is no
-real difference between arc-elf32-gdb and arceb-elf32-gdb GDB executables.
+real difference between arc-elf32-gdb and arceb-elf32-gdb GDB executables - bboth can be used for target of any endianness, names differ only for consistency with other toolchain components.
