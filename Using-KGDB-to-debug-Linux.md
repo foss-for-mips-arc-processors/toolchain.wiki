@@ -14,7 +14,7 @@ Your kernel configuration needs to have the following options set:
 Use the kgdboc option on the kernel boot args to tell KGDB which serial port to use. Kernel bootargs can be modified in the DTS file or can be passed via bootloader if it is used.
 
 Examples: 
-* One serial port, KGDB is shared with console: `console=ttyS0,115200n8 kgdboc=ttyS0,115200
+* One serial port, KGDB is shared with console: `console=ttyS0,115200n8 kgdboc=ttyS0,115200`
 * Two serial ports, one for console, another for KGDB: `console=ttyS0,115200n8 kgdboc=ttyS1,115200`
 
 These examples assume you want to attach gdb to the kernel at a later stage. Alternatively, you can add the kgdbwait option to the command line. With kgdbwait, the kernel waits for a debugger to attach at boot time. In the case of two serial ports, the kernel command line looks like the following:
