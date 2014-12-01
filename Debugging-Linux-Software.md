@@ -5,12 +5,18 @@ Building tool chain
 ===================
 
 Refer to README.md file in the `toolchain` repository to learn how to build
-toolchain for Linux uClibc target. In most cases you would want to run from the
-`toolhain` repository directory:
+toolchain for Linux uClibc target. In most cases you would want to run
+`build-all.sh` script from the `toolhain` repository directory. For example to
+build Linux toolchain for ARC 700 targets:
 
-    $ ./build-all.sh --no-elf32
+    $ ./build-all.sh --no-elf32 --cpu arc700
 
-Toolchain will be installed to the `../INSTALL` directory.
+To build Linux toolchain for ARC HS targets:
+
+    $ ./build-all.sh --no-elf32 --cpu archs
+
+Toolchain will be installed to the `../INSTALL` directory (relatively to
+`build-all.sh` script.)
 
 
 Running Linux
@@ -32,8 +38,10 @@ article](Building-nSIM-OSCI-Linux-Virtual-Platform) for details.
 By default model already contains a prebuilt Linux image that can be used to
 run and debug target applications. If you wish to have your own Linux image,
 then refer to [this article](How-to-build-Linux-kernel-with-GNU-4.8-tools) for
-details.  If you are using Buildroot make sure that gdbserver is selected in
-the `Target packages / Debugging, profiling and benchmarking`.
+details.  If you are using Buildroot and want to debug your software, select
+either gdbserver or full GDB (aka native GDB) in Buildroot configuration in
+`Target packages / Debugging, profiling and benchmarking`. Pros and cons of
+those options are described later in this document.
 
 
 AXS101 SDP
@@ -50,7 +58,7 @@ Server](AXS10x-and-Ashling-GDB-Server). Load
 `<BUILDROOT_OUTPUT>/images/vmlinux` file into the target memory as with any
 baremetal application. Note that if you want to only load `vmlinux` into the
 target memory, you can use `arc-linux-gdb` for this, however if you are going
-to perform a debugging of the Linux kernel, thne you need to have a baremetal
+to perform a debugging of the Linux kernel, then you need to have a baremetal
 debugger: Metaware Debugger or ARC GNU ELF32 GDB.
 
 After loading image into memory start the core.
@@ -61,10 +69,11 @@ To connect to UART terminal of Linux system, use `minicom` application. Run:
 
 That will start minicom in configuration mode. Configure serial port to use
 serial device `/dev/ttyUSB0`, bps/par/bits are `115200 8N1` and both hardware
-and software flow controls are disabled. Save setup as default adn exit from
-Minicom. Restart minicom without `-s` and it will connect to the specified
-serial device. If you want to use another UART device of the target system,
-then you will need to change path to serial device to the desired value.
+and software flow controls are disabled. You can save setup as default so you
+will not need to input it each time. Choose "Exit" option in Minicom menu and
+it will connect to the specified serial device. If you want to use another UART
+device of the target system, then you will need to change path to serial device
+to the desired value.
 
 
 Configuring target system
@@ -133,7 +142,7 @@ file on the target system with following contents:
     ftp     stream  tcp nowait  root    /usr/sbin/ftpd      ftpd -w /
     telnet  stream  tcp nowait  root    /usr/sbin/telnetd   telnetd -i -l /bin/sh
 
-Thus inetd will allow connections to ftpd and telnetd servers on the taget
+Thus inetd will allow connections to ftpd and telnetd servers on the target
 system. Add other services if required.
 
 Rebuild and update rootfs and vmlinux. Start rebuilt system and run `inetd` to
@@ -255,8 +264,8 @@ also read them intensively, so if target file system has a low performance,
 this might be noticeable.
 * Support for native GDB has been added much later to the ARC tool chain, hence
 it is theoretically less stable.
-* Host GDB requires more computational power than gdbserver. This might offset
-all of the gains from exclusion of the networking layer.
+* Full GDB on targetrequires more computational power than gdbserver. This
+  might offset all of the gains from exclusion of the networking layer.
 
 In general it is highly dependent on the target system whether gdbserver or
 native GDB is better and it is up to the software developer to decide what is
