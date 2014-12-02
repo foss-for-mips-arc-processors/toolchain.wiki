@@ -67,7 +67,7 @@ To connect to UART terminal of Linux system, use `minicom` application. Run:
 
     $ sudo minicom -s
 
-That will start minicom in configuration mode. Configure serial port to use
+That will start Minicom in configuration mode. Configure serial port to use
 serial device `/dev/ttyUSB0`, bps/par/bits are `115200 8N1` and both hardware
 and software flow controls are disabled. You can save setup as default so you
 will not need to input it each time. Choose "Exit" option in Minicom menu and
@@ -264,10 +264,10 @@ also read them intensively, so if target file system has a low performance,
 this might be noticeable.
 * Support for native GDB has been added much later to the ARC tool chain, hence
 it is theoretically less stable.
-* Full GDB on targetrequires more computational power than gdbserver. This
+* Full GDB on target requires more computational power than gdbserver. This
   might offset all of the gains from exclusion of the networking layer.
 
-In general it is highly dependent on the target system whether gdbserver or
-native GDB is better and it is up to the software developer to decide what is
-better in their particular case.
+In general it is highly dependent on target system properties and developer
+needs whether gdbserver or native GDB is better and it is up to the software
+developer to decide what is better in their particular case.
 
