@@ -1,7 +1,7 @@
 To debug applications on the AXS10x software development platforms you can use
-OpenOCD. Please use following instructions to download, build and install
-OpenOCD:
-https://github.com/foss-for-synopsys-dwc-arc-processors/openocd/blob/arc-0.8-dev-4.8-R3/doc/README.ARC.
+OpenOCD. Please consult with [OpenOCD
+readme](https://github.com/foss-for-synopsys-dwc-arc-processors/openocd/blob/arc-0.9-dev-2014.12/doc/README.ARC)
+for instructions to download, build and install it.
 
 
 Board Configuration
@@ -16,7 +16,7 @@ First you need to set jumpers and switches on the mainboard:
    Guides depending on what CPU card you are using. Following changes should be
    applied then:
    - SW2401.10 switch should be set to "1" (moved to the left), this will
-     configure bootloader to setup clocks, memory maps and initialize DDR2
+     configure bootloader to setup clocks, memory maps and initialize DDR
      SDRAM.
    - For the core you are going to debug choose "Boot mode" type
      "Autonomously", this is done by moving top two switches of the respective
@@ -122,14 +122,13 @@ Then modify board configuration file used (`board/snps_axs101.cfg` or
 `board/snps_axs102.cfg`): replace reference to `snps_sdp.cfg` with reference to
 `digilent-hs1.cfg` or `digilent-hs2.cfg` file, depending on what you are using.
 
-Reset board and restart OpenOCD.
+Restart OpenOCD.
 
 
 Using OpenOCD with only one core in the JTAG chain
 --------------------------------------------------
 
-It is possible to reduce JTAG chain on the CPU card to the single core. This
-reduces overhead on JTAG communication channel.
+It is possible to reduce JTAG chain on the CPU card to the single core.
 
 Change positions of TSEL0/TSEL1 (on AXC001) or JP1200/JP1201 (on AXC002) to
 reduce JTAG chain to a particular core. Follow AXC00x CPU Card User Guide for
@@ -156,7 +155,7 @@ Those variables are used in the `target/snps_axc001.cfg` file: `HAS_EM6`,
 only single ARC 600 core in the JTAG chain). Those variables are used in the
 `target/snps_axc002.cfg` file: `HAS_HS34` and `HAS_HS36`.
 
-When JTAG chain is modified TCP port number for OpenOCD is modified
+When JTAG chain is modified, TCP port number for OpenOCD is modified
 accordingly. If only one core is in the chain, than it is assigned 3333 TCP
 port number. In case of AS221 TCP port 3333 is assigned to core 2, while port
 3334 is assigned to core 1.
