@@ -1,5 +1,10 @@
-> Note: the Ashling GDB Server software for ARC is implemented by Ashling and delivered as part of the Ashling Opella-XD probe for ARC processors product. This guide aims to provide all necessary information to successfully debug ARC applications using the GNU toolchain for ARC and the Ashling GDB server, however for all issues related to the Ashling GDB Server application, user should contact [Ashling Microsystems
-Ltd.](http://www.ashling.com/) for further assistance. 
+> Note: the Ashling GDB Server software for ARC is implemented by Ashling and
+> delivered as part of the Ashling Opella-XD probe for ARC processors product.
+> This guide aims to provide all necessary information to successfully debug
+> ARC applications using the GNU toolchain for ARC and the Ashling GDB server,
+> however for all issues related to the Ashling GDB Server application, user
+> should contact [Ashling Microsystems Ltd.](http://www.ashling.com/) for
+further assistance.
 
 Ashling GDB Server can be used to debug application running on the AXS10x
 family of software development platforms. Users need to use latest version of
@@ -54,8 +59,8 @@ Specify which target core will be debugged with Ashling GDB Server:
 
     (gdb) set arc opella-target <OPELLA_TARGET>
 
-where `<OPELLA_TARGET>` is one of `arc600`, `arc700` or `arcem` (recall that EM
-and HS are the same in this context).
+where `<OPELLA_TARGET>` is one of `arc600`, `arc700` or `arcem` (EM and HS are
+the same in this context).
 
 Connect to the target GDB server:
 
@@ -82,7 +87,7 @@ Known issues
 *  Passing option `--tap-number 2` will cause GDB Server to print that it
 opened connection on port 2331 for core 2, however that is not true, instead
 GDB Server will create this connection for core 1. Therefore if your JTAG
-chains contains multiple ARC TAPs you _must_ specify all of them in the
+chain contains multiple ARC TAPs you _must_ specify all of them in the
 argument to `--tap-number` option.
 
 *  XML register file is specified only once in the GDB Server argument, that
@@ -97,8 +102,8 @@ workaround this issue remove HS34 from the JTAG chain (remove JP1200 jumper on
 the AXC002 card, remove `--scan-file` and `--tap-number` options from Ashling
 GDB Server command line). If you need both HS34 and HS36 in the JTAG chain use
 OpenOCD instead of Ashling GDB Server. Why this problem happens is a mystery,
-since HS36 works ok when it is single in the JTAG chain, and HS34 always work
-fine; this is likely a problem with Ashling GDB Server.
+since HS36 works without problems when it is single in the JTAG chain, and HS34
+always work fine; this is likely a problem with Ashling GDB Server.
 
 *  GDB Server prints out those messages when working with ARC EM and ARC HS
 cores:
@@ -108,4 +113,4 @@ Error: Core is running (unexpected), attempting to halt...
 Error: Unable to halt core
 ```
    Despite "Error" status there are no known observable consequences for the
-the user. Ignore those.
+the user. Ignore those messages.
