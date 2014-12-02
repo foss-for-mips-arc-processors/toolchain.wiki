@@ -13,7 +13,7 @@ tools:
 It is generally recommended to use Buildroot when possible. Building kernel
 manually requires understanding of what files should be in the ramfs and thus
 is recommended only for advanced users and only for those situations which can
-not be handled with Buildroot process, though manual process gives more
+not be handled with Buildroot process, though manual process gives more precise
 control.
 
 
@@ -40,19 +40,20 @@ reasons to choose one or another:
 storage space then when using a prebuilt one. On a modern Xeon-based
 workstation with SSD we are talking about around 15 extra minutes, however
 virtual machine running on dual-core laptop with HDD can take more than an hour
-for this exercise (and can run out of RAM allocated to it...).
+for this exercise (and this virtual machine should have more than 1GiB or RAM
+memory allocated to it).
 
 2. Prebuilt tool chain has a fixed uClibc configuration. It will not be suitable
-for cases when target application requires some system call or other libc
-feature that is not enabled in default uClibc configuration for ARC.
+for cases when target application requires some system calls or other libc
+features that are not enabled in default uClibc configuration for ARC.
 
 This guide will cover both cases.
 
 
 ### Configuring Buildroot to use internal tool chain
 
-If you want Buildroot to build tool chain for you, then create `.config` file
-with the following content:
+To configure Buildroot to build tool chain, create `.config` file with the
+following content:
 
 ```KConfig
 BR2_arcle=y
@@ -65,7 +66,7 @@ BR2_TOOLCHAIN_BUILDROOT_CXX=y
 BR2_LINUX_KERNEL=y
 BR2_LINUX_KERNEL_CUSTOM_GIT=y
 BR2_LINUX_KERNEL_CUSTOM_REPO_URL="https://github.com/foss-for-synopsys-dwc-arc-processors/linux.git"
-BR2_LINUX_KERNEL_CUSTOM_REPO_VERSION="arc-3.13"
+BR2_LINUX_KERNEL_CUSTOM_REPO_VERSION="arc-3.13-unified"
 BR2_LINUX_KERNEL_DEFCONFIG="axs103"
 BR2_LINUX_KERNEL_VMLINUX=y
 BR2_PACKAGE_GDB=y
@@ -76,9 +77,9 @@ BR2_TARGET_ROOTFS_INITRAMFS=y
 BR2_TARGET_ROOTFS_TAR_GZIP=y
 ```
 
-Configuration above is for ARC HS Processors. If you want to build Tool chain
-and Linux for ARC 770D processors then replace line `BR2_archs38=y` with
-`BR2_arc770d=y`
+Configuration above is for ARC HS Processors. To build Tool chain and Linux for
+ARC 770D processors replace line `BR2_archs38=y` with `BR2_arc770d=y` and
+set `BR2_LINUX_KERNEL_DEFCONFIG` to `axs101`.
 
 Then run Buildroot to create a complete configuration (above configuration
 contains only options that has values different from their defaults):
@@ -88,8 +89,8 @@ contains only options that has values different from their defaults):
 
 ### Configuring Buildroot to use prebuilt tool chain
 
-If you want to use tool chain prebuilt by Synopsys, then create `.config` file
-with following content:
+To configure Buildroot to use tool chain prebuilt by Synopsys, create `.config`
+file with following content:
 
 ```KConfig
 BR2_arcle=y
@@ -105,7 +106,7 @@ BR2_TOOLCHAIN_EXTERNAL_CXX=y
 BR2_LINUX_KERNEL=y
 BR2_LINUX_KERNEL_CUSTOM_GIT=y
 BR2_LINUX_KERNEL_CUSTOM_REPO_URL="https://github.com/foss-for-synopsys-dwc-arc-processors/linux.git"
-BR2_LINUX_KERNEL_CUSTOM_REPO_VERSION="arc-3.13"
+BR2_LINUX_KERNEL_CUSTOM_REPO_VERSION="arc-3.13-unified"
 BR2_LINUX_KERNEL_DEFCONFIG="axs103"
 BR2_LINUX_KERNEL_VMLINUX=y
 BR2_PACKAGE_GDB=y
@@ -116,14 +117,14 @@ BR2_TARGET_ROOTFS_INITRAMFS=y
 BR2_TARGET_ROOTFS_TAR_GZIP=y
 ```
 
-Configuration above is for ARC HS Processors. If you want to build Linux for
-ARC 770D processors then replace line `BR2_archs38=y` with `BR2_arc770d=y` and
-line
-`BR2_TOOLCHAIN_EXTERNAL_PATH="$(TOPDIR)/../arc_gnu_2014.12_prebuilt_uclibc_le_archs_linux_install`
-with
-`BR2_TOOLCHAIN_EXTERNAL_PATH="$(TOPDIR)/../arc_gnu_2014.12_prebuilt_uclibc_le_arc700_linux_install`.
-Also in this configuration it is assumed that prebuilt tool chain directory is a
-sibling of `buildroot` directory.
+Configuration above is for ARC HS Processors. To build Linux for ARC 770D
+processors replace line `BR2_archs38=y` with `BR2_arc770d=y`, set
+`BR2_TOOLCHAIN_EXTERNAL_PATH` to
+`$(TOPDIR)/../arc_gnu_2014.12_prebuilt_uclibc_le_arc700_linux_install` and set
+`BR2_LINUX_KERNEL_DEFCONFIG` to `axs101`.
+
+In the configuration above it is assumed that prebuilt tool chain directory is
+a sibling of `buildroot` directory.
 
 Then run Buildroot to create a complete configuration (above configuration
 contains only options that has values different from their defaults):
@@ -133,10 +134,10 @@ contains only options that has values different from their defaults):
 
 ### General Buildroot configuration
 
-You can make additional Buildroot changes by typing `make menuconfig` or any of
-its GUI sibling options. There you can select additional packages for you
-target system. Default configuration provided in this guide adds only GDB and
-gdbserver on top of standard packages.
+It is possible to make additional Buildroot changes by typing `make menuconfig`
+or any of its GUI sibling options. There it is possible to select additional
+packages for the target system. Default configuration provided in this guide
+adds only GDB and gdbserver on top of standard packages.
 
 After that the final step is just:
 
@@ -166,8 +167,8 @@ Building kernel manually
 You need to have an already built Linux tool chain for ARC. Build instructions
 are in
 [README.md](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/blob/arc-4.8-dev/README.md).
-Add tool chain binaries to your PATH environment variable. Following
-instruction assume that INSTALL_ROOT is the path to your tool chain
+Add tool chain binaries to the PATH environment variable. Following
+instruction assumes that INSTALL_ROOT is the path to tool chain
 installation directory.
 
 You can run Linux kernel for DesignWare ARC Cores on following target systems:
@@ -193,18 +194,20 @@ For Linux for ARC 770D:
     $ tar xzf arc_initramfs_12_2013_gnu_4_8_ABI_v3.tgz
 
 In most cases default rootfs is sufficient so it is possible to [skip to the
-next section](#building-kernel). If you need to change something in rootfs then
-continue with following steps.  Add latest shared libraries to rootfs and
-remove libstdc++ if you don't need it, it is very large and consumes a lot of
-space. Note that if you are building for ARC 770D, then you need to replace
-`arc_initramfs_hs` with `arc_initramfs`:
+next section](#building-kernel).
+
+To change something in rootfs then continue with following steps.  Add latest
+shared libraries to rootfs and remove libstdc++ in case they are not required,
+libstdc++ is very large and consumes a lot of space. Note that when building
+for ARC 770D, `arc_initramfs_hs` should be replaced with `arc_initramfs` in
+commands:
 
     $ rm -f arc_initramf_hs/lib/*so*
     $ cp -rvfd ${INSTALL_ROOT}/arc-snps-linux-uclibc/sysroot/lib/*.so* arc_initramfs_hs/lib
     $ rm -f arc_initramfs_hs/lib/*stdc++*
 
-Get Busybox, configure it, build and install. By default Linux tool chain has
-IP v6 switched off, but BusyBox has it switched on.
+Download Busybox surce, configure it, build and install. By default Linux tool
+chain has IP v6 switched off, but BusyBox has it switched on.
 
     $ rm -f arc_initramfs_hs/bin/busybox*
     $ wget http://busybox.net/downloads/busybox-1.22.1.tar.bz2
@@ -238,27 +241,27 @@ Change directory to the Linux directory:
 
     $ cd $SRC_ROOT/linux
 
-Configure Linux for you target platform.
+Configure Linux for desired target platform.
 
 * For AXS103 Software Development Platform:
 
-    $ make ARCH=arc axs103_defconfig
+        $ make ARCH=arc axs103_defconfig
 
 * For AXS101 Software Development Platform:
 
-    $ make ARCH=arc axs101_defconfig
+        $ make ARCH=arc axs101_defconfig
 
 * For Linux Virtual Platform for HS38:
 
-    $ make ARCH=arc nsimosci_hs_defconfig
+        $ make ARCH=arc nsimosci_hs_defconfig
 
 * For Linux Virtual Platform for HS38x2:
 
-    $ make ARCH=arc nsimosci_hs_smp_defconfig
+        $ make ARCH=arc nsimosci_hs_smp_defconfig
 
 * For Linux Virtual Platform for ARC770D:
 
-    $ make ARCH=arc nsimosci_defconfig
+        $ make ARCH=arc nsimosci_defconfig
 
 
 Now build Linux image:
@@ -267,7 +270,7 @@ Now build Linux image:
 
 `vmlinux` kernel image is ready.
 
-Please note, that default configuration for ARC Linux is not a
+Please note, that default configurations for ARC Linux are not a
 run-on-everything configuration. Many critical hardware parameters like cache
 characteristics, RAM size, etc are hardcoded into kernel configuration and has
 to be edited to match target hardware. Also peripheral devices may need
