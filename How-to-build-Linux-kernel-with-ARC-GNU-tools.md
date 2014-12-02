@@ -11,7 +11,7 @@ tools:
 2. manually
 
 It is generally recommended to use Buildroot when possible. Building kernel
-manually requires understanding of what files should be in the ramfs and thus
+manually requires understanding of what files should be in the rootfs and thus
 is recommended only for advanced users and only for those situations which can
 not be handled with Buildroot process, though manual process gives more precise
 control.
@@ -52,7 +52,7 @@ This guide will cover both cases.
 
 ### Configuring Buildroot to use internal tool chain
 
-To configure Buildroot to build tool chain, create `.config` file with the
+To configure Buildroot to build tool chain, create `.config` file with
 following content:
 
 ```KConfig
@@ -96,7 +96,8 @@ file with following content:
 BR2_arcle=y
 BR2_archs38=y
 BR2_TOOLCHAIN_EXTERNAL=y
-BR2_TOOLCHAIN_EXTERNAL_PATH="$(TOPDIR)/../arc_gnu_2014.12_prebuilt_uclibc_le_archs_linux_install"
+BR2_TOOLCHAIN_EXTERNAL_DOWNLOAD=y
+BR2_TOOLCHAIN_EXTERNAL_URL="https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2014.12-rc1/arc_gnu_2014.12_prebuilt_uclibc_le_archs_linux_install.tar.gz"
 BR2_TOOLCHAIN_EXTERNAL_HEADERS_3_15=y
 BR2_TOOLCHAIN_EXTERNAL_LARGEFILE=y
 BR2_TOOLCHAIN_EXTERNAL_LOCALE=y
@@ -117,11 +118,11 @@ BR2_TARGET_ROOTFS_INITRAMFS=y
 BR2_TARGET_ROOTFS_TAR_GZIP=y
 ```
 
-Configuration above is for ARC HS Processors. To build Linux for ARC 770D
-processors replace line `BR2_archs38=y` with `BR2_arc770d=y`, set
-`BR2_TOOLCHAIN_EXTERNAL_PATH` to
-`$(TOPDIR)/../arc_gnu_2014.12_prebuilt_uclibc_le_arc700_linux_install` and set
-`BR2_LINUX_KERNEL_DEFCONFIG` to `axs101`.
+Configuration above is for ARC HS Processors and will automatically download
+toolchain. To build Linux for ARC 770D processors replace line `BR2_archs38=y`
+with `BR2_arc770d=y`, set `BR2_TOOLCHAIN_EXTERNAL_URL` to
+`https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2014.12-rc1/arc_gnu_2014.12_prebuilt_uclibc_le_arc700_linux_install.tar.gz`
+and set `BR2_LINUX_KERNEL_DEFCONFIG` to `axs101`.
 
 In the configuration above it is assumed that prebuilt tool chain directory is
 a sibling of `buildroot` directory.
@@ -196,8 +197,8 @@ For Linux for ARC 770D:
 In most cases default rootfs is sufficient so it is possible to [skip to the
 next section](#building-kernel).
 
-To change something in rootfs then continue with following steps.  Add latest
-shared libraries to rootfs and remove libstdc++ in case they are not required,
+To change something in rootfs continue with following steps. Add latest shared
+libraries to rootfs and remove libstdc++ in case they are not required,
 libstdc++ is very large and consumes a lot of space. Note that when building
 for ARC 770D, `arc_initramfs_hs` should be replaced with `arc_initramfs` in
 commands:
