@@ -144,6 +144,21 @@ After that the final step is just:
 
     $ make
 
+Note that when Buildroot internal toolchain is used instead of a prebuilt
+toolchain, Buildroot will use latest release GNU toolchain for ARC. To build
+toolchain for some different release, for example one of the newer release
+candidates, it is required to set several `make` variables: `BR2_GCC_VERSION`,
+`BR2_GDB_VERSION`, `BR2_BINUTILS_VERSION` and `BR2_UCLIBC_VERSION_STRING`, each
+of those variables should be set to the desired release tag. For example to
+build GNU Toolchain for ARC 2014.12 RC3:
+
+    $ make BR2_{GCC,BINUTILS,GDB}_VERSION=arc-2014.12-rc3 BR2_UCLIBC_VERSION_STRING=arc-2014.12-rc3
+
+When prebuilt toolchain is used, path to the prebuilt tarball defines what
+version is used (see `BR2_TOOLCHAIN_EXTERNAL_URL`). However if GDB is selected
+to be built for target, then `BR2_GDB_VERSION` should be set to build desired
+GDB version.
+
 You will find the root file system in a series of `output/images/rootfs.*`
 files - this is same file system, just in different formats: ext2, cpio and
 tar.gz. You will find kernel image with built-in ramfs in
