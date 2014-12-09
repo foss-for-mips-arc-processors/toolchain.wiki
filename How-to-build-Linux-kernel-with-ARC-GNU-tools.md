@@ -97,7 +97,7 @@ BR2_arcle=y
 BR2_archs38=y
 BR2_TOOLCHAIN_EXTERNAL=y
 BR2_TOOLCHAIN_EXTERNAL_DOWNLOAD=y
-BR2_TOOLCHAIN_EXTERNAL_URL="https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2014.12-rc2/arc_gnu_2014.12_prebuilt_uclibc_le_archs_linux_install.tar.gz"
+BR2_TOOLCHAIN_EXTERNAL_URL="https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2014.12-rc3/arc_gnu_2014.12_prebuilt_uclibc_le_archs_linux_install.tar.gz"
 BR2_TOOLCHAIN_EXTERNAL_HEADERS_3_15=y
 BR2_TOOLCHAIN_EXTERNAL_LARGEFILE=y
 BR2_TOOLCHAIN_EXTERNAL_LOCALE=y
@@ -121,7 +121,7 @@ BR2_TARGET_ROOTFS_TAR_GZIP=y
 Configuration above is for ARC HS Processors and will automatically download
 toolchain. To build Linux for ARC 770D processors replace line `BR2_archs38=y`
 with `BR2_arc770d=y`, set `BR2_TOOLCHAIN_EXTERNAL_URL` to
-`https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2014.12-rc2/arc_gnu_2014.12_prebuilt_uclibc_le_arc700_linux_install.tar.gz`
+`https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2014.12-rc3/arc_gnu_2014.12_prebuilt_uclibc_le_arc700_linux_install.tar.gz`
 and set `BR2_LINUX_KERNEL_DEFCONFIG` to `axs101`.
 
 In the configuration above it is assumed that prebuilt tool chain directory is
