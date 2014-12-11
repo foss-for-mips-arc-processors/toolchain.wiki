@@ -164,7 +164,8 @@ candidates, it is required to set several `make` variables: `BR2_GCC_VERSION`,
 of those variables should be set to the desired release tag. For example to
 build GNU Toolchain for ARC 2014.12 RC3:
 
-    $ make BR2_{GCC,BINUTILS,GDB}_VERSION=arc-2014.12-rc3 BR2_UCLIBC_VERSION_STRING=arc-2014.12-rc3
+    $ make BR2_{{GCC,BINUTILS}_VERSION,UCLIBC_VERSION_STRING}=arc-2014.12-rc3 \
+          BR2_GDB_VERSION=arc-2014.12-rc3-gdb
 
 When prebuilt toolchain is used, path to the prebuilt tarball defines what
 version is used (see `BR2_TOOLCHAIN_EXTERNAL_URL`). However if GDB is selected
