@@ -16,6 +16,10 @@ is recommended only for advanced users and only for those situations which can
 not be handled with Buildroot process, though manual process gives more precise
 control.
 
+Regardless of the chosen process Linux for ARC will be built by the GNU tool
+chain for ARC, which has a set of prerequisites and requirement. List of those
+prerequisites can be found in the Releases Notes of the GNU tool chain for ARC.
+
 
 Buildroot
 ---------
@@ -148,6 +152,22 @@ or any of its GUI sibling options (see `make help` for details`). There it is
 possible to select additional packages for the target system. Default
 configuration provided in this guide adds only GDB and gdbserver on top of
 standard packages.
+
+
+### Adding additional files to the ramfs of  Linux image
+
+To copy additional files to the final Linux image (like test applications):
+
+1. Create a directory with files to copy. This directory will be merged with
+the target file system file system, so if there is `usr/share/awesome.txt` in
+this directory, then Linux ramfs will contain same file as
+`/usr/share/awesome.txt`.
+
+2. Set Buildroot configuration parameter `BR2_ROOTFS_OVERLAY` in the
+`buildroot/.config` file to the path to this directory.
+
+3. Buildroot will copy files from this directory to the target directory when
+building Linux image.
 
 
 ### Building kernel image
