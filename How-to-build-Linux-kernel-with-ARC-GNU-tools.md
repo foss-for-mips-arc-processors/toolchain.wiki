@@ -75,16 +75,12 @@ BR2_PACKAGE_GDB_DEBUGGER=y
 BR2_TARGET_ROOTFS_EXT2=y
 BR2_TARGET_ROOTFS_INITRAMFS=y
 BR2_TARGET_ROOTFS_TAR_GZIP=y
+BR2_TARGET_GENERIC_GETTY_PORT=ttyS3
 ```
 
 Configuration above is for ARC HS Processors. To build Tool chain and Linux for
 ARC 770D processors replace line `BR2_archs38=y` with `BR2_arc770d=y` and
 set `BR2_LINUX_KERNEL_DEFCONFIG` to `axs101`.
-
-Then run Buildroot to create a complete configuration (above configuration
-contains only options that has values different from their defaults):
-
-    $ make olddefconfig
 
 
 ### Configuring Buildroot to use prebuilt tool chain
@@ -116,6 +112,7 @@ BR2_PACKAGE_GDB_DEBUGGER=y
 BR2_TARGET_ROOTFS_EXT2=y
 BR2_TARGET_ROOTFS_INITRAMFS=y
 BR2_TARGET_ROOTFS_TAR_GZIP=y
+BR2_TARGET_GENERIC_GETTY_PORT=ttyS3
 ```
 
 Configuration above is for ARC HS Processors and will automatically download
@@ -124,21 +121,36 @@ with `BR2_arc770d=y`, set `BR2_TOOLCHAIN_EXTERNAL_URL` to
 `https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2014.12-rc3/arc_gnu_2014.12_prebuilt_uclibc_le_arc700_linux_install.tar.gz`
 and set `BR2_LINUX_KERNEL_DEFCONFIG` to `axs101`.
 
-In the configuration above it is assumed that prebuilt tool chain directory is
+In the configurations above it is assumed that prebuilt tool chain directory is
 a sibling of `buildroot` directory.
 
-Then run Buildroot to create a complete configuration (above configuration
-contains only options that has values different from their defaults):
+
+### General Buildroot configuration tips
+
+To build vmlinux image for the virtual targets, instead of AXS10x boards it is
+required to set an appropriate serial device (ttyS0) for the console. Remove
+following line from the above defconfigs (ttyS0 is default, so there is no
+need to set it explicitly):
+
+    BR2_TARGET_GENERIC_GETTY_PORT=ttyS3
+
+After configuration is created it is required to run Buildroot to create a
+complete configuration (above configurations are so called "defconfigs", which
+contain only options that has values different from their defaults):
 
     $ make olddefconfig
 
+It is possible to make additional Buildroot changes by typing
 
-### General Buildroot configuration
+    $ make menuconfig
 
-It is possible to make additional Buildroot changes by typing `make menuconfig`
-or any of its GUI sibling options. There it is possible to select additional
-packages for the target system. Default configuration provided in this guide
-adds only GDB and gdbserver on top of standard packages.
+or any of its GUI sibling options (see `make help` for details`). There it is
+possible to select additional packages for the target system. Default
+configuration provided in this guide adds only GDB and gdbserver on top of
+standard packages.
+
+
+### Building kernel image
 
 After that the final step is just:
 
