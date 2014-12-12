@@ -19,6 +19,17 @@ control.
 Regardless of the chosen process Linux for ARC will be built by the GNU tool
 chain for ARC, which has a set of prerequisites and requirement. List of those
 prerequisites can be found in the Releases Notes of the GNU tool chain for ARC.
+Minimum requirements include:
+
+* Host OS:
+  - RHEL 6 or later
+  - Ubuntu 14.04 LTS or later
+* GNU tool chain for ARC:
+  - 4.8 or later for Linux for ARC 700 (2014.12 is recommended)
+  - 2014.12 or later for Linux for ARC HS
+* make version at least 3.81
+* rsync version at least 3.0
+* git
 
 
 Buildroot
