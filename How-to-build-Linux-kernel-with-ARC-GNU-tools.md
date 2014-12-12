@@ -80,7 +80,7 @@ BR2_PTHREAD_DEBUG=y
 BR2_TOOLCHAIN_BUILDROOT_CXX=y
 BR2_LINUX_KERNEL=y
 BR2_LINUX_KERNEL_CUSTOM_GIT=y
-BR2_LINUX_KERNEL_CUSTOM_REPO_URL="https://github.com/foss-for-synopsys-dwc-arc-processors/linux.git"
+BR2_LINUX_KERNEL_CUSTOM_REPO_URL="git://github.com/foss-for-synopsys-dwc-arc-processors/linux.git"
 BR2_LINUX_KERNEL_CUSTOM_REPO_VERSION="arc-3.13"
 BR2_LINUX_KERNEL_DEFCONFIG="axs103"
 BR2_LINUX_KERNEL_VMLINUX=y
@@ -100,8 +100,11 @@ set `BR2_LINUX_KERNEL_DEFCONFIG` to `axs101`.
 
 ### Configuring Buildroot to use prebuilt tool chain
 
-To configure Buildroot to use tool chain prebuilt by Synopsys, create `.config`
-file with following content:
+Choice of configuration to use depends on which one of the development
+platforms will be used to run Linux for ARC: AXS103, AXS103 VDK or AXS101.
+
+To configure Buildroot to use tool chain prebuilt by Synopsys and build Linux
+for AXS103 SDP with ARC HS38, create `.config` file with following content:
 
 ```KConfig
 BR2_arcle=y
@@ -117,7 +120,7 @@ BR2_TOOLCHAIN_EXTERNAL_INET_RPC=y
 BR2_TOOLCHAIN_EXTERNAL_CXX=y
 BR2_LINUX_KERNEL=y
 BR2_LINUX_KERNEL_CUSTOM_GIT=y
-BR2_LINUX_KERNEL_CUSTOM_REPO_URL="https://github.com/foss-for-synopsys-dwc-arc-processors/linux.git"
+BR2_LINUX_KERNEL_CUSTOM_REPO_URL="git://github.com/foss-for-synopsys-dwc-arc-processors/linux.git"
 BR2_LINUX_KERNEL_CUSTOM_REPO_VERSION="arc-3.13"
 BR2_LINUX_KERNEL_DEFCONFIG="axs103"
 BR2_LINUX_KERNEL_VMLINUX=y
@@ -130,14 +133,35 @@ BR2_TARGET_ROOTFS_TAR_GZIP=y
 BR2_TARGET_GENERIC_GETTY_PORT=ttyS3
 ```
 
-Configuration above is for ARC HS Processors and will automatically download
-toolchain. To build Linux for ARC 770D processors replace line `BR2_archs38=y`
-with `BR2_arc770d=y`, set `BR2_TOOLCHAIN_EXTERNAL_URL` to
-`https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2014.12-rc3/arc_gnu_2014.12_prebuilt_uclibc_le_arc700_linux_install.tar.gz`
-and set `BR2_LINUX_KERNEL_DEFCONFIG` to `axs101`.
+To configure Buildroot to use tool chain prebuilt by Synopsys and build Linux
+for AXS101 SDP with ARC 770D, create `.config` file with following content:
 
-In the configurations above it is assumed that prebuilt tool chain directory is
-a sibling of `buildroot` directory.
+```KConfig
+BR2_arcle=y
+BR2_arc770d=y
+BR2_TOOLCHAIN_EXTERNAL=y
+BR2_TOOLCHAIN_EXTERNAL_DOWNLOAD=y
+BR2_TOOLCHAIN_EXTERNAL_URL="https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2014.12-rc3/arc_gnu_2014.12_prebuilt_uclibc_le_arc700_linux_install.tar.gz"
+BR2_TOOLCHAIN_EXTERNAL_HEADERS_3_15=y
+BR2_TOOLCHAIN_EXTERNAL_LARGEFILE=y
+BR2_TOOLCHAIN_EXTERNAL_LOCALE=y
+# BR2_TOOLCHAIN_EXTERNAL_HAS_THREADS_NPTL is not set
+BR2_TOOLCHAIN_EXTERNAL_INET_RPC=y
+BR2_TOOLCHAIN_EXTERNAL_CXX=y
+BR2_LINUX_KERNEL=y
+BR2_LINUX_KERNEL_CUSTOM_GIT=y
+BR2_LINUX_KERNEL_CUSTOM_REPO_URL="git://github.com/foss-for-synopsys-dwc-arc-processors/linux.git"
+BR2_LINUX_KERNEL_CUSTOM_REPO_VERSION="arc-3.13"
+BR2_LINUX_KERNEL_DEFCONFIG="axs101"
+BR2_LINUX_KERNEL_VMLINUX=y
+BR2_PACKAGE_GDB=y
+BR2_PACKAGE_GDB_SERVER=y
+BR2_PACKAGE_GDB_DEBUGGER=y
+BR2_TARGET_ROOTFS_EXT2=y
+BR2_TARGET_ROOTFS_INITRAMFS=y
+BR2_TARGET_ROOTFS_TAR_GZIP=y
+BR2_TARGET_GENERIC_GETTY_PORT=ttyS3
+```
 
 
 ### General Buildroot configuration tips
@@ -148,6 +172,15 @@ following line from the above defconfigs (ttyS0 is default, so there is no
 need to set it explicitly):
 
     BR2_TARGET_GENERIC_GETTY_PORT=ttyS3
+
+Linux repository contains several additional configurations in addition to
+AXS10x ones. To build kernel with one of those configurations, Buildroot
+property `BR2_LINUX_KERNEL_DEFCONFIG` must be set to the desired defconfig
+name. For example
+
+    BR2_LINUX_KERNEL_DEFCONFIG=nsim_hs
+
+Will tell Buildroot to configure Linux using `nsim_hs_defconfig` configuration.
 
 After configuration is created it is required to run Buildroot to create a
 complete configuration (above configurations are so called "defconfigs", which
@@ -201,7 +234,9 @@ build GNU Toolchain for ARC 2014.12 RC3:
 When prebuilt toolchain is used, path to the prebuilt tarball defines what
 version is used (see `BR2_TOOLCHAIN_EXTERNAL_URL`). However if GDB is selected
 to be built for target, then `BR2_GDB_VERSION` should be set to build desired
-GDB version.
+GDB version:
+
+    $ make BR2_GDB_VERSION=arc-2014.12-rc3-gdb
 
 You will find the root file system in a series of `output/images/rootfs.*`
 files - this is same file system, just in different formats: ext2, cpio and
@@ -262,7 +297,7 @@ libstdc++ is very large and consumes a lot of space. Note that when building
 for ARC 770D, `arc_initramfs_hs` should be replaced with `arc_initramfs` in
 commands:
 
-    $ rm -f arc_initramf_hs/lib/*so*
+    $ rm -f arc_initramf_hs/lib/*.so*
     $ cp -rvfd ${INSTALL_ROOT}/arc-snps-linux-uclibc/sysroot/lib/*.so* arc_initramfs_hs/lib
     $ rm -f arc_initramfs_hs/lib/*stdc++*
 
@@ -311,19 +346,6 @@ Configure Linux for desired target platform.
 
         $ make ARCH=arc axs101_defconfig
 
-* For Linux Virtual Platform for HS38:
-
-        $ make ARCH=arc nsimosci_hs_defconfig
-
-* For Linux Virtual Platform for HS38x2:
-
-        $ make ARCH=arc nsimosci_hs_smp_defconfig
-
-* For Linux Virtual Platform for ARC770D:
-
-        $ make ARCH=arc nsimosci_defconfig
-
-
 Now build Linux image:
 
     $ make ARCH=arc
@@ -335,13 +357,3 @@ run-on-everything configuration. Many critical hardware parameters like cache
 characteristics, RAM size, etc are hardcoded into kernel configuration and has
 to be edited to match target hardware. Also peripheral devices may need
 additional drivers and entry in kernel device tree.
-
-
-Notes on Kernel for nSIM Virtual Platform in Headless Mode
-----------------------------------------------------------
-
-Default configuration for nSIM Virtual Platform contains drivers for Pixel
-Graphics Unit, PS/2-like input and UART16550 terminal. None of drivers will
-work with Platform built in headless mode - they will attempt to access memory
-at unmapped addresses. In kernel configuration disable `INPUT_KEYBOARD`,
-`INPUT_MOUSE`, `SERIAL_8250` and frame buffer device `FB`.
