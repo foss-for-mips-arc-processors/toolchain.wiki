@@ -42,9 +42,9 @@ those into a file system image.
 Essentially, Buildroot itself is a set of Makefiles. The packages are
 downloaded by these Makefiles and are not included in Buildroot itself.
 
-To get started, a Buildroot git repository needs to be cloned:
+To get started, ARC Buildroot git repository needs to be cloned:
 
-    $ git clone git://git.busybox.net/buildroot
+    $ git clone git@github.com:foss-for-synopsys-dwc-arc-processors/buildroot.git
     $ cd buildroot
 
 Before we continue it has to be noted, that Buildroot can build GNU Tool chain
