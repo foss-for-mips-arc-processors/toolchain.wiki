@@ -1,3 +1,15 @@
+### 9000840961: Cannot build PDF documentation on RHEL7
+
+#### Description:
+GNU tool chain for ARC build hangs on RHEL 7 and CentOS 7 systems at the
+stage of documentation build.
+
+#### Workaround:
+Pass `--no-pdf` option when running `build-all.sh` script. Documentation PDFs
+are available in ARC_Bookshelf.zip of tool chain release.
+
+***
+
 ### 9000631432: GCC 4.8 link time optimizations (lto) not supported for ARC
 
 #### Description: 
