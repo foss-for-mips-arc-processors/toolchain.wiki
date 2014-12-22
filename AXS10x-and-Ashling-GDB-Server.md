@@ -35,7 +35,8 @@ Use GDB to connect to the core you want to debug. `<ARC_REG_FILE>` is a path to
 a file with AUX register definitions for the core you are going to debug. Files
 for ARC 600 and ARC 700 are shipped with Ashling GDB Server, file for EM and HS
 (they share one file) is located in this `toolchain` repository as
-`extras/opella-xd/arc-opella-em.xml`.
+`extras/opella-xd/arc-opella-em.xml` or [here]
+(https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/blob/arc-4.8-dev/extras/opella-xd/arc-opella-em.xml).
 
 To run with AXS101 with all four cores in a chain:
 
