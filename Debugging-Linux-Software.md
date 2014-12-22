@@ -37,7 +37,7 @@ article](Building-nSIM-OSCI-Linux-Virtual-Platform) for details.
 
 By default model already contains a prebuilt Linux image that can be used to
 run and debug target applications. If you wish to have your own Linux image,
-then refer to [this article](How-to-build-Linux-kernel-with-GNU-4.8-tools) for
+then refer to [this article](How-to-build-Linux-kernel-with-ARC-GNU-tools) for
 details.  If you are using Buildroot and want to debug your software, select
 either gdbserver or full GDB (aka native GDB) in Buildroot configuration in
 `Target packages / Debugging, profiling and benchmarking`. Pros and cons of
@@ -47,7 +47,7 @@ those options are described later in this document.
 AXS101 SDP
 ----------
 
-Follow [this article](How-to-build-Linux-kernel-with-GNU-4.8-tools) to build
+Follow [this article](How-to-build-Linux-kernel-with-ARC-GNU-tools) to build
 Linux kernel. You need to specify `axs101` as a defconfig. If you are using
 Buildroot, then you can do this in the `Kernel` configuration section,
 parameter `Defconfig name` aka `BR2_LINUX_KERNEL_DEFCONFIG`.
@@ -270,4 +270,3 @@ it is theoretically less stable.
 In general it is highly dependent on target system properties and developer
 needs whether gdbserver or native GDB is better and it is up to the software
 developer to decide what is better in their particular case.
-
