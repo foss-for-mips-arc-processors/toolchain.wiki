@@ -15,15 +15,17 @@ Board Configuration
 ===================
 
 Board should be configured the same way as for the OpenOCD. Refer to our [wiki
-guide](AXS10x) and to the User Guide of the AXC00x CPU card you are using.
+guide](AXS10x-and-OpenOCD) and to the User Guide of the AXC00x CPU card you are
+using.
 
 
 Running Ashling GDB Server
 ==========================
 
 Options of the Ashling GDB Server are described in its User Manual. It is
-highly recommended that users be familiar with Ashling GDB Server operation before proceeding. In a nutshell, to run GDB Server with multiple
-cores in the JTAG chain:
+highly recommended that users be familiar with Ashling GDB Server operation
+before proceeding. In a nutshell, to run GDB Server with multiple cores in the
+JTAG chain:
 
     $ ./ash-arc-gdb-server --device arc --arc-reg-file <ARC_REG_FILE> \
       --scan-file arc2core.xml  --tap-number 1,2
@@ -32,8 +34,8 @@ That will open GDB server connections on port 2331 (core 1) and 2332 (core 2).
 Use GDB to connect to the core you want to debug. `<ARC_REG_FILE>` is a path to
 a file with AUX register definitions for the core you are going to debug. Files
 for ARC 600 and ARC 700 are shipped with Ashling GDB Server, file for EM and HS
-(they share one file) can be downloaded from
-<https://gist.github.com/anthony-kolesov/7193146>.
+(they share one file) is located in this `toolchain` repository as
+`extras/opella-xd/arc-opella-em.xml`.
 
 To run with AXS101 with all four cores in a chain:
 
@@ -41,7 +43,8 @@ To run with AXS101 with all four cores in a chain:
       --scan-file arc4core.xml  --tap-number 1,2,3,4
 
 File `arc4core.xml` is not shipped with Ashling GDB Server, but can be easily
-created after looking at `arc2core.xml` and reading User Manual.
+created after looking at `arc2core.xml` and reading Ashling Opella-XD User
+Manual.
 
 To run Ashling GDB Server with JTAG chain of a single core:
 
