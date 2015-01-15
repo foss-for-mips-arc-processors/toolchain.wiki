@@ -46,7 +46,7 @@ Start OpenOCD:
     @rem on Windows:
     > openocd -s C:\arc_gnu\share\openocd\scripts -f C:\arc_gnu\share\openocd\scripts\target\snps_em_sk.cfg
 
-OpenOCD will be waiting for GDB connections on TCP port 3333. OpenOCD can be closed by CTRL+C. It is possible to start OpenOCD from Eclipse as an external application. TCP port 3333 is a default choise of OpenOCD, it is not ARC-specific, however it might be already occupied by other application. To use another port add argument: `-c "gdb_port <port-number>"` to the OpenOCD arguments *before* the `-f <cfg>` argument.
+OpenOCD will be waiting for GDB connections on TCP port 3333. OpenOCD can be closed by CTRL+C. It is possible to start OpenOCD from Eclipse as an external application. TCP port 3333 is a default choice of OpenOCD, it is not ARC-specific, however it might be already occupied by other application. To use another port add argument: `-c "gdb_port <port-number>"` to the OpenOCD arguments *before* the `-f <cfg>` argument.
 
 # Connecting GDB to OpenOCD
 
@@ -69,7 +69,7 @@ Compile it (refer to "Building application" section for details):
 Run GDB, connect to target and run it:
 
     $ arc-elf32-gdb --quiet simple.elf
-    # connect. Replace 3333 with port of your choise if you changed it when starting OpenOCD
+    # connect. Replace 3333 with port of your choice if you changed it when starting OpenOCD
     (gdb) target remote :3333
     # Increase timeout, because OpenOCD sometimes can be slow
     (gdb) set remotetimeout 15
