@@ -32,9 +32,13 @@ In a nutshell:
     $ git clone https://github.com/foss-for-synopsys-dwc-arc-processors/openocd.git
     $ cd openocd
     $ ./bootstrap
-    $ ./configure --disable-werror
+    $ ./configure --enable-ftdi --disable-werror
     $ make
-    $ make install
+    $ sudo make install
+
+If you get an error when building OpenOCD or running it, refer to
+[OpenOCD README file](https://github.com/foss-for-synopsys-dwc-arc-processors/openocd/blob/arc-0.9-dev-2014.12/doc/README.ARC)
+that contains more details on building and troubleshooting.
 
 # Starting OpenOCD
 
