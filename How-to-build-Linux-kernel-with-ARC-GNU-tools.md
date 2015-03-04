@@ -111,7 +111,7 @@ BR2_arcle=y
 BR2_archs38=y
 BR2_TOOLCHAIN_EXTERNAL=y
 BR2_TOOLCHAIN_EXTERNAL_DOWNLOAD=y
-BR2_TOOLCHAIN_EXTERNAL_URL="https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2014.12-rc3/arc_gnu_2014.12_prebuilt_uclibc_le_archs_linux_install.tar.gz"
+BR2_TOOLCHAIN_EXTERNAL_URL="https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2014.12/arc_gnu_2014.12_prebuilt_uclibc_le_archs_linux_install.tar.gz"
 BR2_TOOLCHAIN_EXTERNAL_HEADERS_3_13=y
 BR2_TOOLCHAIN_EXTERNAL_LARGEFILE=y
 BR2_TOOLCHAIN_EXTERNAL_LOCALE=y
@@ -141,7 +141,7 @@ BR2_arcle=y
 BR2_arc770d=y
 BR2_TOOLCHAIN_EXTERNAL=y
 BR2_TOOLCHAIN_EXTERNAL_DOWNLOAD=y
-BR2_TOOLCHAIN_EXTERNAL_URL="https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2014.12-rc3/arc_gnu_2014.12_prebuilt_uclibc_le_arc700_linux_install.tar.gz"
+BR2_TOOLCHAIN_EXTERNAL_URL="https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2014.12/arc_gnu_2014.12_prebuilt_uclibc_le_arc700_linux_install.tar.gz"
 BR2_TOOLCHAIN_EXTERNAL_HEADERS_3_13=y
 BR2_TOOLCHAIN_EXTERNAL_LARGEFILE=y
 BR2_TOOLCHAIN_EXTERNAL_LOCALE=y
@@ -236,7 +236,7 @@ version is used (see `BR2_TOOLCHAIN_EXTERNAL_URL`). However if GDB is selected
 to be built for target, then `BR2_GDB_VERSION` should be set to build desired
 GDB version:
 
-    $ make BR2_GDB_VERSION=arc-2014.12-rc3-gdb
+    $ make BR2_GDB_VERSION=arc-2014.12-gdb
 
 You will find the root file system in a series of `output/images/rootfs.*`
 files - this is same file system, just in different formats: ext2, cpio and
