@@ -45,12 +45,27 @@ that contains more details on building and troubleshooting.
 Start OpenOCD:
 
     # On Linux:
-    $ openocd -f /usr/local/share/openocd/scripts/board/snps_em_sk.cfg
+    $ openocd  -c 'gdb_port 49101' -f /usr/local/share/openocd/scripts/board/snps_em_sk.cfg
 
     @rem on Windows:
-    > openocd -s C:\arc_gnu\share\openocd\scripts -f C:\arc_gnu\share\openocd\scripts\target\snps_em_sk.cfg
+    > openocd -s C:\arc_gnu\share\openocd\scripts -c 'gdb_server 49101' ^
+      -f C:\arc_gnu\share\openocd\scripts\board\snps_em_sk.cfg
 
-OpenOCD will be waiting for GDB connections on TCP port 3333. OpenOCD can be closed by CTRL+C. It is possible to start OpenOCD from Eclipse as an external application. TCP port 3333 is a default choice of OpenOCD, it is not ARC-specific, however it might be already occupied by other application. To use another port add argument: `-c "gdb_port <port-number>"` to the OpenOCD arguments *before* the `-f <cfg>` argument.
+OpenOCD will be waiting for GDB connections on TCP port specified as an
+argument to `gdb_server` command, in this example it is 49101. When `gdb_port`
+command hasn't been specified, OpenOCD will use its default port, which is
+3333, however this port might be already occupied by some other software. In
+our experience we had a weird case, where port 3333 has been occupied, however
+no error messages has been printed but OpenOCD and GDB wasn't printing anything
+useful as well, instead it was just printing some ambiguous error messages
+after timeout. In that case another application was occupying TCP port only on
+localhost address, thus OpenOCD was able to start listening on other IP
+addresses of system, and it was possible to connect GDB to it using that
+another IP address. Thus it is recommended to use some ports, like 49001-49150,
+which are not assigned to any application.
+
+OpenOCD can be closed by CTRL+C. It is also possible to start OpenOCD from Eclipse
+as an external application.
 
 # Connecting GDB to OpenOCD
 
