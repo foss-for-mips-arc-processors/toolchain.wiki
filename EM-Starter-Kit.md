@@ -22,7 +22,7 @@ EM7 template has ICCM starting at 0x200 address and 128 MiB RAM starting at 0x10
 # Prerequisites
 
 ## Windows
-Software isntaller for Windows can be downloaded [here](https://github.com/foss-for-synopsys-dwc-arc-processors/arc_gnu_eclipse/releases). It includes GNU tools, OpenOCD and Eclipse IDE with required ARC GNU plugins pre-installed.
+Software installer for Windows can be downloaded [here](https://github.com/foss-for-synopsys-dwc-arc-processors/arc_gnu_eclipse/releases). It includes GNU tools, OpenOCD and Eclipse IDE with required ARC GNU plugins pre-installed.
 
 ## Linux
 Toolchain for Linux hosts can be downloaded from the [GNU Toolchain Releases page](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases) as a prebuilt package. It includes GNU tools only. OpenOCD should be built separately. Documentation is available in [OpenOCD GitHub repository](https://github.com/foss-for-synopsys-dwc-arc-processors/openocd/blob/arc-0.9-dev-2014.12/doc/README.ARC). 
