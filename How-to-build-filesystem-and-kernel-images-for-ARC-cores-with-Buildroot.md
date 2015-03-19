@@ -1,12 +1,12 @@
-Buildroot is an open source project (essentially set of smart Makefiles) that automates the process of (optionally) building a tool-chain, downloading and cross-compiling various packages (including the kernel) and combining those into a binary image which can be run on target.
+Buildroot is an open source project (essentially a set of smart Makefiles) that automates the process of (optionally) building a tool-chain, downloading and cross-compiling various packages (including the kernel) and combining those into a binary image which can be run on target.
 
-This article will focus on helping ARC users to get built images of filesystems and Linux kernel for ARC cores.
+This article will focus on helping ARC users generate images of filesystems and Linux kernel for ARC cores using Buildroot.
 
 # Requirements
 
-Buildroot is meant to be run on Linux host and because of that fact to proceed with instructions below it is necessary to have access to Linux-powered host computer (be it laptop, desktop or remote server) or virtual machine (for example VirtulBox or VMWare player).
+Buildroot is meant to be run on Linux host and because of that fact to proceed with instructions below it is necessary to have access to Linux-powered host computer (be it laptop, desktop or remote server) or virtual machine (for example VirtualBox or VMWare player).
 
-Most probably Linux host user has access to doesn't have all required software packages installed. This means that there will be a need to install new software packages on the machine which in its turn requires rood/administrator privileges. That's why for starters it might be useful and definitely it's very safe to setup virtual machine (it's possible even if user already uses Linux host).
+It is likely that the Linux distribution on the user's host machine may not have all pre-requisite software packages already installed. The need to install these required software packages on the machine in turn requires root/administrator privileges.  For users that don't have root privileges, a virtual machine environment may be more convenient. 
 
 Two most popular virtual machines available free of charge are VirtualBox from Oracle ([Installing VirtualBox and extension packs](https://www.virtualbox.org/manual/ch01.html#intro-installing)) and VMWare Player ([VMware Player Documentation](https://www.vmware.com/support/pubs/player_pubs.html)).
 
@@ -124,7 +124,7 @@ This will generate a tarball with full copy of root filesystem. Contents could b
 # Building everything
 
 Once user is done with configuration it's time to execute a build process.
-This is done as simple as issing `make` command in terminal.
+This is done as simple as issuing `make` command in terminal.
 
 After build process is finished, results could be found in ```output/images/```.
 
