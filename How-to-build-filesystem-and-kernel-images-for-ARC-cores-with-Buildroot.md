@@ -131,3 +131,121 @@ After build process is finished, results could be found in ```output/images/```.
 Note that buildroot also downloads tarballs with sources and this may take significantly longer compared to building itself especially if your internet connection is slow.
 
 To address mentioned problem user may use so-called offline build. First user downloads all sources with `make source` command and then building itself could be done without connection to internet at all.
+
+# Example
+
+Download and extract Buildroot
+```bash
+$ wget http://buildroot.uclibc.org/downloads/buildroot-2015.02.tar.gz
+$ tar -xf buildroot-2015.02.tar.gz
+$ cd buildroot-2015.02
+```
+
+Create file `.config` with the following contents in `buildroot-2015.02` folder:
+```
+BR2_arcle=y
+BR2_LINUX_KERNEL=y
+BR2_LINUX_KERNEL_DEFCONFIG="fpga"
+BR2_LINUX_KERNEL_VMLINUX=y
+BR2_TARGET_ROOTFS_INITRAMFS=y
+```
+
+Configure Buildroot from our configuration:
+```bash
+make oldconfig
+```
+
+Build everything:
+```
+make
+```
+
+And now we're ready to run created binary in simulator (we will use nSIM via MDB in command-line mode, i.e. without MDB GUI):
+```bash
+mdb -a7 -nsim -Xlib -prop=nsim_mmu=3 -Xtimer0 -icache=16384,64,2,o -dcache=32768,64,4,o -prop=nsim_mem-dev=uart0 -prop=nsim_isa_atomic_option=1 -run -cl output/images/vmlinux
+```
+
+You'll see following output in the same console window:
+```
+Console now belongs to UART, hit CRTL-] to return to simulator.
+Linux version 3.18.6 (abrodkin@abrodkin-e7440l) (gcc version 4.8.3 (Buildroot 2015.02) ) #2 PREEMPT Thu Mar 19 16:00:49 MSK 2015
+Memory size set via devicetree 256M
+Machine model: snps,arc-angel4
+Early serial console at MMIO32 0xc0fc1000 (options '115200n8')
+bootconsole [uart0] enabled
+
+IDENTITY	: ARCVER [0x32] ARCNUM [0x0] CHIPID [ 0x0]
+processor [0]	: ARC 700 (ARCompact ISA) 
+CPU speed	: 80.00 Mhz
+Timers		: Timer0 Timer1 
+ISA Extn	: atomic 
+		: mpy norm barrel-shift swap minmax swape
+MMU [v3]	: 8k PAGE, JTLB 256 (128x2), uDTLB 8, uITLB 4 
+I-Cache		: 16K, 2way/set, 64B Line, VIPT
+D-Cache		: 32K, 4way/set, 64B Line, VIPT
+Vector Table	: 0x80000000
+Uncached Base	: 0xc0000000
+OS ABI [v3]	: no-legacy-syscalls
+Built 1 zonelists in Zone order, mobility grouping on.  Total pages: 32624
+Kernel command line: earlycon=arc_uart,mmio32,0xc0fc1000,115200n8 console=ttyARC0,115200n8
+PID hash table entries: 1024 (order: -1, 4096 bytes)
+Dentry cache hash table entries: 32768 (order: 4, 131072 bytes)
+Inode-cache hash table entries: 16384 (order: 3, 65536 bytes)
+Memory: 256448K/262144K available (2250K kernel code, 122K rwdata, 688K rodata, 672K init, 230K bss, 5696K reserved)
+SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+Preemptible hierarchical RCU implementation.
+NR_IRQS:128
+Console: colour dummy device 80x25
+Calibrating delay loop... 79.46 BogoMIPS (lpj=397312)
+pid_max: default: 32768 minimum: 301
+Mount-cache hash table entries: 2048 (order: 0, 8192 bytes)
+Mountpoint-cache hash table entries: 2048 (order: 0, 8192 bytes)
+devtmpfs: initialized
+NET: Registered protocol family 16
+Switched to clocksource ARC Timer1
+NET: Registered protocol family 2
+TCP established hash table entries: 2048 (order: 0, 8192 bytes)
+TCP bind hash table entries: 2048 (order: 0, 8192 bytes)
+TCP: Hash tables configured (established 2048 bind 2048)
+TCP: reno registered
+UDP hash table entries: 512 (order: 0, 8192 bytes)
+UDP-Lite hash table entries: 512 (order: 0, 8192 bytes)
+NET: Registered protocol family 1
+RPC: Registered named UNIX socket transport module.
+RPC: Registered udp transport module.
+RPC: Registered tcp transport module.
+RPC: Registered tcp NFSv4.1 backchannel transport module.
+futex hash table entries: 256 (order: -2, 3072 bytes)
+msgmni has been set to 500
+io scheduler noop registered (default)
+c0fc1000.serial: ttyARC0 at MMIO 0x0 (irq = 5, base_baud = 5000000) is a arc-uart
+console [ttyARC0] enabled
+console [ttyARC0] enabled
+bootconsole [uart0] disabled
+bootconsole [uart0] disabled
+emac_arc c0fc2000.ethernet: failed to retrieve host clock from device tree
+emac_arc: probe of c0fc2000.ethernet failed with error -22
+mousedev: PS/2 mouse device common for all mice
+TCP: cubic registered
+NET: Registered protocol family 17
+NET: Registered protocol family 15
+Freeing unused kernel memory: 672K (80002000 - 800aa000)
+Starting logging: OK
+Initializing random number generator... random: dd urandom read with 1 bits of entropy available
+done.
+Starting network...
+
+Welcome to Buildroot
+buildroot login:
+```
+
+To log in just say `root` and press Enter.
+Now you may play with simple utilities that are provided by [Busybox](http://www.busybox.net/), for example:
+```bash
+# ls /
+bin      home     lib32    mnt      root     sys      var
+dev      init     linuxrc  opt      run      tmp
+etc      lib      media    proc     sbin 
+```
+
+To terminate debug session first press `Ctrl-]`, then `Ctrl-C` four times in a row.
