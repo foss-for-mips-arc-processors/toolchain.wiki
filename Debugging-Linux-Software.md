@@ -234,7 +234,9 @@ Debugging applications with native GDB
 Starting from ARC GNU Toolchain release 2014.08 it is possible to build full
 GDB to run natively on ARC Linux. You can either select GDB in the `Target
 applications` of the Buildroot configuration, or build it as a normal
-cross-compiled application with `./configure --host=arc-linux-uclibc`.
+cross-compiled application with:
+
+    ./configure --host=arc-linux-uclibc --disable-tui --disable-werror
 
 Then you can debug applications the same way you do this on the host system
 without gdbserver.
