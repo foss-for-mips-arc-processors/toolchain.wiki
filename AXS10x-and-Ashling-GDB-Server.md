@@ -33,10 +33,12 @@ JTAG chain:
 That will open GDB server connections on port 2331 (core 1) and 2332 (core 2).
 Use GDB to connect to the core you want to debug. `<ARC_REG_FILE>` is a path to
 a file with AUX register definitions for the core you are going to debug. Files
-for ARC 600 and ARC 700 are shipped with Ashling GDB Server, file for EM and HS
-(they share one file) is located in this `toolchain` repository as
-`extras/opella-xd/arc-opella-em.xml` or [here]
-(https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/blob/arc-dev/extras/opella-xd/arc-opella-em.xml).
+for ARC 600 and ARC 700 are shipped with Ashling GDB Server, however due to
+recent changes in GDB those files will not work with GDB starting from 2015.06
+release. Instead files should be obtained from this `toolchain` repository from
+`extras/opella-xd` directory. In this directory there are `arc600-cpu.xml`,
+`arc700-cpu.xml` and `arc-opella-em.xml` files for GDB server,  [direct link]
+(https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/tree/arc-dev/extras/opella-xd).
 
 To run with AXS101 with all four cores in a chain:
 
@@ -61,7 +63,7 @@ Run GDB:
 
 Specify XML target description file appropriate for the `ARC_REG_FILE` used to
 start Ashling GDB server. XML target description files for `arc600-cpu.xml`,
-`arc700-cpu.xml` and `arc-opella-em.xml` can be found in this toolchain
+`arc700-cpu.xml` and `arc-opella-em.xml` can be found in this `toolchain`
 repository in `extras/opella-xd`, [direct
 link](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/tree/arc-dev/extras/opella-xd).
 It is important that `ARC_REG_FILE` for Ashling GDB server and target
