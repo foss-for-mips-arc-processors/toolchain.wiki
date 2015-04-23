@@ -72,8 +72,7 @@ Source `$NSIM_HOME/systemc/scripts/setup.sh`. This setup environment for the Pla
 Building the Platform
 ---------------------
 
-Change dir to Platform directory. This is the location of the SystemC Linux VP
-example - typically in `$NSIM_HOME/systemc/examples/Linux_VP`.
+Change dir to Platform directory.
 
 Build platform for ARC 700:
 
@@ -96,7 +95,7 @@ With HS you can also build dual-core model:
     $ make CPU=archs NUM_CORES=2
 
 Note that current platform implementation doesn't support more than two cores
-for ARC HS systems, are more than one core for ARC 700 systems.
+for ARC HS systems, and more than one core for ARC 700 systems.
 
 Running the Platform
 --------------------
