@@ -25,20 +25,17 @@ EM7 template has ICCM starting at 0x200 address and 128 MiB RAM starting at 0x10
 Software installer for Windows can be downloaded [here](https://github.com/foss-for-synopsys-dwc-arc-processors/arc_gnu_eclipse/releases). It includes GNU tools, OpenOCD and Eclipse IDE with required ARC GNU plugins pre-installed.
 
 ## Linux
-Toolchain for Linux hosts can be downloaded from the [GNU Toolchain Releases page](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases) as a prebuilt package. It includes GNU tools only. OpenOCD should be built separately. Documentation is available in [OpenOCD GitHub repository](https://github.com/foss-for-synopsys-dwc-arc-processors/openocd/blob/arc-0.9-dev-2014.12/doc/README.ARC). 
+Toolchain for Linux hosts can be downloaded from the [GNU Toolchain Releases
+page](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases)
+as a prebuilt package.
 
-In a nutshell:
+Starting from 2015.06 release there is a complete tarball for Linux that, like
+its Windows counterpart includes toolchain, IDE and OpenOCD. Before 2015.06
+release there was only a pure toolchain distributable, which included GNU tools
+only. OpenOCD should be built separately. Documentation is available in
+[OpenOCD GitHub
+repository](https://github.com/foss-for-synopsys-dwc-arc-processors/openocd/blob/arc-0.9-dev-2015.06/doc/README.ARC).
 
-    $ git clone https://github.com/foss-for-synopsys-dwc-arc-processors/openocd.git
-    $ cd openocd
-    $ ./bootstrap
-    $ ./configure --enable-ftdi --disable-werror
-    $ make
-    $ sudo make install
-
-If you get an error when building OpenOCD or running it, refer to
-[OpenOCD README file](https://github.com/foss-for-synopsys-dwc-arc-processors/openocd/blob/arc-0.9-dev-2014.12/doc/README.ARC)
-that contains more details on building and troubleshooting.
 
 # Starting OpenOCD
 
@@ -55,14 +52,15 @@ OpenOCD will be waiting for GDB connections on TCP port specified as an
 argument to `gdb_server` command, in this example it is 49101. When `gdb_port`
 command hasn't been specified, OpenOCD will use its default port, which is
 3333, however this port might be already occupied by some other software. In
-our experience we had a weird case, where port 3333 has been occupied, however
+our experience we had a case, where port 3333 has been occupied, however
 no error messages has been printed but OpenOCD and GDB wasn't printing anything
 useful as well, instead it was just printing some ambiguous error messages
 after timeout. In that case another application was occupying TCP port only on
 localhost address, thus OpenOCD was able to start listening on other IP
 addresses of system, and it was possible to connect GDB to it using that
-another IP address. Thus it is recommended to use some ports, like 49001-49150,
-which are not assigned to any application.
+another IP address. Thus it is recommended to use TCP ports which are unlikely
+to be used by anything, like 49001-49150, which are not assigned to any
+application.
 
 OpenOCD can be closed by CTRL+C. It is also possible to start OpenOCD from Eclipse
 as an external application.
@@ -83,7 +81,7 @@ int main(void) {
 
 Compile it (refer to "Building application" section for details):
 
-    $ arc-elf-gcc -mEM -Wl,-Tem5d.lds -nostartfiles crt0.S simple.c -o simple.elf
+    $ arc-elf-gcc -marcem -Wl,-Tem5d.lds -nostartfiles crt0.S simple.c -o simple.elf
 
 Run GDB, connect to target and run it:
 
@@ -150,4 +148,6 @@ index 5250e15..e9e9924 100644
 ```
 
 Subsequent steps are same as for little-endian targets. Note that there is no
-real difference between arc-elf32-gdb and arceb-elf32-gdb GDB executables - bboth can be used for target of any endianness, names differ only for consistency with other toolchain components.
+real difference between arc-elf32-gdb and arceb-elf32-gdb GDB executables -
+both can be used for target of any endianness, names differ only for
+consistency with other toolchain components.
