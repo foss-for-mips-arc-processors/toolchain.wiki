@@ -9,7 +9,7 @@ further assistance.
 Ashling GDB Server can be used to debug application running on the AXS10x
 family of software development platforms. Users need to use latest version of
 Ashling drivers and software package available, which, at the moment of this
-writing, is 1.0.5A.
+writing, is 1.0.5B.
 
 Board Configuration
 ===================
@@ -32,11 +32,19 @@ JTAG chain:
 
 That will open GDB server connections on port 2331 (core 1) and 2332 (core 2).
 Use GDB to connect to the core you want to debug. `<ARC_REG_FILE>` is a path to
-a file with AUX register definitions for the core you are going to debug. Files
-for ARC 600 and ARC 700 are shipped with Ashling GDB Server, file for EM and HS
-(they share one file) is located in this `toolchain` repository as
-`extras/opella-xd/arc-opella-em.xml` or [here]
-(https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/blob/arc-4.8-dev/extras/opella-xd/arc-opella-em.xml).
+a file with AUX register definitions for the core you are going to debug. Due
+to recent changes in toolchain, actual file that should be used depends on what
+target core is and what toolchain version is being used.
+
+* For toolchain after 2015.06 release files are located in this `toolchain`
+  repository in `extras/opella-xd` directory. In this directory there are
+  `arc600-cpu.xml`, `arc700-cpu.xml` and `arc-opella-em.xml` files for GDB
+  server,  [direct link]
+  (https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/tree/arc-dev/extras/opella-xd).
+* For toolchain before 2015.06 release, files for ARC 600 and ARC 700 are
+  shipped with Ashling GDB Server , while file for EM and HS (they share one
+  file) is located [here]
+  (https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/blob/arc-4.8-dev/extras/opella-xd/arc-opella-em.xml)
 
 To run with AXS101 with all four cores in a chain:
 
@@ -59,14 +67,29 @@ Run GDB:
 
     $ arc-elf32-gdb ./application.to.debug
 
-Specify which target core will be debugged with Ashling GDB Server:
+Specify which target core will be debugged with Ashling GDB Server. Actual command depends on toolchain release being used.
+
+For Toolchian starting from 2015.06 release it is requried to specify XML
+target description file appropriate for the `ARC_REG_FILE` used to start
+Ashling GDB server. XML target description files for `arc600-cpu.xml`,
+`arc700-cpu.xml` and `arc-opella-em.xml` can be found in this `toolchain`
+repository in `extras/opella-xd`, [direct
+link](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/tree/arc-dev/extras/opella-xd).
+It is important that `ARC_REG_FILE` for Ashling GDB server and target
+description file for GDB match to each other, so if Opella's file has been
+modified, so should be target description.
+
+    (gdb) set tdesc filename <path/to/opella-CPU-tdesc.xml>
+
+For Toolchain before 2015.06 release instead do this:
 
     (gdb) set arc opella-target <OPELLA_TARGET>
 
 where `<OPELLA_TARGET>` is one of `arc600`, `arc700` or `arcem` (EM and HS are
 the same in this context).
 
-Connect to the target GDB server:
+Further usage is same regardless of Toolchain version used. Connect to the
+target GDB server:
 
     (gdb) target remote <gdbserver-host>:<port-number>
 
@@ -88,11 +111,11 @@ independently from each other.
 Known issues
 ============
 
-*  Passing option `--tap-number 2` will cause GDB Server to print that it
-opened connection on port 2331 for core 2, however that is not true, instead
-GDB Server will create this connection for core 1. Therefore if your JTAG
-chain contains multiple ARC TAPs you _must_ specify all of them in the
-argument to `--tap-number` option.
+*  In version of Ashling software up to 1.0.5B, passing option `--tap-number 2`
+will cause GDB Server to print that it opened connection on port 2331 for core
+2, however that is not true, instead GDB Server will create this connection for
+core 1. Therefore if your JTAG chain contains multiple ARC TAPs you _must_
+specify all of them in the argument to `--tap-number` option.
 
 *  XML register file is specified only once in the GDB Server argument, that
 means that if your JTAG chain includes multiple cores of different model (e.g.
