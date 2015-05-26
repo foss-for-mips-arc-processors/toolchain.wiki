@@ -175,3 +175,96 @@ nsim_isa_number_of_interrupts=32
 nsim_isa_number_of_external_interrupts=32
 ```
 
+Linux for ARC HS VDK
+--------------------
+
+This section is specific to ARC HS VDK which is distributed along with nSIM.
+
+Buidlroot defconfig for VDK differences from the one for a simple nSIM in four things:
+- It is not possible to use kernel.org sources, only Synopsys GitHub works
+- Branch arc-3.18 from Linux repository cannot be used. Instead Git commit with
+  id c94171b21 must be used.
+- Linux defconfig is `hs38_vdk`.
+- Ext2 file of root file system should be created, instead of being linked into
+  the kernel
+
+With those changes Buildroot defconfig for ARC HS VDK is:
+```
+BR2_arcle=y
+BR2_archs38=y
+BR2_TOOLCHAIN_EXTERNAL=y
+BR2_TOOLCHAIN_EXTERNAL_DOWNLOAD=y
+BR2_TOOLCHAIN_EXTERNAL_URL="https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2015.06/arc_gnu_2015.06_prebuilt_uclibc_le_archs_linux_install.tar.gz"
+BR2_TOOLCHAIN_EXTERNAL_HEADERS_3_18=y
+BR2_TOOLCHAIN_EXTERNAL_LARGEFILE=y
+BR2_TOOLCHAIN_EXTERNAL_LOCALE=y
+BR2_TOOLCHAIN_EXTERNAL_INET_RPC=y
+BR2_TOOLCHAIN_EXTERNAL_CXX=y
+BR2_LINUX_KERNEL=y
+BR2_LINUX_KERNEL_CUSTOM_GIT=y
+BR2_LINUX_KERNEL_CUSTOM_REPO_URL="https://github.com/foss-for-synopsys-dwc-arc-processors/linux.git"
+BR2_LINUX_KERNEL_CUSTOM_REPO_VERSION="c94171b21313f379b94c06ed2dfc4eab21d42c95"
+BR2_LINUX_KERNEL_DEFCONFIG="hs38_vdk"
+BR2_LINUX_KERNEL_VMLINUX=y
+BR2_PACKAGE_GDB=y
+BR2_PACKAGE_GDB_SERVER=y
+BR2_PACKAGE_GDB_DEBUGGER=y
+BR2_TARGET_ROOTFS_EXT2=y
+# BR2_TARGET_ROOTFS_TAR is not set
+```
+
+Save this defconfig to some file (for example `vdk_defconfig`). Then use same
+process as in [Building](#Building) section.
+
+    $ cd buildroot
+    $ make O=../output_vdk defconfig DEFCONFIG=<path-to-VDK-defconfig-file>
+    $ cd ../output_vdk
+    $ make
+
+ARC HS VDK already includes Linux kernel image and root file system image. To
+replace them with your newly generated files:
+
+    $ cd <VDK-directory>/skins/ARC-Linux
+    $ mv rootfs.archs.ext2{,.orig}
+    $ ln -s <path-to-Buildroot-output/images/rootfs.ext rootfs.archs.ext2
+    $ mv ARCv2/vmlinux{,.orig}
+    $ ln -s <path-to-Buildroot-output/images/vmlinux ARCv2/vmlinux
+
+Before running VDK if you wish to have a working networking connection on Linux
+for ARC system it is required to configure VDK VHub application. By default
+this application will pass all ethernet packets to the VDK Ethernet model,
+however on busy networks that can be too much to handle in a model, therefore
+it is highly recommended to configure destination address filtering. Modify
+`Misc/VHub/vhub.conf`: set `DestMACFilterEnable` to `true`, and possible append
+some random valid MAC address to the lsit of `DestMACFilter`, or use one of the
+MAC address examples in the list. This guide will use D8:D3:85:CF:D5:CE. Note
+that is has been observed that it is not possible to assign some addresses to
+Ethernet device model in VDK, instead of success there is an error "Cannot
+assign requested address". MAC address used in this guide seems to work fine.
+
+Run VHub application as root:
+
+    # Misc/Vhub/vhub -f Misc/VHub/vhub.conf
+
+In another console launch VDK:
+
+    $ ./skins/ARC-Linux/start_interactive.tcl
+
+After VDK will load, start simulation. After Linux kernel will boot, login into
+system via UART console: login `root`, no password. By default networking is
+switched off. Enable `eth0` device, configure it is use MAC from address
+configured in VHub:
+
+    [ARCLinux] # ifconfig eth0 hw ether d8:d3:85:cf:d5:ce
+    [ARCLinux] # ifconfig eth0 up
+
+Linux kernel will emit errors about failed PTP initialization - those are
+expected.  Assign IP address to the target system. This example uses DHCP:
+
+    [ARCLinux] # udhcpc eth0
+
+Now it is possible to mount some NFS share and run applications from it:
+
+    [ARCLinux] # mount -t nfs akolesov-lab:/home/akolesov/pub /mnt
+    [ARCLinux] # /mnt/hello_world
+
