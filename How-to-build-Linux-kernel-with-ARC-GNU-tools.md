@@ -178,9 +178,9 @@ nsim_isa_number_of_external_interrupts=32
 Linux for ARC HS VDK
 --------------------
 
-This section is specific to ARC HS VDK which is distributed along with nSIM.
+This section is specific to ARC HS VDK which is distributed along with nSIM (nSIM Pro license required).
 
-Buidlroot defconfig for VDK differences from the one for a simple nSIM in four things:
+Buildroot defconfig for VDK differs from the one for a simple nSIM in four aspects:
 - It is not possible to use kernel.org sources, only Synopsys GitHub works
 - Branch arc-3.18 from Linux repository cannot be used. Instead Git commit with
   id c94171b21 must be used.
@@ -236,7 +236,7 @@ this application will pass all ethernet packets to the VDK Ethernet model,
 however on busy networks that can be too much to handle in a model, therefore
 it is highly recommended to configure destination address filtering. Modify
 `Misc/VHub/vhub.conf`: set `DestMACFilterEnable` to `true`, and possible append
-some random valid MAC address to the lsit of `DestMACFilter`, or use one of the
+some random valid MAC address to the list of `DestMACFilter`, or use one of the
 MAC address examples in the list. This guide will use D8:D3:85:CF:D5:CE. Note
 that is has been observed that it is not possible to assign some addresses to
 Ethernet device model in VDK, instead of success there is an error "Cannot
