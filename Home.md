@@ -17,8 +17,7 @@ User Guides for building the GNU Toolchain and other related software packages
 
 * [How to build the GNU Toolchain](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/blob/arc-4.8-dev/README.md)
 * [How to build the Linux kernel with GNU toolchain](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/How-to-build-Linux-kernel-with-ARC-GNU-tools)
-* [How to build and configure openOCD for bare metal debugger of DesignWare ARC targets](https://github.com/foss-for-synopsys-dwc-arc-processors/openocd/blob/arc-0.8-dev-4.8-R3/doc/README.ARC)
-* [How to build nSIM OSCI Linux Virtual Platform](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/Building-nSIM-OSCI-Linux-Virtual-Platform)
+* [How to build and configure openOCD for bare metal debugger of DesignWare ARC targets](https://github.com/foss-for-synopsys-dwc-arc-processors/openocd/blob/arc-0.9-dev-2015.06/doc/README.ARC)
 * [How to build kernel image for ARC cores manually](How-to-build-kernel-image-for-ARC-cores-manually)
 * [How to build filesystem and kernel images for ARC cores with Buildroot](How-to-build-filesystem-and-kernel-images-for-ARC-cores-with-Buildroot)
 
