@@ -9,10 +9,13 @@ Formatting convention of shell examples:
 Examples:
 
     $ whoami
-    akolesov 
+    akolesov
+
     # whoami
     root
+
     [arclinux] # uname -m
     arc
+
     (gdb) show arch
     The target architecture is set automatically (currently ARC600)
