@@ -4,6 +4,9 @@ thorough Linux-focused user guides and how to so. This document answers the
 single question "How to confirm, that I can build Linux kernel with *that*
 toolchain?"
 
+To learn how to configure Linux, debug kernel itself and build extra software
+please see https://github.com/foss-for-synopsys-dwc-arc-processors/linux/wiki
+
 Prerequisites
 -------------
 
@@ -44,7 +47,11 @@ latest release. This guide further assumes version 2015.02. Get Buildroot source
     $ wget http://buildroot.org/downloads/buildroot-2015.02.tar.gz
     $ tar xaf buildroot-2015.02.tar.gz --transform=s/buildroot-2015.02/buildroot/
 
-Create Buildroot "defconfig" file of following content:
+To build Linux and rootfs Buildroot should be configured. For the purpose of
+this guide, a custom "defconfig" file will be created and then will be used to
+configure Buildroot. Custom "defconfig" file can be located anywhere and have
+any name. For example it can be `arc-2015.06-linux-guide/hs_defconfig`.
+Contents of this file should be following:
 ```
 BR2_arcle=y
 BR2_archs38=y
@@ -53,6 +60,7 @@ BR2_TOOLCHAIN_EXTERNAL_DOWNLOAD=y
 BR2_TOOLCHAIN_EXTERNAL_URL="http://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2015.06-rc1/arc_gnu_2015.06_prebuilt_uclibc_le_archs_linux_install.tar.gz"
 BR2_TOOLCHAIN_EXTERNAL_HEADERS_3_18=y
 BR2_TOOLCHAIN_EXTERNAL_LARGEFILE=y
+BR2_TOOLCHAIN_EXTERNAL_INET_IPV6=y
 BR2_TOOLCHAIN_EXTERNAL_LOCALE=y
 BR2_TOOLCHAIN_EXTERNAL_INET_RPC=y
 BR2_TOOLCHAIN_EXTERNAL_CXX=y
@@ -69,7 +77,7 @@ BR2_TARGET_ROOTFS_INITRAMFS=y
 # BR2_TARGET_ROOTFS_TAR is not set
 ```
 
-Important notes:
+Important notes about modifying Buildroot defconfig:
 
 * `BR2_TOOLCHAIN_EXTERNAL_URL` should point to a valid URL of GNU Tool chain
   for ARC distributable.
@@ -89,20 +97,26 @@ Building
 To build Linux kernel image using that defconfig:
 
     $ cd buildroot
-    $ make O=../output defconfig DEFCONFIG=<path-to-defconfig-file>
-    $ cd ../output
-    $ make
+    $ make O=../output_hs defconfig DEFCONFIG=../hs_defconfig
+    $ cd ../output_hs
+    $ make BR2_GDB_VERSION=arc-2015.06-rc1-gdb
 
-After that there will be Linux kernel image file `output/images/vmlinux`.
+It is required to specify target GDB version manually, because otherwise
+Buildroot will build previous version of GDB - the one which is specified
+internally in it.
+
+After that there will be Linux kernel image file
+`arc-2015.06-linux-guide/output/images/vmlinux`.
 
 
 Running on nSIM
 ---------------
 
-Linux configuration in the defconfig is for the standalone nSIM. This kernel
-image can be run as:
+Linux configuration in the provided Buildroot defconfig is for the standalone
+nSIM. This kernel image can be run directly on nSIM, without any other
+additional software. Assuming current directory is `arc-2015.06-linux-guide`:
 
-    $ $NSIM_HOME/bin/nsimdrv -propsfile archs38.props images/vmlinux
+    $ $NSIM_HOME/bin/nsimdrv -propsfile archs38.props output_hs/images/vmlinux
 
 Username is `root` without a password. To halt target system issue `halt`
 command.
@@ -128,6 +142,8 @@ nsim_mem-dev=uart0,base=0xc0fc1000,irq=24
 nsim_isa_number_of_interrupts=32
 nsim_isa_number_of_external_interrupts=32
 ```
+
+Add `nsim_fast=1` to props file if you have nSIM Pro license.
 
 Using different Linux configuration
 -----------------------------------
@@ -178,7 +194,8 @@ nsim_isa_number_of_external_interrupts=32
 Linux for ARC HS VDK
 --------------------
 
-This section is specific to ARC HS VDK which is distributed along with nSIM (nSIM Pro license required).
+This section is specific to ARC HS VDK which is distributed along with nSIM
+(nSIM Pro license required).
 
 Buildroot defconfig for VDK differs from the one for a simple nSIM in four aspects:
 - It is not possible to use kernel.org sources, only Synopsys GitHub works
@@ -197,6 +214,7 @@ BR2_TOOLCHAIN_EXTERNAL_DOWNLOAD=y
 BR2_TOOLCHAIN_EXTERNAL_URL="https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2015.06/arc_gnu_2015.06_prebuilt_uclibc_le_archs_linux_install.tar.gz"
 BR2_TOOLCHAIN_EXTERNAL_HEADERS_3_18=y
 BR2_TOOLCHAIN_EXTERNAL_LARGEFILE=y
+BR2_TOOLCHAIN_EXTERNAL_INET_IPV6=y
 BR2_TOOLCHAIN_EXTERNAL_LOCALE=y
 BR2_TOOLCHAIN_EXTERNAL_INET_RPC=y
 BR2_TOOLCHAIN_EXTERNAL_CXX=y
@@ -255,16 +273,16 @@ system via UART console: login `root`, no password. By default networking is
 switched off. Enable `eth0` device, configure it is use MAC from address
 configured in VHub:
 
-    [ARCLinux] # ifconfig eth0 hw ether d8:d3:85:cf:d5:ce
-    [ARCLinux] # ifconfig eth0 up
+    [arclinux] # ifconfig eth0 hw ether d8:d3:85:cf:d5:ce
+    [arclinux] # ifconfig eth0 up
 
 Linux kernel will emit errors about failed PTP initialization - those are
 expected.  Assign IP address to the target system. This example uses DHCP:
 
-    [ARCLinux] # udhcpc eth0
+    [arclinux] # udhcpc eth0
 
 Now it is possible to mount some NFS share and run applications from it:
 
-    [ARCLinux] # mount -t nfs akolesov-lab:/home/akolesov/pub /mnt
-    [ARCLinux] # /mnt/hello_world
+    [arclinux] # mount -t nfs akolesov-lab:/home/akolesov/pub /mnt
+    [arclinux] # /mnt/hello_world
 
