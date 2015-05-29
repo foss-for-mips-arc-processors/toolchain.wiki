@@ -22,26 +22,24 @@ Toolchain will be installed to the `../INSTALL` directory (relatively to
 Running Linux
 =============
 
-There are two ways supported by Synopsys to run Linux on ARC cores: on the
-SystemC model based on nSIM simulator and on the AXS101 SDP.
+There are two ways supported by Synopsys to run Linux on ARC cores: on AXS10x
+Software Development platform and ARC HS VDK:
+- Linux for ARC 770 can be run on a single core ASIC AXS101
+- Linux for ARC HS can be run on a dual core FPGA AXS103
+- Linux for ARC HS can be run on a single and dual core models in ARC HS
+  Virtual Development Kit.
 
+ARC HS VDK
+----------
 
-SystemC model
--------------
-
-Source code of the SystemC model is supplied as an example with the nSIM
-distribution.
-
-First you need to build model. Refer to our [wiki
-article](Building-nSIM-OSCI-Linux-Virtual-Platform) for details.
-
-By default model already contains a prebuilt Linux image that can be used to
-run and debug target applications. If you wish to have your own Linux image,
-then refer to [this article](How-to-build-Linux-kernel-with-ARC-GNU-tools) for
-details.  If you are using Buildroot and want to debug your software, select
-either gdbserver or full GDB (aka native GDB) in Buildroot configuration in
-`Target packages / Debugging, profiling and benchmarking`. Pros and cons of
-those options are described later in this document.
+ARC HS VDK is part of nSIM PRO distribution. It is a complete development system
+prototype that includes models for ARC HS (either single or dual core),
+Ethernet, UART and touchscreen LCD. ARC HS VDK comes with already prebuilt Linux
+kernel image and root file system, that include several demo applications. [This
+guide](How-to-build-Linux-with-GNU-tools-and-run-on-simulator#linux-for-arc-hs-vdk)
+provides essential steps on how to configure networking in VDK and how to replace
+its default kernel and root file system with customs. For more details refer to
+ARC HS VDK User Guide.
 
 
 AXS101 SDP
@@ -87,8 +85,8 @@ By default target system will not bring up networking device. To do this:
 
     # ifconfig eth0 up
 
-If network to which board or virtual platoform is attached has a working DHCP
-server, then you shoud run DHCP client:
+If network to which board or virtual platform is attached has a working DHCP
+server, then you should run DHCP client:
 
     # udhcpc
 
@@ -131,19 +129,19 @@ Additional services
 Another thing that might be useful are network services like telnet, ftp, etc.
 First you need to ensure that desired service is available in the Busybox
 configuration. Run `make menuconfig` from Busybox directory or `make
-busybox-menuconfig` if you are using Buildroot. Make sure that "inetd" server
-is enabled. Select required packages and save configuration. Rebuild busybox
-(run `make busybox-rebuild` in case of Buildroot).
+busybox-menuconfig` if you are using Buildroot. Make sure that "inetd" server is
+enabled. Select required packages (telnet, ftpd, etc) and save configuration.
+Rebuild busybox (run `make busybox-rebuild` if you are using Buildroot).
 
-Then you need to configure inetd daemon. Refer to inetd documentation to learn
-how to do this. In the simple case you would like to create `/etc/inetd.conf`
-file on the target system with following contents:
+Then configure inetd daemon. Refer to inetd documentation to learn how to do
+this. In the simple case it is required to create `/etc/inetd.conf` file on the
+target system with following contents:
 
     ftp     stream  tcp nowait  root    /usr/sbin/ftpd      ftpd -w /
     telnet  stream  tcp nowait  root    /usr/sbin/telnetd   telnetd -i -l /bin/sh
 
 Thus inetd will allow connections to ftpd and telnetd servers on the target
-system. Add other services if required.
+system. Other services can be added if required.
 
 Rebuild and update rootfs and vmlinux. Start rebuilt system and run `inetd` to
 start inetd daemon:
