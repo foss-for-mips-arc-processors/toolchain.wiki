@@ -9,7 +9,6 @@ User Guides for Debugging
 * [How to debug applications on EM Starter Kit with OpenOCD](EM-Starter-Kit)
 * [How to debug applications on AXS10x SDP with OpenOCD](AXS10x-and-OpenOCD)
 * [How to debug applications on AXS10x SDP with Ashling GDB Server](AXS10x-and-Ashling-GDB-Server)
-* [How to debug Linux kernel with MetaWare Debugger](How-to-debug-Linux-kernel-with-MetaWare-Debugger)
 * [How to debug Linux applications](Debugging-Linux-Software)
 
 User Guides for building the GNU Toolchain and other related software packages
