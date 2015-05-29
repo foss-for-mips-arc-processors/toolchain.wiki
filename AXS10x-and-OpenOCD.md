@@ -3,6 +3,15 @@ OpenOCD. Please consult with [OpenOCD
 readme](https://github.com/foss-for-synopsys-dwc-arc-processors/openocd/blob/arc-0.9-dev-2014.12/doc/README.ARC)
 for instructions to download, build and install it.
 
+AXS SDP consists of mainboard and CPU Card:
+- AXS101 uses AXC001 CPU card;
+- AXS102 uses AXC002 CPU card;
+- AXS103 uses AXC003 CPU card.
+
+> AXS103 with HS38x2 is not supported by OpenOCD. This system configuration
+> include SLC, which is not supported by OpenOCD. It is possible to use OpenOCD
+> to debug AXS103 HS38x2 if SLC has been disabled manually.
+
 
 Board Configuration
 ===================
@@ -30,6 +39,7 @@ that includes all of the CPU cores available on the card.
 
 *  For the AXC001 card jumpers TSEL0 and TSEL1 should be set.
 *  For the AXC002 card jumpers JP1200 and JP1201 should be set.
+*  For the AXC003 card it is not possible to modify JTAG chain directly.
 
 Reset board configuration after changing any jumpers or switch position, for
 this press "Board RST" button SW2410 near the power switch. Two seven-segment
@@ -47,6 +57,11 @@ For the AXS102 following numbers should appear:
 *  1.0 for HS34
 *  2.0 for HS36.
 
+For the AXS103 following numbers should appear:
+-  1.0 for HS36
+-  2.0 for HS34
+-  3.0 for HS38 (core 0)
+-  4.0 for HS38 (core 1)
 
 Running OpenOCD
 ===============
@@ -59,10 +74,25 @@ Or run OpenOCD for the AXS102 platform:
 
     $ openocd -f board/snps_axs102.cfg
 
+AXS103 SDP supports different core configurations, so while in AXS101 and
+AXS102 there is a chain of several cores, which can operate independently, in
+AXS103 one of the particular configurations is chosen at startup and it is not
+possible to modify chain via jumpers. As a result, different OpenOCD
+configuration files should be used depending on whether AXS103 is configured
+to implement HS36 or to implement HS38.
+
+To run OpenOCD for the AXS103 platform with HS36:
+
+    $ openocd -f board/snps_axs103_hs36.cfg
+
+To run OpenOCD for the AXS103 platform with HS38x2:
+
+    $ openocd -f board/snps_axs103_hs38.cfg
+
 OpenOCD will open a GDBserver connection for each CPU core on target (4 for
-AXS101, 2 for AXS102). GDBserver for the first core listens on the TCP port
-3333, second on port 3334 and so on. Note that OpenOCD discovers cores in the
-reverse order to core position in the JTAG chain.
+AXS101, 2 for AXS102, 1 or 2 for AXS103). GDBserver for the first core listens
+on the TCP port 3333, second on port 3334 and so on. Note that OpenOCD
+discovers cores in the reverse order to core position in the JTAG chain.
 
 Therefore for AXS101 port assignment is following:
 
@@ -75,6 +105,11 @@ For AXS102 ports are:
 
 *  3333 - ARC HS36
 *  3334 - ARC HS34.
+
+For AXS103 HS38x2 ports are:
+
+*  3333 - ARC HS38 core 1
+*  3334 - ARC HS38 core 0.
 
 
 Running GDB
@@ -118,9 +153,10 @@ to learn how to connect Digilent cable to mainboard. In the nutshell:
    the right, closer to the HDMI connector.
 *  Disconnect JP1402 jumper.
 
-Then modify board configuration file used (`board/snps_axs101.cfg` or
-`board/snps_axs102.cfg`): replace reference to `snps_sdp.cfg` with reference to
-`digilent-hs1.cfg` or `digilent-hs2.cfg` file, depending on what you are using.
+Then modify board configuration file used (`board/snps_axs101.cfg`,
+`board/snps_axs102.cfg`, etc): replace "source" of `snps_sdp.cfg` with "source"
+of `digilent-hs1.cfg` or `digilent-hs2.cfg` file, depending on what you are
+using.
 
 Restart OpenOCD.
 
@@ -128,7 +164,8 @@ Restart OpenOCD.
 Using OpenOCD with only one core in the JTAG chain
 --------------------------------------------------
 
-It is possible to reduce JTAG chain on the CPU card to the single core.
+In AXS101 and AXS102 it is possible to reduce JTAG chain on the CPU card to
+a single core.
 
 Change positions of TSEL0/TSEL1 (on AXC001) or JP1200/JP1201 (on AXC002) to
 reduce JTAG chain to a particular core. Follow AXC00x CPU Card User Guide for
