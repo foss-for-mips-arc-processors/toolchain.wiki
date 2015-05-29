@@ -15,7 +15,7 @@ User Guides for Debugging
 User Guides for building the GNU Toolchain and other related software packages
 ------------------------------------------------------------------------------
 
-* [How to build the GNU Toolchain](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/blob/arc-4.8-dev/README.md)
+* [How to build the GNU Toolchain](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/blob/arc-dev/README.md)
 * [How to build the Linux kernel with GNU toolchain](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/How-to-build-Linux-kernel-with-ARC-GNU-tools)
 * [How to build and configure openOCD for bare metal debugger of DesignWare ARC targets](https://github.com/foss-for-synopsys-dwc-arc-processors/openocd/blob/arc-0.9-dev-2015.06/doc/README.ARC)
 * [How to build kernel image for ARC cores manually](How-to-build-kernel-image-for-ARC-cores-manually)
