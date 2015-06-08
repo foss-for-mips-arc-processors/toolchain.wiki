@@ -40,15 +40,6 @@ The GCC documentation explicitly mentions that users usually still need libgcc w
  
 ***
 
-### 9000580493: Native GDB thread debugging doesn't work with uclibc linuxthreads library
-#### Description: 
-Native GDB thread debugging doesn't work with uclibc linuxthreads library and GDB stops at clone() syscall.  
-
-#### Workaround: 
-Use remote GDB connection to on target GDB server ("target remote" command from debug host) to debug threads.
-
-***
-
 ### 9000496174: Option -fno-omit-frame-pointer broken
 #### Description: 
 Turning on the use of the frame pointer via the `–fno-omit-frame-pointer` option can result in crashes.  
