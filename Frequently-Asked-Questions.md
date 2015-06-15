@@ -4,7 +4,7 @@
   be specified to the linker: `--defsym=__DEFAULT_HEAP_SIZE=${SIZE}`, where
   `${SIZE}` is desired heap size, in bytes. It also possible to use size
   suffixes, like `k` and `m` to specify size in kilobytes and megabytes
-  respectively. For stack size respective options are
+  respectively. For stack size respective option is
   `--defsym=__DEFAULT_STACK_SIZE=${STACK_SIZE}`. Note that those are linker
   commands - they are valid only when passed to "ld" application, if gcc driver
   is used for linking, then those options should be prefixed with `-Wl`. For
