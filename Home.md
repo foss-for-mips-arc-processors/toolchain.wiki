@@ -1,5 +1,5 @@
 Welcome to the GNU Toolchain for DesignWare ARC Processors wiki. This site
-provided useful User Guides and various how-to instructions for the GNU
+provides useful User Guides and various how-to instructions for the GNU
 toolchain.
 
 Latest prebuilt versions of the GNU Toolchain for DesignWare ARC Processors can
