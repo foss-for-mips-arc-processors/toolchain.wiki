@@ -6,6 +6,9 @@ Latest prebuilt versions of the GNU Toolchain for DesignWare ARC Processors can
 be downloaded from the [Releases
 page](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases)
 
+Answers to frequently asked questions can be found
+[here](Frequently-Asked-Questions).
+
 User Guides for Debugging
 ---------------------
 
