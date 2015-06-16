@@ -229,24 +229,23 @@ Then you can your debug session as usual. In the simplest case:
 Debugging applications with native GDB
 ======================================
 
-Starting from ARC GNU Toolchain release 2014.08 it is possible to build full
-GDB to run natively on ARC Linux. You can either select GDB in the `Target
-applications` of the Buildroot configuration, or build it as a normal
-cross-compiled application with:
+Starting from GNU Toolchain for ARC release 2014.08 it is possible to build
+full GDB to run natively on ARC Linux. Starting from GNU Tooolchain for ARC
+release 2015.06 native GDB is automatically built for uClibc toolchain (can be
+disabled by `--no-native-gdb` option). In GNU Toolchain prebuilt tarballs
+native GDB binary can be found in sysroot directory:
+`arc-snps-linux-uclibc/sysroot/usr/bin/gdb`
 
-    ./configure --host=arc-linux-uclibc --disable-tui --disable-werror
+With native GDB it is possible to debug applications the same way as it is done
+on the host system without gdbserver.
 
-Then you can debug applications the same way you do this on the host system
-without gdbserver.
+When choosing between gdbserver and native GDB, following pros and cons should
+be considered.
 
-When choosing between gdbserver and native GDB please consider pros and cons of
-native GDB.
-
-Pros:
+Pros of native GDB:
 * Overhead for network communication between GDB and gdbserver is removed,
 theoretically improving debugging performance.
-* Some features are not implemented in the gdbserver. One example is
-"follow-child" model of "follow-fork" behaviour.
+* Some features might be not implemented in the gdbserver.
 * There is no need for a second host to perform debugging session, since
 everything is on the target system.
 
