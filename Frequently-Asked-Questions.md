@@ -17,3 +17,22 @@
   linker script is used, then effective way to change stack/heap size depends
   on properties of that linker script - it might be the same, or it might be
   different.
+
+
+- **Q: There are _can't resolve symbol_ error messages when using gdbserver on
+  Linux for ARC target**
+
+  A: This error message might appear when gdbserver is a statically linked
+  application. Even though it is linked statically, gdbserver still opens
+  `libthread_db.so` library using `dlopen()` function. There is a circular
+  dependency here, as `libthread_db.so` expects several dynamic symbols to be
+  already defined in the loading application (gdbserver in this case). However
+  statically linked gdbserver doesn't export those dynamic symbols, therefore
+  `dlopen()` invocation causes those error messages. In practice there haven't
+  been noticed any downside of this, even when debugging applications with
+  threads, however that was tried only with simple test cases. To fix this
+  issue, either rebuild gdbserver as a dynamically linked application, or pass
+  option `--with-libthread-db=-lthread_db` to `configure` script of script.  In
+  this case gdbserver will link with `libthread_db` statically, instead of
+  opening it with `dlopen()` and dependency on symbols will be resolved at link
+  time.
