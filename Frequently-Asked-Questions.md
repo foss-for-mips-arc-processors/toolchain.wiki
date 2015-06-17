@@ -36,3 +36,18 @@
   this case gdbserver will link with `libthread_db` statically, instead of
   opening it with `dlopen()` and dependency on symbols will be resolved at link
   time.
+
+- **Q: GDB prints an error message that _XML support has been disabled at
+  compile time_.**
+
+  A: GDB uses Expat library to parse XML files. Support of XML files is
+  optional for GDB, therefore it can be built without Expat available, however
+  for ARC it usually required to have support of XML to read target description
+  files. Mentioned error message might happen if GDB has been built without
+  available development files for the Expat. On Linux systems those should be
+  available as package in package manager. If Expat development files are not
+  available for some reason, then pass option `--no-system-Expat` to
+  `build-all.sh` - with this option script will download and build Expat on
+  it's own. That is especially useful when cross compiling for Windows hosts
+  using Mingw, if development files of Expat are not available in the used
+  Mingw installation.
