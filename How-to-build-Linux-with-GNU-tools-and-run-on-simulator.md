@@ -84,6 +84,9 @@ Important notes about modifying Buildroot defconfig:
 * `BR2_TOOLCHAIN_EXTERNAL_HEADERS_X_XX` should be aligned to linux headers
   version used for the toolchain build. It is 3.18 for tool chain release
   2015.06, it is 3.13 for earlier toolchain versions.
+  This parameter identifies version of Linux that was used to build toolchain
+  and is not related to version of Linux that will be _built by_ toolchain or
+  where applications compiled by this toolchain will run.
 * Kernel from https://kernel.org can be used instead of ARC Git repository.
   However some of ARC-specific configurations might not be present upstream,
   so for the purpose of this guide ARC repository is preferred.
