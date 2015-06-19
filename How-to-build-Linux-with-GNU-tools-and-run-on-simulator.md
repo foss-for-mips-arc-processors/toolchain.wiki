@@ -263,6 +263,11 @@ that is has been observed that it is not possible to assign some addresses to
 Ethernet device model in VDK, instead of success there is an error "Cannot
 assign requested address". MAC address used in this guide seems to work fine.
 
+Note, that due to the way how Vhub application works, it is impossible to
+connect to the Ethernet model from the host on which it runs on and vice versa.
+Therefore to use networking in target it is required to either have another
+host and communicate with it.
+
 Run VHub application as root:
 
     # Misc/Vhub/vhub -f Misc/VHub/vhub.conf
