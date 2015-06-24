@@ -9,7 +9,8 @@ further assistance.
 Ashling GDB Server can be used to debug application running on the AXS10x
 family of software development platforms. Users need to use latest version of
 Ashling drivers and software package available, which, at the moment of this
-writing, is 1.0.5B.
+writing, is 1.0.6, however it is known that this version has some problems,
+which are mentioned in Known Issues section.
 
 Board Configuration
 ===================
@@ -67,9 +68,10 @@ Run GDB:
 
     $ arc-elf32-gdb ./application.to.debug
 
-Specify which target core will be debugged with Ashling GDB Server. Actual command depends on toolchain release being used.
+Specify which target core will be debugged with Ashling GDB Server. Actual
+command depends on toolchain release being used.
 
-For Toolchian starting from 2015.06 release it is requried to specify XML
+For Toolchain starting from 2015.06 release it is required to specify XML
 target description file appropriate for the `ARC_REG_FILE` used to start
 Ashling GDB server. XML target description files for `arc600-cpu.xml`,
 `arc700-cpu.xml` and `arc-opella-em.xml` can be found in this `toolchain`
@@ -77,9 +79,11 @@ repository in `extras/opella-xd`, [direct
 link](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/tree/arc-dev/extras/opella-xd).
 It is important that `ARC_REG_FILE` for Ashling GDB server and target
 description file for GDB match to each other, so if Opella's file has been
-modified, so should be target description.
+modified, so should be target description. Also due to incompatible changes in
+GDB, it is required to disable GDB p/P remote packet.
 
     (gdb) set tdesc filename <path/to/opella-CPU-tdesc.xml>
+    (gdb) set remote P-packet 0
 
 For Toolchain before 2015.06 release instead do this:
 
@@ -141,3 +145,26 @@ Error: Unable to halt core
 ```
    Despite "Error" status there are no known observable consequences for the
 the user. Ignore those messages.
+
+*  Up to version 1.0.5F there is an error in handling of 4-byte software
+   breakpoints at 2-byte aligned addresses.  For example in this sample of code
+   attempt to set breakpoint at 0x2b2 will fail.
+```
+    0x000002b0 <+0>:	push_s     blink
+    0x000002b2 <+2>:	st.a       fp,[sp,-4]
+    0x000002b6 <+6>:	mov_s      fp,sp
+    0x000002b8 <+8>:	sub_s      sp,sp,16
+```
+
+
+*  Big endian ARC v2 cores are not supported on versions prior to 1.0.5-F.
+
+*  In Opella software version of 1.0.6 it has been observed that in some cases
+   target core may hang on application load, if target has external DDR memory
+   attached.
+
+*  In version of 1.0.6 it has been observed that breakpoint set at "main()"
+   function of application may be not hit on first run in HS34 core in AXS102.
+
+
+
