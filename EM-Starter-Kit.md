@@ -7,14 +7,14 @@ Different core templates in EM Starter Kit use different memory maps, and custom
 
 ## EM5D
 
-EM5D template has ICCM starting at 0x200 and DCCM at 0x80000000. Linker script and custom crt0.s file can be found in this "toolchain" repository in `extras/em_starter_kit` directory and can be downloaded directly [here](/foss-for-synopsys-dwc-arc-processors/toolchain/tree/arc-4.8-dev/extras/em_starter_kit). To compile the application use the following command:
+EM5D template has ICCM starting at 0x0 and DCCM at 0x80000000. Linker script and custom crt0.s file can be found in this "toolchain" repository in `extras/em_starter_kit` directory and can be downloaded directly [here](/foss-for-synopsys-dwc-arc-processors/toolchain/tree/arc-4.8-dev/extras/em_starter_kit). To compile the application use the following command:
 
     $ arc-elf-gcc -mEM -Wl,-Tem5d.lds -nostartfiles crt0.S test.c
 
 
 ## EM7D and EM7DFPU
 
-EM7 template has ICCM starting at 0x200 address and 128 MiB RAM starting at 0x10000000. Code is loaded into ICCM, while RAM is left for the data sections. Linker script and custom crt0.s file can be found in this "toolchain" repository in `extras/em_starter_kit` directory and can be downloaded directly [here](/foss-for-synopsys-dwc-arc-processors/toolchain/tree/arc-4.8-dev/extras/em_starter_kit). To compile the application use the following command:
+EM7 template has ICCM starting at 0x0 address and 128 MiB RAM starting at 0x10000000. Code is loaded into ICCM, while RAM is left for the data sections. Linker script and custom crt0.s file can be found in this "toolchain" repository in `extras/em_starter_kit` directory and can be downloaded directly [here](/foss-for-synopsys-dwc-arc-processors/toolchain/tree/arc-4.8-dev/extras/em_starter_kit). To compile the application use the following command:
 
     $ arc-elf-gcc -mEM -Wl,-Tem7d.lds -nostartfiles crt0.S test.c
 
