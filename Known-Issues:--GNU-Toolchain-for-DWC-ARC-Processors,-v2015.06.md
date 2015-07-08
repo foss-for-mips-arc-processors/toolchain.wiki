@@ -1,3 +1,15 @@
+### 9000922449: No support for building uClibc applications for ARC700 in Eclipse IDE on linux hosts
+
+#### Description:
+
+There is a limitation with the Eclipse IDE for GNU toolchain on linux hosts where it only supports uClibc toolchain for ARC HS Processors. Due to existing technical limitations, it is not possible to provide both ARC HS and ARC 700 toolchains under linux host at the moment.  Due to another technical limitation, we cannot hide ARC 700 projects, which may mislead the user (hence this known issue).
+
+#### Workaround:
+
+Users wanting to use the IDE with ARC700 uClibC toolchain can add the toolchain manually.  Please file an issue on github if you need any support in doing this. 
+
+***
+
 ### 9000921499: GDB doesn't step line in threaded apps
 
 #### Description:
