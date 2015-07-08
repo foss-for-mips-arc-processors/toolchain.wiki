@@ -156,7 +156,6 @@ the user. Ignore those messages.
     0x000002b8 <+8>:	sub_s      sp,sp,16
 ```
 
-
 *  Big endian ARC v2 cores are not supported on versions prior to 1.0.5-F.
 
 *  In Opella software version of 1.0.6 it has been observed that in some cases

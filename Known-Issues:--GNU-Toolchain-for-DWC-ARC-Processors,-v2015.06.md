@@ -1,3 +1,34 @@
+### 9000921499: GDB doesn't step line in threaded apps
+
+#### Description:
+
+When debugging multi-threaded applications, when GDB is given command "next" or
+"step" it might just resume application instead of stepping a line. Depending on
+presence of other breakpoints in application, application will either run to the
+end, or will run until hitting one of those breakpoints.
+
+#### Workaround:
+
+This issue happens due to fallacy of GDB logic in handing of architectures that
+use software single instruction step - that means that breakpoints are used to
+do single instruction steps (those are used internally by GDB to do a source
+line step), however in some cases with multi-threaded applications those
+breakpoints are removed by the time GDB tries to confirm that thread has been
+stopped by breakpoint. Absence of breakpoint at expected location causes grief
+in GDB and instead of continuing to do software single instruction steps, GDB
+just resumes thread, instead of doing an another single instruction step as it
+would have.
+
+Code that affects this behaviour has been modified in GDB after 7.9 release, and
+latest master GDB master branch doesn't experience that issues that often,
+although it hasn't been removed completely at the moment of writing.
+
+Possible workaround is to not use "step" and "next" commands and use only
+manual breakpoints and "continue" command. "stepi" and "nexti" command should
+work as well.
+
+***
+
 ### 9000631432: GCC 4.8 link time optimizations (lto) not supported for ARC
 
 #### Description: 
