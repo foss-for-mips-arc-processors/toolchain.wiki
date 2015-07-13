@@ -57,7 +57,7 @@ BR2_arcle=y
 BR2_archs38=y
 BR2_TOOLCHAIN_EXTERNAL=y
 BR2_TOOLCHAIN_EXTERNAL_DOWNLOAD=y
-BR2_TOOLCHAIN_EXTERNAL_URL="http://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2015.06-rc2/arc_gnu_2015.06_prebuilt_uclibc_le_archs_linux_install.tar.gz"
+BR2_TOOLCHAIN_EXTERNAL_URL="http://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2015.06/arc_gnu_2015.06_prebuilt_uclibc_le_archs_linux_install.tar.gz"
 BR2_TOOLCHAIN_EXTERNAL_HEADERS_3_18=y
 BR2_TOOLCHAIN_EXTERNAL_LARGEFILE=y
 BR2_TOOLCHAIN_EXTERNAL_INET_IPV6=y
@@ -102,7 +102,7 @@ To build Linux kernel image using that defconfig:
     $ cd buildroot
     $ make O=../output_hs defconfig DEFCONFIG=../hs_defconfig
     $ cd ../output_hs
-    $ make BR2_GDB_VERSION=arc-2015.06-rc1-gdb
+    $ make BR2_GDB_VERSION=arc-2015.06-gdb
 
 It is required to specify target GDB version manually, because otherwise
 Buildroot will build previous version of GDB - the one which is specified
@@ -169,8 +169,8 @@ Linux for ARC 770 processors
 
 Process of building kernel for ARC 770 is similar to what is for ARC HS. It is required only to change several option in Buildroot defconfig:
   - `BR2_archs38=y` with `BR2_arc770d=y
-  - `BR2_TOOLCHAIN_EXTERNAL_URL="http://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2015.06-rc2/arc_gnu_2015.06_prebuilt_uclibc_le_archs_linux_install.tar.gz"`
-    with `BR2_TOOLCHAIN_EXTERNAL_URL="http://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2015.06-rc2/arc_gnu_2015.06_prebuilt_uclibc_le_arc700_linux_install.tar.gz"`
+  - `BR2_TOOLCHAIN_EXTERNAL_URL="http://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2015.06/arc_gnu_2015.06_prebuilt_uclibc_le_archs_linux_install.tar.gz"`
+    with `BR2_TOOLCHAIN_EXTERNAL_URL="http://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2015.06/arc_gnu_2015.06_prebuilt_uclibc_le_arc700_linux_install.tar.gz"`
   - `BR2_LINUX_KERNEL_DEFCONFIG="nsim_hs"` with
     `BR2_LINUX_KERNEL_DEFCONFIG="nsim_700"`
 
@@ -214,7 +214,7 @@ BR2_arcle=y
 BR2_archs38=y
 BR2_TOOLCHAIN_EXTERNAL=y
 BR2_TOOLCHAIN_EXTERNAL_DOWNLOAD=y
-BR2_TOOLCHAIN_EXTERNAL_URL="http://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2015.06-rc2/arc_gnu_2015.06_prebuilt_uclibc_le_archs_linux_install.tar.gz"
+BR2_TOOLCHAIN_EXTERNAL_URL="http://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2015.06/arc_gnu_2015.06_prebuilt_uclibc_le_archs_linux_install.tar.gz"
 BR2_TOOLCHAIN_EXTERNAL_HEADERS_3_18=y
 BR2_TOOLCHAIN_EXTERNAL_LARGEFILE=y
 BR2_TOOLCHAIN_EXTERNAL_INET_IPV6=y
