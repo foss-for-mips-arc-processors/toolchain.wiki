@@ -20,6 +20,14 @@ Prerequisites
 * rsync version at least 3.0
 * git
 
+Prerequisite packages can be installed on Ubuntu 14.04 with the following command:
+
+    # apt-get install texinfo byacc flex build-essential git
+
+On RHEL 6/7 those can be installed with following command:
+
+    # yum groupinstall "Development Tools"
+    # yum install texinfo-tex byacc flex git
 
 Overview
 --------
