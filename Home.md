@@ -26,3 +26,7 @@ User Guides for building the GNU Toolchain and other related software packages
 - [How to build Linux with GNU tools and run on simulator](How-to-build-Linux-with-GNU-tools-and-run-on-simulator)
 - [How to build and configure openOCD for bare metal debugger of DesignWare ARC targets](https://github.com/foss-for-synopsys-dwc-arc-processors/openocd/blob/arc-0.9-dev-2015.06/doc/README.ARC)
 
+Other
+-----
+
+- [How to run DejaGNU tests](How-to-run-DejaGNU-tests)
