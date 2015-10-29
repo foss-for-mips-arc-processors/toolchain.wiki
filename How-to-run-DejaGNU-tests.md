@@ -83,6 +83,10 @@ Also arc-nsim.exp board will require an environment variable `ARC_NSIM_PROPS`
 to be set and to contain path to nSIM properties file that specifies ISA
 options.
 
+
+Running
+-------
+
 Now, that all is set, test suite can be run with:
 
     $ runtest --tool=<project-to-test> --target_board=<board>
