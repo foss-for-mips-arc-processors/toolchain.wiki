@@ -229,3 +229,11 @@ Troubleshooting
    to start in autonomous mode and reset board after that - so bootloader will
    execute.
 
+*  **OpenOCD prints `target is still running!` after a CTRL+C has been done on
+   the GDB client side**
+
+   There is an issue with EM6 core in AXS101 - after OpenOCD writes DEBUG.FH
+   bit to do a force halt of the core, JTAG TAP of this core still occasionally
+   returns a status that core is running, even though it has been halted. To
+   avoid problem do not try to break execution with Ctrl+C when using EM6 on
+   AXS101.
