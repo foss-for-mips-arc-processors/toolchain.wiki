@@ -225,6 +225,7 @@ Troubleshooting
    zeros**
 
    This might happen if you are using AXC001 CPU card and bootloader has not
-   been executed. Run bootloader for the selected core or configure core to
-   start in autonomous mode and reset board.
+   been executed. Either run bootloader for the selected core or configure core
+   to start in autonomous mode and reset board after that - so bootloader will
+   execute.
 
