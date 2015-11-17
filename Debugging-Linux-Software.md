@@ -45,9 +45,9 @@ ARC HS VDK User Guide.
 AXS101 SDP
 ----------
 
-Follow [this article](How-to-build-Linux-kernel-with-ARC-GNU-tools) to build
-Linux kernel. You need to specify `axs101` as a defconfig. If you are using
-Buildroot, then you can do this in the `Kernel` configuration section,
+Follow [this article](How-to-build-Linux-with-GNU-tools-and-run-on-simulator)
+to build Linux kernel. You need to specify `axs101` as a defconfig. If you are
+using Buildroot, then you can do this in the `Kernel` configuration section,
 parameter `Defconfig name` aka `BR2_LINUX_KERNEL_DEFCONFIG`.
 
 After this follow [this article if you are using OpenOCD](AXS10x-and-OpenOCD)
