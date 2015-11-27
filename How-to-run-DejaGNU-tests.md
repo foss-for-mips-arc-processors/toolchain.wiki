@@ -87,11 +87,14 @@ Running
 
 Now, that all is set, test suite can be run with:
 
-    $ runtest --tool=<project-to-test> --target_board=<board>
+    $ runtest --tool=<project-to-test> --target_board=<board> --target=arc-default-elf32
 
 Where `<project-to-test>` can be: gcc, g++, binutils, ld, gas, newlib,
 libstdc++ or gdb. `board` for free nSIM can be arc-nsim.exp or
 arc-sim-nsimdrv.exp. The former runs nSIM as a GDBserver, while the latter will
 run nSIM as a standalone simulator, which is faster and more stable, but not
 suitable to run GDB testsuite.
+
+If `example_run.sh` is being used, then assuming that it has been configured
+properly, then running is as simple as invoking it.
 
