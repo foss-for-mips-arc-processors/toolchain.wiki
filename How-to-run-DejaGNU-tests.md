@@ -11,7 +11,7 @@ Prerequisites
 
 2. Get source of the "toolchain" repository:
 
-    $ git clone git@github.com:foss-for-synopsys-dwc-arc-processors/toolchain.git
+        $ git clone git@github.com:foss-for-synopsys-dwc-arc-processors/toolchain.git
 
 3. Download free nSIM from webpage:
 <https://www.synopsys.com/cgi-bin/dwarcnsim/req1.cgi>. Note that requests are
@@ -30,10 +30,12 @@ Create a directory where artifacts and temporary files will be created:
     $ cd tests
 
 Create a `site.exp` file in this directory.
-`toolchain/dejagnu/example_site.exp` can be used as an example: `srcdir` and
-`arc_exec_prefix` variables must be set to location of toolchain sources and
-location of installed toolchain respectively. Variable `toolchain_sysroot_dir`
-in that file shouldn't be set for baremetal toolchain testing.
+`toolchain/dejagnu/example_site.exp` can be used as an example. Note that this
+file is not intended to be used as-is, it must be edited for a particular case:
+`srcdir` and `arc_exec_prefix` variables must be set to location of toolchain
+sources and location of installed toolchain respectively. Variable
+`toolchain_sysroot_dir` in that file shouldn't be set for baremetal toolchain
+testing.
 
 Required environment variables are:
 
@@ -43,16 +45,9 @@ Required environment variables are:
 - `DEJAGNU` - should be set to path to the `site.exp` file in "toolchain"
   repository.
 - `PATH` - add toolchain installation location `bin` directory to PATH - some
-  tests ignore value set in the site.exp file.
+  of the internal checks in the GNU testsuite often ignore tool variables set
+  in site.exp and instead expect that tools are in the PATH.
 - `NSIM_HOME` - should point to location where nSIM has been untarred.
-
-Example `example_site.exp` file also specifies temporary directory as `./temp`,
-which must be manually created:
-
-    $ mkdir temp
-
-Note that many test still would ignore this directory and instead would create
-their temporary files in the current directory.
 
 Some actions are specific to particular GNU projects:
 
@@ -83,6 +78,9 @@ Also arc-nsim.exp board will require an environment variable `ARC_NSIM_PROPS`
 to be set and to contain path to nSIM properties file that specifies ISA
 options.
 
+Toolchain repository an example `run.sh` file that does some of those actions:
+`toolchain/dejagnu/example_run.sh`. Note that example file is not intended to
+run as-is - it should be modifed for particular purpose.
 
 Running
 -------
