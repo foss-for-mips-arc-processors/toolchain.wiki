@@ -1,6 +1,6 @@
 To debug applications on the AXS10x software development platforms you can use
 OpenOCD. Please consult with [OpenOCD
-readme](https://github.com/foss-for-synopsys-dwc-arc-processors/openocd/blob/arc-0.9-dev-2014.12/doc/README.ARC)
+readme](https://github.com/foss-for-synopsys-dwc-arc-processors/openocd/blob/arc-0.9-dev-2015.12/doc/README.ARC)
 for instructions to download, build and install it.
 
 AXS SDP consists of mainboard and CPU Card:
@@ -11,6 +11,21 @@ AXS SDP consists of mainboard and CPU Card:
 > AXS103 with HS38x2 is not supported by OpenOCD. This system configuration
 > include SLC, which is not supported by OpenOCD. It is possible to use OpenOCD
 > to debug AXS103 HS38x2 if SLC has been disabled manually.
+
+
+Building an application
+=======================
+
+To build an application for AXS with GCC it is requried to specify correct
+memory map of target board and processor. This is done in the content of
+`memory.x` file that should be located in build directory. This "toolchain"
+repository already cinludes memory maps for ARC SDP at
+https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/tree/arc-staging/extras/em_starter_kit
+For example to build an application for ARC HS in AXS103:
+
+    $ cp -a toolchain/extras/em_starter_kit/axs103.x memory.x
+    $ arc-elf32-gcc -Wl,-marcv2elfb --specs=nosys.specs -mcpu=archs -O2 -g \
+        -mmpy-option=9 -mll64 -matomic -mfpu=fpud_all test.c -o test.elf
 
 
 Board Configuration
