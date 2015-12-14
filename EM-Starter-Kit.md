@@ -30,7 +30,7 @@ For example for EM Starter Kit v2 EM5D to build an application:
     $ cp -a toolchain/extras/dev_systems/sk2_em5d.x memory.x
     $ arc-elf32-gcc -Wl,-marcv2elfb --specs=nosys.specs -mcpu=arcem -O2 -g \
         -mcode-density -mno-div-rem -mswap -mnorm -mmpy-option=6 \
-	-mbarrel-shifter test.c -o test.elf
+        -mbarrel-shifter test.c -o test.elf
 
 Here is the list of compiler flags corresponding to particular CPUs:
 
@@ -100,7 +100,7 @@ memory.x is not shown in this example:
 
     $ arc-elf32-gcc -Wl,-marcv2elfb --specs=nosys.specs -mcpu=arcem -O2 -g \
         -mcode-density -mno-div-rem -mswap -mnorm -mmpy-option=6 \
-	-mbarrel-shifter simepl.c -o simple_sk2_em5d.elf
+        -mbarrel-shifter simepl.c -o simple_sk2_em5d.elf
 
 Start GDB, connect to target and run it:
 

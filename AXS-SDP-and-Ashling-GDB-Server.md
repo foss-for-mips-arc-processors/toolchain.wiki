@@ -37,7 +37,7 @@ before proceeding. In a nutshell, to run GDB Server with multiple cores in the
 JTAG chain:
 
     $ ./ash-arc-gdb-server --device arc --arc-reg-file <ARC_REG_FILE> \
-      --scan-file arc2core.xml  --tap-number 1,2
+        --scan-file arc2core.xml  --tap-number 1,2
 
 That will open GDB server connections on port 2331 (core 1) and 2332 (core 2).
 Use GDB to connect to the core you want to debug. `<ARC_REG_FILE>` is a path to
@@ -58,7 +58,7 @@ target core is and what toolchain version is being used.
 To run with AXS101 with all four cores in a chain:
 
     $ ./ash-arc-gdb-server --device arc --arc-reg-file <ARC_REG_FILE> \
-      --scan-file arc4core.xml  --tap-number 1,2,3,4
+        --scan-file arc4core.xml  --tap-number 1,2,3,4
 
 File `arc4core.xml` is not shipped with Ashling GDB Server, but can be easily
 created after looking at `arc2core.xml` and reading Ashling Opella-XD User

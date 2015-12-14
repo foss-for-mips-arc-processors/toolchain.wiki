@@ -9,8 +9,8 @@ AXS SDP consists of mainboard and CPU Card:
 - AXS103 uses AXC003 CPU card.
 
 > AXS103 with HS38x2 is not supported by OpenOCD. This system configuration
-> include SLC, which is not supported by OpenOCD. It is possible to use OpenOCD
-> to debug AXS103 HS38x2 if SLC has been disabled manually.
+> includes SLC, which is not supported by OpenOCD. It is possible to use
+> OpenOCD to debug AXS103 HS38x2 if SLC has been disabled manually.
 
 
 Prerequisites
@@ -42,8 +42,8 @@ For example to build an application for AXS103/HS36:
 
     $ cp -a toolchain/extras/dev_systems/axs103.x memory.x
     $ arc-elf32-gcc -Wl,-marcv2elfb --specs=nosys.specs -O2 -g \
-	-mcpu=archs -mdiv-rem -mmpy-option=9 -mll64 -matomic -mfpu=fpud_all \
-	test.c -o test.elf
+        -mcpu=archs -mdiv-rem -mmpy-option=9 -mll64 -matomic -mfpu=fpud_all \
+        test.c -o test.elf
 
 Here is the list of compiler flags corresponding to particular CPUs:
 
