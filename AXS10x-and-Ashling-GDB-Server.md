@@ -12,6 +12,14 @@ Ashling drivers and software package available, which, at the moment of this
 writing, is 1.0.6, however it is known that this version has some problems,
 which are mentioned in Known Issues section.
 
+
+Building an Application
+=======================
+
+To learn how to build applications for AXS SDP, please refer to corresponding
+section of [OpenOCD Wiki page](AXS-SDP-and-OpenOCD#building-an-application).
+
+
 Board Configuration
 ===================
 

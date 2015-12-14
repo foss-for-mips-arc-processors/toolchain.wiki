@@ -3,23 +3,14 @@ This document describes how to use GNU tools for ARC with EM Starter Kit.
 
 # Prerequisites
 
-## Windows
 Software installer for Windows can be downloaded
 [here](https://github.com/foss-for-synopsys-dwc-arc-processors/arc_gnu_eclipse/releases).
-It includes GNU tools, OpenOCD and Eclipse IDE with required ARC GNU plugins
-pre-installed.
 
-## Linux
 Toolchain for Linux hosts can be downloaded from the [GNU Toolchain Releases
-page](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases)
-as a prebuilt package.
-
-Starting from 2015.06 release there is a complete tarball for Linux that, like
-its Windows counterpart includes toolchain, IDE and OpenOCD. Before 2015.06
-release there was only a pure toolchain distributable, which included GNU tools
-only. OpenOCD should be built separately. Documentation is available in
-[OpenOCD GitHub
-repository](https://github.com/foss-for-synopsys-dwc-arc-processors/openocd/blob/arc-0.9-dev-2015.12/doc/README.ARC).
+page](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases).
+For Linux hosts there is a choice between complete tarballs that include
+toolchain, IDE and OpenOCD (like installer for Windows), and tarballs that
+include toolchain only.
 
 
 # Building an application
@@ -32,27 +23,27 @@ Different core templates in EM Starter Kit use different memory maps, and
 custom linker scripts are required to compile applications that work properly
 on those configurations. This "toolchain" repository includes memory maps for
 all supported EM Starter Kit versions and configurations. They can be found at
-https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/tree/arc-staging/extras/em_starter_kit
+https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/tree/arc-staging/extras/dev_systems
 
 For example for EM Starter Kit v2 EM5D to build an application:
 
-    $ cp -a toolchain/extras/em_starter_kit/sk2_em5d.x memory.x
+    $ cp -a toolchain/extras/dev_systems/sk2_em5d.x memory.x
     $ arc-elf32-gcc -Wl,-marcv2elfb --specs=nosys.specs -mcpu=arcem -O2 -g \
         -mcode-density -mno-div-rem -mswap -mnorm -mmpy-option=6 \
 	-mbarrel-shifter test.c -o test.elf
 
 Here is the list of compiler flags corresponding to particular CPUs:
 
-EM SK |  CPU   | Flags
-------|--------|------
-  v1  | EM4    | -mcpu=arcem -mcode-density -mdiv-rem -mswap -mnorm -mmpy-option=6 -mbarrel-shifter
-  v1  | EM6    | -mcpu=arcem -mcode-density -mdiv-rem -mswap -mnorm -mmpy-option=6 -mbarrel-shifter
-  v2  | EM5D   | -mcpu=arcem -mcode-density -mno-div-rem -mswap -mnorm -mmpy-option=6 -mbarrel-shifter
-  v2  | EM7D   | -mcode-density -mno-div-rem -mswap -mnorm -mmpy-option=6 -mbarrel-shifter
-  v2  | EM7DFPU| -mcode-density -mno-div-rem -mswap -mnorm -mmpy-option=6 -mbarrel-shifter -mfpu=fpuda
-  v3  | EM7D   | -mcpu=arcem -mcode-density -mdiv-rem -mswap –mnorm -mmpy-option=6 -mbarrel-shifter
-  v3  | EM9D   | -mcpu=arcem -mcode-density -mdiv-rem -mswap –mnorm -mmpy-option=6 -mbarrel-shifter -mfpu=fpus_all
-  v3  | EM11D  | -mcpu=arcem -mcode-density -mdiv-rem –mswap –mnorm -mmpy-option=6 -mbarrel-shifter -mfpu=fpuda
+EM SK |  CPU   |  Flags
+------|--------|--------
+  v1  | EM4    | -mcpu=arcem -mcode-density -mswap -mnorm -mmpy-option=6 -mbarrel-shifter -mdiv-rem
+  v1  | EM6    | -mcpu=arcem -mcode-density -mswap -mnorm -mmpy-option=6 -mbarrel-shifter -mdiv-rem
+  v2  | EM5D   | -mcpu=arcem -mcode-density -mswap -mnorm -mmpy-option=6 -mbarrel-shifter -mno-div-rem
+  v2  | EM7D   | -mcpu=arcem -mcode-density -mswap -mnorm -mmpy-option=6 -mbarrel-shifter -mno-div-rem
+  v2  | EM7DFPU| -mcpu=arcem -mcode-density -mswap -mnorm -mmpy-option=6 -mbarrel-shifter -mno-div-rem -mfpu=fpuda
+  v3  | EM7D   | -mcpu=arcem -mcode-density -mswap –mnorm -mmpy-option=6 -mbarrel-shifter -mdiv-rem
+  v3  | EM9D   | -mcpu=arcem -mcode-density -mswap –mnorm -mmpy-option=6 -mbarrel-shifter -mdiv-rem -mfpu=fpus_all
+  v3  | EM11D  | -mcpu=arcem -mcode-density –mswap –mnorm -mmpy-option=6 -mbarrel-shifter -mdiv-rem -mfpu=fpuda
 
 
 # Running an application with OpenOCD

@@ -13,19 +13,50 @@ AXS SDP consists of mainboard and CPU Card:
 > to debug AXS103 HS38x2 if SLC has been disabled manually.
 
 
-Building an application
+Prerequisites
+=============
+
+Software installer for Windows can be downloaded
+[here](https://github.com/foss-for-synopsys-dwc-arc-processors/arc_gnu_eclipse/releases).
+
+Toolchain for Linux hosts can be downloaded from the [GNU Toolchain Releases
+page](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases).
+For Linux hosts there is a choice between complete tarballs that include
+toolchain, IDE and OpenOCD (like installer for Windows), and tarballs that
+include toolchain only.
+
+
+Building an Application
 =======================
 
-To build an application for AXS with GCC it is requried to specify correct
-memory map of target board and processor. This is done in the content of
-`memory.x` file that should be located in build directory. This "toolchain"
-repository already cinludes memory maps for ARC SDP at
-https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/tree/arc-staging/extras/em_starter_kit
-For example to build an application for ARC HS in AXS103:
+To learn how to build and debug application with Eclipse IDE, please use IDE
+User Guide:
+https://github.com/foss-for-synopsys-dwc-arc-processors/arc_gnu_eclipse/wiki .
 
-    $ cp -a toolchain/extras/em_starter_kit/axs103.x memory.x
-    $ arc-elf32-gcc -Wl,-marcv2elfb --specs=nosys.specs -mcpu=archs -O2 -g \
-        -mmpy-option=9 -mll64 -matomic -mfpu=fpud_all test.c -o test.elf
+A memory map appropriate to the selected board should be used to link
+applications.  This "toolchain" repository includes memory maps for all ARC SDP
+systems. They can be found at
+https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/tree/arc-staging/extras/dev_systems
+
+For example to build an application for AXS103/HS36:
+
+    $ cp -a toolchain/extras/dev_systems/axs103.x memory.x
+    $ arc-elf32-gcc -Wl,-marcv2elfb --specs=nosys.specs -O2 -g \
+	-mcpu=archs -mdiv-rem -mmpy-option=9 -mll64 -matomic -mfpu=fpud_all \
+	test.c -o test.elf
+
+Here is the list of compiler flags corresponding to particular CPUs:
+
+ AXS |  CPU   | Flags
+-----|--------|------
+ 101 | EM6    | -mcpu=arcem -mcode-density -mdiv-rem -mswap -mnorm -mmpy-option=3 -mbarrel-shifter
+ 101 | ARC770 | -mcpu=arc700
+ 101 | AS221  | -mcpu=arc600 -mswam -mnorm
+ 102 | HS34   | -mcpu=archs -mdiv-rem -mmpy-option=9 -mll64 -mno-atomic -mfpu=fpud_all
+ 102 | HS36   | -mcpu=archs -mdiv-rem -mmpy-option=9 -mll64 -mno-atomic -mfpu=fpud_all
+ 103 | HS36   | -mcpu=archs -mdiv-rem -mmpy-option=9 -mll64 -matomic    -mfpu=fpud_all
+ 103 | HS38   | -mcpu=archs -mdiv-rem -mmpy-option=9 -mll64 -matomic    -mfpu=fpud_all
+
 
 
 Board Configuration
