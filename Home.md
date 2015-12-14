@@ -12,10 +12,10 @@ Answers to frequently asked questions can be found
 User Guides for Debugging
 ---------------------
 
-- [How to debug applications on EM Starter Kit with OpenOCD](EM-Starter-Kit)
-- [How to debug applications on AXS10x SDP with OpenOCD](AXS10x-and-OpenOCD)
-- [How to debug applications on AXS10x SDP with Ashling GDB
-  Server](AXS10x-and-Ashling-GDB-Server)
+- [Using GNU tools and OpenOCD with ARC EM Starter Kit](EM-Starter-Kit)
+- [Using GNU tools and OpenOCD with ARC AXS SDP](AXS-SDP-and-OpenOCD)
+- [Using GNU tools and Ashling Opella-XD with ARC AXS SDP]
+  (AXS-SDP-and-Ashling-GDB-Server)
 - [How to debug Linux applications](Debugging-Linux-Software)
 - [Using KGDB to debug Linux](Using-KGDB-to-debug-Linux)
 
