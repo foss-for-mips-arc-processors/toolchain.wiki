@@ -216,14 +216,13 @@ port number. In case of AS221 TCP port 3333 is assigned to core 2, while port
 Troubleshooting
 ===============
 
-*  **When I run OpenOCD it prints `JTAG scan chain interrogation failed: all
-   ones` then there is a lot of messages `Warn : target is still running!`**
+*  **OpenOCD prints `JTAG scan chain interrogation failed: all ones`, then there
+   is a lot of messages `Warn : target is still running!`**
 
-   You are using invalid JTAG adapter configuration: you are trying to connect
-   with standalone Digilent HS cable, while using configuration for embedded
-   FT2232 chip, or vice versa. To resolve problem fix file
-   `board/snps_axs101.cfg` or `board/snps_axs102.cfg` depending on what board
-   you are using.
+   An invalid JTAG adapter configuration is used: SDP USB data-port is used
+   with configuration for standalone Digilent-HS cable, or vice versa. To
+   resolve problem fix file `board/snps_axs10{1,2}.cfg` or
+   `board/snps_axs103_hs36cfg` depending on what board is being used.
 
 *  **OpenOCD prints `JTAG scan chain interrogation failed: all zeros`**
 
