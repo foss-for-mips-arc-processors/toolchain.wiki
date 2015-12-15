@@ -25,9 +25,9 @@ on those configurations. This "toolchain" repository includes memory maps for
 all supported EM Starter Kit versions and configurations. They can be found at
 https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/tree/arc-staging/extras/dev_systems
 
-For example for EM Starter Kit v2 EM5D to build an application:
+For example for EM Starter Kit v2.1 EM5D to build an application:
 
-    $ cp -a toolchain/extras/dev_systems/sk2_em5d.x memory.x
+    $ cp -a toolchain/extras/dev_systems/sk2.1_em5d.x memory.x
     $ arc-elf32-gcc -Wl,-marcv2elfb --specs=nosys.specs -mcpu=arcem -O2 -g \
         -mcode-density -mno-div-rem -mswap -mnorm -mmpy-option=6 \
         -mbarrel-shifter test.c -o test.elf
@@ -38,12 +38,12 @@ EM SK |  CPU   |  Flags
 ------|--------|--------
   v1  | EM4    | -mcpu=arcem -mcode-density -mswap -mnorm -mmpy-option=6 -mbarrel-shifter -mdiv-rem
   v1  | EM6    | -mcpu=arcem -mcode-density -mswap -mnorm -mmpy-option=6 -mbarrel-shifter -mdiv-rem
-  v2  | EM5D   | -mcpu=arcem -mcode-density -mswap -mnorm -mmpy-option=6 -mbarrel-shifter -mno-div-rem
-  v2  | EM7D   | -mcpu=arcem -mcode-density -mswap -mnorm -mmpy-option=6 -mbarrel-shifter -mno-div-rem
-  v2  | EM7DFPU| -mcpu=arcem -mcode-density -mswap -mnorm -mmpy-option=6 -mbarrel-shifter -mno-div-rem -mfpu=fpuda
-  v3  | EM7D   | -mcpu=arcem -mcode-density -mswap –mnorm -mmpy-option=6 -mbarrel-shifter -mdiv-rem
-  v3  | EM9D   | -mcpu=arcem -mcode-density -mswap –mnorm -mmpy-option=6 -mbarrel-shifter -mdiv-rem -mfpu=fpus_all
-  v3  | EM11D  | -mcpu=arcem -mcode-density –mswap –mnorm -mmpy-option=6 -mbarrel-shifter -mdiv-rem -mfpu=fpuda
+ v2.1 | EM5D   | -mcpu=arcem -mcode-density -mswap -mnorm -mmpy-option=6 -mbarrel-shifter -mno-div-rem
+ v2.1 | EM7D   | -mcpu=arcem -mcode-density -mswap -mnorm -mmpy-option=6 -mbarrel-shifter -mno-div-rem
+ v2.1 | EM7DFPU| -mcpu=arcem -mcode-density -mswap -mnorm -mmpy-option=6 -mbarrel-shifter -mno-div-rem -mfpu=fpuda
+ v2.2 | EM7D   | -mcpu=arcem -mcode-density -mswap –mnorm -mmpy-option=6 -mbarrel-shifter -mdiv-rem
+ v2.2 | EM9D   | -mcpu=arcem -mcode-density -mswap –mnorm -mmpy-option=6 -mbarrel-shifter -mdiv-rem -mfpu=fpus_all
+ v2.2 | EM11D  | -mcpu=arcem -mcode-density –mswap –mnorm -mmpy-option=6 -mbarrel-shifter -mdiv-rem -mfpu=fpuda
 
 
 # Running an application with OpenOCD
@@ -100,11 +100,11 @@ memory.x is not shown in this example:
 
     $ arc-elf32-gcc -Wl,-marcv2elfb --specs=nosys.specs -mcpu=arcem -O2 -g \
         -mcode-density -mno-div-rem -mswap -mnorm -mmpy-option=6 \
-        -mbarrel-shifter simepl.c -o simple_sk2_em5d.elf
+        -mbarrel-shifter simepl.c -o simple_sk2.1_em5d.elf
 
 Start GDB, connect to target and run it:
 
-    $ arc-elf32-gdb --quiet simple_sk2_em5d.elf
+    $ arc-elf32-gdb --quiet simple_sk2.1_em5d.elf
     # Connect. Replace 3333 with port of your choice if you changed it when starting OpenOCD
     (gdb) target remote :3333
     # Increase timeout, because OpenOCD sometimes can be slow
