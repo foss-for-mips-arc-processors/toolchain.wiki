@@ -24,7 +24,7 @@ Board Configuration
 ===================
 
 Board should be configured the same way as for the OpenOCD. Refer to our [wiki
-guide](AXS10x-and-OpenOCD) and to the User Guide of the AXC00x CPU card you are
+guide](AXS-SDP-and-OpenOCD) and to the User Guide of the AXC00x CPU card you are
 using.
 
 
