@@ -51,7 +51,7 @@ Here is the list of compiler flags corresponding to particular CPUs:
 -----|--------|------
  101 | EM6    | -mcpu=arcem -mcode-density -mdiv-rem -mswap -mnorm -mmpy-option=3 -mbarrel-shifter
  101 | ARC770 | -mcpu=arc700
- 101 | AS221  | -mcpu=arc600 -mswam -mnorm
+ 101 | AS221  | -mcpu=arc600 -mswap -mnorm
  102 | HS34   | -mcpu=archs -mdiv-rem -mmpy-option=9 -mll64 -mno-atomic -mfpu=fpud_all
  102 | HS36   | -mcpu=archs -mdiv-rem -mmpy-option=9 -mll64 -mno-atomic -mfpu=fpud_all
  103 | HS36   | -mcpu=archs -mdiv-rem -mmpy-option=9 -mll64 -matomic    -mfpu=fpud_all
