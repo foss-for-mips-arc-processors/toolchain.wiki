@@ -67,7 +67,7 @@ First you need to set jumpers and switches on the mainboard:
 *  PROG_M0 (JP1508), PROG_M1 (JP1401) and BS_EN (JP1507) jumpers should be 
    removed (default position);
 *  PROG_SRC (JP1403) jumper should be removed (default); DEBUG_SRC (JP1402)
-*  jumper should be placed (default); SW2501, SW2502, SW2503 and SW2401 should
+   jumper should be placed (default); SW2501, SW2502, SW2503 and SW2401 should
    be set to their default positions according to the AXC00x CPU Card User
    Guides depending on what CPU card you are using. Following changes should be
    applied then:
