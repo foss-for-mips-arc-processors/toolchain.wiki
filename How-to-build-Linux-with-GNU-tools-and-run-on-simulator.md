@@ -48,7 +48,7 @@ Configuring
 -----------
 
 Check [Buildroot downloads page](http://buildroot.org/download.html) for
-latest release. This guide further assumes version 2015.02. Get Buildroot sources:
+latest release. This guide further assumes version 2015.11. Get Buildroot sources:
 
     $ mkdir arc-2015.12-linux-guide
     $ cd arc-2015.12-linux-guide
@@ -85,7 +85,7 @@ Important notes about modifying Buildroot defconfig:
 
 * `BR2_TOOLCHAIN_EXTERNAL_URL` should point to a valid URL of GNU Tool chain
   for ARC distributable.
-* `BR2_TOOLCHAIN_EXTERNAL_HEADERS_X_XX` should be aligned to linux headers
+* `BR2_TOOLCHAIN_EXTERNAL_HEADERS_X_XX` should be aligned to Linux headers
   version used for the toolchain build. It is 3.18 for tool chain release
   2015.06 and 2015.12, it is 3.13 for earlier toolchain versions.
   This parameter identifies version of Linux that was used to build toolchain
@@ -157,17 +157,19 @@ documentation](https://github.com/foss-for-synopsys-dwc-arc-processors/linux/wik
 for more details about how to enable networking, HDMI and other hardware features
 of AXS10x SDP.
 
-Notable defconfigs available in ARC Git repository: `axs101`, `axs103`,
-`axs103_smp`, `vsk_hs38_smp_defconfig`.
+Notable defconfigs available for ARC: `axs101`, `axs103`, `axs103_smp`,
+`vsk_hs38_smp_defconfig`.
 
 
 Linux for ARC 770 processors
 ----------------------------
 
-Process of building kernel for ARC 770 is similar to what is for ARC HS. It is required only to change several option in Buildroot defconfig:
+Process of building kernel for ARC 770 is similar to what is for ARC HS. It is
+required only to change several option in Buildroot defconfig:
   - `BR2_archs38=y` with `BR2_arc770d=y`
   - `BR2_TOOLCHAIN_EXTERNAL_URL="http://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2015.12-rc1/arc_gnu_2015.12_prebuilt_uclibc_le_archs_linux_install.tar.gz"`
-    with `BR2_TOOLCHAIN_EXTERNAL_URL="http://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2015.12-rc1/arc_gnu_2015.12_prebuilt_uclibc_le_arc700_linux_install.tar.gz"`
+    with
+    `BR2_TOOLCHAIN_EXTERNAL_URL="http://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2015.12-rc1/arc_gnu_2015.12_prebuilt_uclibc_le_arc700_linux_install.tar.gz"`
   - `BR2_LINUX_KERNEL_DEFCONFIG="nsim_hs"` with
     `BR2_LINUX_KERNEL_DEFCONFIG="nsim_700"`
 
@@ -245,7 +247,7 @@ replace them with your newly generated files:
 
 Before running VDK if you wish to have a working networking connection on Linux
 for ARC system it is required to configure VDK VHub application. By default
-this application will pass all ethernet packets to the VDK Ethernet model,
+this application will pass all Ethernet packets to the VDK Ethernet model,
 however on busy networks that can be too much to handle in a model, therefore
 it is highly recommended to configure destination address filtering. Modify
 `Misc/VHub/vhub.conf`: set `DestMACFilterEnable` to `true`, and possible append
@@ -255,14 +257,14 @@ that is has been observed that it is not possible to assign some addresses to
 Ethernet device model in VDK, instead of success there is an error "Cannot
 assign requested address". MAC address used in this guide seems to work fine.
 
-Note, that due to the way how Vhub application works, it is impossible to
+Note, that due to the way how VHub application works, it is impossible to
 connect to the Ethernet model from the host on which it runs on and vice versa.
 Therefore to use networking in target it is required to either have another
 host and communicate with it.
 
 Run VHub application as root:
 
-    # Misc/Vhub/vhub -f Misc/VHub/vhub.conf
+    # Misc/VHub/vhub -f Misc/VHub/vhub.conf
 
 In another console launch VDK:
 
