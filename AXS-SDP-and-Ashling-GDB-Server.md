@@ -47,7 +47,7 @@ target core is and what toolchain version is being used.
 
 * For toolchain after 2015.06 release files are located in this `toolchain`
   repository in `extras/opella-xd` directory. In this directory there are
-  `arc600-cpu.xml`, `arc700-cpu.xml` and `arc-opella-em.xml` files for GDB
+  `arc600-cpu.xml`, `arc700-cpu.xml` and `arc-opella-em.xml` (EM and HS are the same in this context) files for GDB
   server,  [direct link]
   (https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/tree/arc-dev/extras/opella-xd).
 * For toolchain before 2015.06 release, files for ARC 600 and ARC 700 are
@@ -82,7 +82,7 @@ command depends on toolchain release being used.
 For Toolchain starting from 2015.06 release it is required to specify XML
 target description file appropriate for the `ARC_REG_FILE` used to start
 Ashling GDB server. XML target description files for `arc600-cpu.xml`,
-`arc700-cpu.xml` and `arc-opella-em.xml` can be found in this `toolchain`
+`arc700-cpu.xml` and `arc-opella-em.xml` (EM and HS are the same in this context) can be found in this `toolchain`
 repository in `extras/opella-xd`, [direct
 link](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/tree/arc-dev/extras/opella-xd).
 It is important that `ARC_REG_FILE` for Ashling GDB server and target
