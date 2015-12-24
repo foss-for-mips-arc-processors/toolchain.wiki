@@ -250,12 +250,12 @@ for ARC system it is required to configure VDK VHub application. By default
 this application will pass all Ethernet packets to the VDK Ethernet model,
 however on busy networks that can be too much to handle in a model, therefore
 it is highly recommended to configure destination address filtering. Modify
-`Misc/VHub/vhub.conf`: set `DestMACFilterEnable` to `true`, and possible append
+`Misc/VHub/vhub.conf`: set `DestMACFilterEnable` to `true`, and append
 some random valid MAC address to the list of `DestMACFilter`, or use one of the
-MAC address examples in the list. This guide will use D8:D3:85:CF:D5:CE. Note
-that is has been observed that it is not possible to assign some addresses to
-Ethernet device model in VDK, instead of success there is an error "Cannot
-assign requested address". MAC address used in this guide seems to work fine.
+MAC address examples in the list. This guide will use D8:D3:85:CF:D5:CE - this
+address is already in the list. Note that is has been observed that it is not
+possible to assign some addresses to Ethernet device model in VDK, instead of
+success there is an error "Cannot assign requested address".
 
 Note, that due to the way how VHub application works, it is impossible to
 connect to the Ethernet model from the host on which it runs on and vice versa.
