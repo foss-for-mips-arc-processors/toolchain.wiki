@@ -46,7 +46,7 @@
   files. Mentioned error message might happen if GDB has been built without
   available development files for the Expat. On Linux systems those should be
   available as package in package manager. If Expat development files are not
-  available for some reason, then pass option `--no-system-Expat` to
+  available for some reason, then pass option `--no-system-expat` to
   `build-all.sh` - with this option script will download and build Expat on
   it's own. That is especially useful when cross compiling for Windows hosts
   using Mingw, if development files of Expat are not available in the used
@@ -57,10 +57,12 @@
   _isatty.**
 
   A: Function `_exit` is not provided by the libc itself, but must be provided
-  by the libgloss, which is basically a BSP. Currently two libgloss
-  implementations are provided for ARC: generic libnosys and libnsim which
-  implements nSIM IO hostlink. In general libnosys is more suitable for
-  hardware targets that doesn't have hostlink support, however libnsim has a
-  distinct advantage that on exit from application and in case of many errors
-  it will halt the core, while libnosys will cause it to infinitely loop on one
-  place. To use libnsim, pass option `--specs=nsim.specs` to gcc at link stage.
+  by the libgloss, which is basically a BSP (board support package). Currently
+  two libgloss implementations are provided for ARC: generic libnosys and
+  libnsim which implements nSIM IO hostlink. In general libnosys is more
+  suitable for hardware targets that doesn't have hostlink support, however
+  libnsim has a distinct advantage that on exit from application and in case of
+  many errors it will halt the core, while libnosys will cause it to infinitely
+  loop on one place. To use libnsim, pass option `--specs=nsim.specs` to gcc at
+  link stage. If you are a chip or board developer, then it is likely that you
+  would want to implement libgloss specific to your hardware.
