@@ -123,12 +123,6 @@ independently from each other.
 Known issues
 ============
 
-*  In version of Ashling software up to 1.0.5B, passing option `--tap-number 2`
-will cause GDB Server to print that it opened connection on port 2331 for core
-2, however that is not true, instead GDB Server will create this connection for
-core 1. Therefore if your JTAG chain contains multiple ARC TAPs you _must_
-specify all of them in the argument to `--tap-number` option.
-
 *  XML register file is specified only once in the GDB Server argument, that
 means that if your JTAG chain includes multiple cores of different model (e.g.
 ARC 700 and EM) you cannot debug them simultaneously, but you can debug
@@ -154,18 +148,6 @@ Error: Unable to halt core
    Despite "Error" status there are no known observable consequences for the
 the user. Ignore those messages.
 
-*  Up to version 1.0.5F there is an error in handling of 4-byte software
-   breakpoints at 2-byte aligned addresses.  For example in this sample of code
-   attempt to set breakpoint at 0x2b2 will fail.
-```
-    0x000002b0 <+0>:	push_s     blink
-    0x000002b2 <+2>:	st.a       fp,[sp,-4]
-    0x000002b6 <+6>:	mov_s      fp,sp
-    0x000002b8 <+8>:	sub_s      sp,sp,16
-```
-
-*  Big endian ARC v2 cores are not supported on versions prior to 1.0.5-F.
-
 *  In Opella software version of 1.0.6 it has been observed that in some cases
    target core may hang on application load, if target has external DDR memory
    attached.
@@ -174,4 +156,24 @@ the user. Ignore those messages.
    function of application may be not hit on first run in HS34 core in AXS102.
 
 
+Known Issues of previous versions of Ashling software
+-----------------------------------------------------
+
+- In version of Ashling software up to 1.0.5B, passing option `--tap-number 2`
+  will cause GDB Server to print that it opened connection on port 2331 for
+  core 2, however that is not true, instead GDB Server will create this
+  connection for core 1. Therefore if your JTAG chain contains multiple ARC
+  TAPs you _must_ specify all of them in the argument to `--tap-number` option.
+
+- Up to version 1.0.5F there is an error in handling of 4-byte software
+  breakpoints at 2-byte aligned addresses.  For example in this sample of code
+  attempt to set breakpoint at 0x2b2 will fail.
+```
+    0x000002b0 <+0>:	push_s     blink
+    0x000002b2 <+2>:	st.a       fp,[sp,-4]
+    0x000002b6 <+6>:	mov_s      fp,sp
+    0x000002b8 <+8>:	sub_s      sp,sp,16
+```
+
+- Big endian ARC v2 cores are not supported on versions prior to 1.0.5-F.
 
