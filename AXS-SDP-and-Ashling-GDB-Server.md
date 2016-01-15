@@ -4,7 +4,7 @@
 > ARC applications using the GNU toolchain for ARC and the Ashling GDB server,
 > however for all issues related to the Ashling GDB Server application, user
 > should contact [Ashling Microsystems Ltd.](http://www.ashling.com/) for
-further assistance.
+> further assistance.
 
 Ashling GDB Server can be used to debug application running on the AXS10x
 family of software development platforms. Users need to use latest version of
@@ -47,11 +47,11 @@ target core is and what toolchain version is being used.
 
 * For toolchain after 2015.06 release files are located in this `toolchain`
   repository in `extras/opella-xd` directory. In this directory there are
-  `arc600-cpu.xml`, `arc700-cpu.xml` and `arc-v2-cpu.xml` files for GDB server,
-  [direct link]
-  (https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/tree/arc-dev/extras/opella-xd).
+  `arc600-cpu.xml`, `arc700-cpu.xml`, `arc-em-cpu.xml` and `arc-hs-cpu.xml`
+  files for GDB server, [direct link]
+  (https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/tree/arc-staging/extras/opella-xd).
 * For toolchain before 2015.06 release, files for ARC 600 and ARC 700 are
-  shipped with Ashling GDB Server , while file for EM and HS (they share one
+  shipped with Ashling GDB Server, while file for EM and HS (they share one
   file) is located [here]
   (https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/blob/arc-4.8-dev/extras/opella-xd/arc-opella-em.xml)
 
@@ -82,13 +82,15 @@ command depends on toolchain release being used.
 For Toolchain starting from 2015.06 release it is required to specify XML
 target description file appropriate for the `ARC_REG_FILE` used to start
 Ashling GDB server. XML target description files for `arc600-cpu.xml`,
-`arc700-cpu.xml` and `arc-v2-cpu.xml` can be found in this `toolchain`
-repository in `extras/opella-xd`, [direct
+`arc700-cpu.xml`, `arc-em-cpu.xml` and `arc-hs-cpu.xml` can be found in this
+`toolchain` repository in `extras/opella-xd`, [direct
 link](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/tree/arc-dev/extras/opella-xd).
-It is important that `ARC_REG_FILE` for Ashling GDB server and target
-description file for GDB match to each other, so if Opella's file has been
-modified, so should be target description. Also due to incompatible changes in
-GDB, it is required to disable GDB p/P remote packet.
+Provided files are: `opella-arc600-tdesc.xml`, `opella-arc700-tdesc.xml`,
+`opella-arcem-tdesc.xml` and `opella-archs-tdesc.xml`. It is important that
+`ARC_REG_FILE` for Ashling GDB server and target description file for GDB match
+to each other, so if Opella's file has been modified, so should be the target
+description. Also due to incompatible changes in GDB, it is required to
+disable GDB p/P remote packet.
 
     (gdb) set tdesc filename <path/to/opella-CPU-tdesc.xml>
     (gdb) set remote P-packet 0
