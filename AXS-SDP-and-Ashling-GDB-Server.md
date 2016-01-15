@@ -84,7 +84,7 @@ target description file appropriate for the `ARC_REG_FILE` used to start
 Ashling GDB server. XML target description files for `arc600-cpu.xml`,
 `arc700-cpu.xml`, `arc-em-cpu.xml` and `arc-hs-cpu.xml` can be found in this
 `toolchain` repository in `extras/opella-xd`, [direct
-link](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/tree/arc-dev/extras/opella-xd).
+link](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/tree/arc-staging/extras/opella-xd).
 Provided files are: `opella-arc600-tdesc.xml`, `opella-arc700-tdesc.xml`,
 `opella-arcem-tdesc.xml` and `opella-archs-tdesc.xml`. It is important that
 `ARC_REG_FILE` for Ashling GDB server and target description file for GDB match
