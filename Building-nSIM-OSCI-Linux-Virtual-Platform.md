@@ -106,6 +106,8 @@ Copy kernel image to Platform directory or create a respective symlink to
 image. Alternatively in Platform directory edit `properties.ini` file to point
 to the valid kernel image location.
 
+Before running the Platform make sure that xterm is installed on your host.
+
 Environment variable `SC_SIGNAL_WRITE_CHECK` must be set to `DISABLE` to run Platform. Run:
 
     $ SC_SIGNAL_WRITE_CHECK=DISABLE ./sc_top
