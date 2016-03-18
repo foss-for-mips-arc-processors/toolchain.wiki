@@ -12,7 +12,7 @@
 
       $ arc-elf32-gcc -Wl,--defsym=__DEFAULT_HEAP_SIZE=256m \
         -Wl,--defsym=__DEFAULT_STACK_SIZE=1024m --specs=nosys.specs \
-	hello.o -o hello.bin
+        hello.o -o hello.bin
 
   Those options are valid only when default linker script is used. If custom
   linker script is used, then effective way to change stack/heap size depends
