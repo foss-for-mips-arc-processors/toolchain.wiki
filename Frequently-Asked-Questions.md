@@ -67,3 +67,22 @@
   loop on one place. To use libnsim, pass option `--specs=nsim.specs` to gcc at
   link stage. If you are a chip or board developer, then it is likely that you
   would want to implement libgloss specific to your hardware.
+
+- **Q: How to reset ARC SDP board programmatically (without pressing "Reset"
+  button)?**
+
+  A: It is possible to reset ARC SDP board without touching the physical button
+  on the board. This can be done using the special OpenOCD openocd:
+
+      $ openocd -f test/arc/reset_sdp.tcl
+
+  Note that OpenOCD will crash with a segmentation fault after executing this
+  script - this is expected and happens only after board has been reset, but
+  that means that other OpenOCD scripts cannot be used in chain with
+  `reset_sdp.tcl`, first OpenOCD should be invoked to reset the board, second it
+  should be invoked to run as an actual debugger.
+
+- **Q: Can I program FPGA's in ARC EM Starter Kit or in ARC SDP?**
+
+  OpenOCD has some support for programming of FPGA's over JTAG, however it is
+  not officially supported for ARC development systems.
