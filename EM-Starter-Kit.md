@@ -41,12 +41,12 @@ EM SK |  CPU   |  Flags
  v2.0 | EM5D   | -mcpu=em4 -mswap -mnorm -mmpy-option=wlh3 -mbarrel-shifter
  v2.0 | EM7D   | -mcpu=em4 -mswap -mnorm -mmpy-option=wlh3 -mbarrel-shifter
  v2.0 | EM7DFPU| -mcpu=em4 -mswap -mnorm -mmpy-option=wlh3 -mbarrel-shifter -mfpu=fpuda_all
- v2.1 | EM5D   | -mcpu=em4_dmips
- v2.1 | EM7D   | -mcpu=em4_dmips
- v2.1 | EM7DFPU| -mcpu=em4_fpuda
+ v2.1 | EM5D   | -mcpu=em4_dmips -mmpy-option=wlh3
+ v2.1 | EM7D   | -mcpu=em4_dmips -mmpy-option=wlh3
+ v2.1 | EM7DFPU| -mcpu=em4_fpuda -mmpy-option=wlh3
  v2.2 | EM7D   | -mcpu=em4_dmips
  v2.2 | EM9D   | -mcpu=em4_fpus -mfpu=fpus_all
- v2.2 | EM11D  | -mcpu=em4_fpuda
+ v2.2 | EM11D  | -mcpu=em4_fpuda -mfpu=fpuda_all
 
 
 # Running an application with OpenOCD
