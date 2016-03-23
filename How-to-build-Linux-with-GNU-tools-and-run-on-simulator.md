@@ -50,24 +50,24 @@ Configuring
 Check [Buildroot downloads page](http://buildroot.org/download.html) for
 latest release. This guide further assumes version 2015.11. Get Buildroot sources:
 
-    $ mkdir arc-2015.12-linux-guide
-    $ cd arc-2015.12-linux-guide
-    $ wget http://buildroot.org/downloads/buildroot-2015.11.tar.gz
-    $ tar xaf buildroot-2015.11.tar.gz --transform=s/buildroot-2015.11/buildroot/
+    $ mkdir arc-2016.03-linux-guide
+    $ cd arc-2016.03-linux-guide
+    $ wget https://buildroot.org/downloads/buildroot-snapshot.tar.bz2
+    $ tar xaf buildroot-snapshot.tar.bz2
 
 To build Linux and rootfs Buildroot should be configured. For the purpose of
 this guide, a custom "defconfig" file will be created and then will be used to
 configure Buildroot. Custom "defconfig" file can be located anywhere and have
-any name. For example it can be `arc-2015.12-linux-guide/hs_defconfig`.
+any name. For example it can be `arc-2016.03-linux-guide/hs_defconfig`.
 Contents of this file should be following:
 ```
 BR2_arcle=y
 BR2_archs38=y
 BR2_TOOLCHAIN_EXTERNAL=y
 BR2_TOOLCHAIN_EXTERNAL_DOWNLOAD=y
-BR2_TOOLCHAIN_EXTERNAL_URL="http://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2015.12-rc1/arc_gnu_2015.12_prebuilt_uclibc_le_archs_linux_install.tar.gz"
+BR2_TOOLCHAIN_EXTERNAL_URL="http://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2016.03-rc1/arc_gnu_2016.03_prebuilt_uclibc_le_archs_linux_install.tar.gz"
 BR2_TOOLCHAIN_EXTERNAL_GCC_4_8=y
-BR2_TOOLCHAIN_EXTERNAL_HEADERS_3_18=y
+BR2_TOOLCHAIN_EXTERNAL_HEADERS_4_5=y
 BR2_TOOLCHAIN_EXTERNAL_LOCALE=y
 BR2_TOOLCHAIN_EXTERNAL_INET_RPC=y
 BR2_TOOLCHAIN_EXTERNAL_CXX=y
@@ -83,14 +83,15 @@ BR2_TARGET_ROOTFS_INITRAMFS=y
 
 Important notes about modifying Buildroot defconfig:
 
-* `BR2_TOOLCHAIN_EXTERNAL_URL` should point to a valid URL of GNU Tool chain
+* `BR2_TOOLCHAIN_EXTERNAL_URL` should point to a valid URL of GNU Toolchain
   for ARC distributable.
 * `BR2_TOOLCHAIN_EXTERNAL_HEADERS_X_XX` should be aligned to Linux headers
-  version used for the toolchain build. It is 3.18 for tool chain release
-  2015.06 and 2015.12, it is 3.13 for earlier toolchain versions.
-  This parameter identifies version of Linux that was used to build toolchain
-  and is not related to version of Linux that will be _built by_ toolchain or
-  where applications compiled by this toolchain will run.
+  version used for the toolchain build. It is 4.5 for toolchain release
+  2016.03, it is 3.18 for toolchain releases 2015.06 and 2015.12, it is 3.13
+  for earlier toolchain versions. This parameter identifies version of Linux
+  that was used to build toolchain and is not related to version of Linux that
+  will be _built by_ toolchain or where applications compiled by this toolchain
+  will run.
 * Other Linux kernel defconfigs can be used.
 * Building GDB or GDBserver is not necessary.
 
@@ -106,7 +107,7 @@ To build Linux kernel image using that defconfig:
     $ make
 
 After that there will be Linux kernel image file
-`arc-2015.12-linux-guide/output/images/vmlinux`.
+`arc-2016.03-linux-guide/output/images/vmlinux`.
 
 
 Running on nSIM
@@ -114,7 +115,7 @@ Running on nSIM
 
 Linux configuration in the provided Buildroot defconfig is for the standalone
 nSIM. This kernel image can be run directly on nSIM, without any other
-additional software. Assuming current directory is `arc-2015.12-linux-guide`:
+additional software. Assuming current directory is `arc-2016.03-linux-guide`:
 
     $ $NSIM_HOME/bin/nsimdrv -propsfile archs38.props output_hs/images/vmlinux
 
@@ -167,9 +168,9 @@ Linux for ARC 770 processors
 Process of building kernel for ARC 770 is similar to what is for ARC HS. It is
 required only to change several option in Buildroot defconfig:
   - `BR2_archs38=y` with `BR2_arc770d=y`
-  - `BR2_TOOLCHAIN_EXTERNAL_URL="http://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2015.12-rc1/arc_gnu_2015.12_prebuilt_uclibc_le_archs_linux_install.tar.gz"`
+  - `BR2_TOOLCHAIN_EXTERNAL_URL="http://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2016.03-rc1/arc_gnu_2016.03_prebuilt_uclibc_le_archs_linux_install.tar.gz"`
     with
-    `BR2_TOOLCHAIN_EXTERNAL_URL="http://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2015.12-rc1/arc_gnu_2015.12_prebuilt_uclibc_le_arc700_linux_install.tar.gz"`
+    `BR2_TOOLCHAIN_EXTERNAL_URL="http://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2016.03-rc1/arc_gnu_2016.03_prebuilt_uclibc_le_arc700_linux_install.tar.gz"`
   - `BR2_LINUX_KERNEL_DEFCONFIG="nsim_hs"` with
     `BR2_LINUX_KERNEL_DEFCONFIG="nsim_700"`
 
@@ -202,7 +203,7 @@ This section is specific to ARC HS VDK which is distributed along with nSIM
 (nSIM Pro license is required).
 
 Buildroot defconfig for VDK differs from the one for a simple nSIM:
-- Linux defconfig is `vdk_hs38_smp`.
+- Linux defconfig is `vdk_hs38_smp` for multicore simulation, `vdk_hs38` for single core simulation.
 - Ext2 file of root file system should be created, instead of being linked into
   the kernel
 
@@ -212,9 +213,9 @@ BR2_arcle=y
 BR2_archs38=y
 BR2_TOOLCHAIN_EXTERNAL=y
 BR2_TOOLCHAIN_EXTERNAL_DOWNLOAD=y
-BR2_TOOLCHAIN_EXTERNAL_URL="http://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2015.12-rc1/arc_gnu_2015.12_prebuilt_uclibc_le_archs_linux_install.tar.gz"
+BR2_TOOLCHAIN_EXTERNAL_URL="http://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2016.03-rc1/arc_gnu_2016.03_prebuilt_uclibc_le_archs_linux_install.tar.gz"
 BR2_TOOLCHAIN_EXTERNAL_GCC_4_8=y
-BR2_TOOLCHAIN_EXTERNAL_HEADERS_3_18=y
+BR2_TOOLCHAIN_EXTERNAL_HEADERS_4_5=y
 BR2_TOOLCHAIN_EXTERNAL_LOCALE=y
 BR2_TOOLCHAIN_EXTERNAL_INET_RPC=y
 BR2_TOOLCHAIN_EXTERNAL_CXX=y
@@ -241,7 +242,7 @@ replace them with your newly generated files:
 
     $ cd <VDK-directory>/skins/ARC-Linux
     $ mv rootfs.ARCv2.ext2{,.orig}
-    $ ln -s <path-to-Buildroot-output/images/rootfs.ext rootfs.ARCv2.ext2
+    $ ln -s <path-to-Buildroot-output/images/rootfs.ext2 rootfs.ARCv2.ext2
     $ mv ARCv2/vmlinux_smp{,.orig}
     $ ln -s <path-to-Buildroot-output/images/vmlinux ARCv2/vmlinux_smp
 
@@ -250,12 +251,13 @@ for ARC system it is required to configure VDK VHub application. By default
 this application will pass all Ethernet packets to the VDK Ethernet model,
 however on busy networks that can be too much to handle in a model, therefore
 it is highly recommended to configure destination address filtering. Modify
-`Misc/VHub/vhub.conf`: set `DestMACFilterEnable` to `true`, and append
-some random valid MAC address to the list of `DestMACFilter`, or use one of the
-MAC address examples in the list. This guide will use D8:D3:85:CF:D5:CE - this
-address is already in the list. Note that is has been observed that it is not
-possible to assign some addresses to Ethernet device model in VDK, instead of
-success there is an error "Cannot assign requested address".
+`VirtualAndRealWorldIO/VHub/vhub.conf`: : set `DestMACFilterEnable` to `true`,
+and append some random valid MAC address to the list of `DestMACFilter`, or use
+one of the MAC address examples in the list. This guide will use
+D8:D3:85:CF:D5:CE - this address is already in the list. Note that is has been
+observed that it is not possible to assign some addresses to Ethernet device
+model in VDK, instead of success there is an error "Cannot assign requested
+address".
 
 Note, that due to the way how VHub application works, it is impossible to
 connect to the Ethernet model from the host on which it runs on and vice versa.
@@ -264,10 +266,11 @@ host and communicate with it.
 
 Run VHub application as root:
 
-    # Misc/VHub/vhub -f Misc/VHub/vhub.conf
+    # VirtualAndRealWorldIO/VHub/vhub -f VirtualAndRealWorldIO/VHub/vhub.conf
 
 In another console launch VDK:
 
+    $ . setup.sh
     $ ./skins/ARC-Linux/start_interactive.tcl
 
 After VDK will load, start simulation. After Linux kernel will boot, login into
