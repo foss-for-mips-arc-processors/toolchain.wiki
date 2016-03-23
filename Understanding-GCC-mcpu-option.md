@@ -1,15 +1,14 @@
-GCC option `-mcpu=` represents not just a ARC CPU family (like ARC EM or ARC
-HS), but a particular CPU implementation with a defined set of optional
-instructions. Therefore particular `-mcpu` value selects not only a family, but
-also other `-m` GCC options.
+The GCC option `-mcpu=` for ARC does not only designate the ARC CPU family (ARC EM, HS, 600 or 700), 
+but also enables the corresponding set of optional instructions defined for the selected configuration. 
+Therefore a particular `-mcpu` value selects not only a family, but also other `-m` GCC options for ARC.
 
 ARC EM
 ------
 
-Following tables summarize what options are set by each of the possible `-mcpu`
+The following table summarize what options are set by each of the possible `-mcpu`
 values for ARC EM.
 
-  -mcpu=   | -mcode-density | -mnorm | -mswap | -mbarrel-shifter | -mdiv-rem | -mmpy-option= | -mfpu=
+  -mcpu=   | -mcode-density | -mnorm | -mswap | -mbarrel-shifter | -mdiv-rem | -mmpy-option  | -mfpu
 -----------|----------------|--------|--------|------------------|-----------|---------------|-------
     em     |                |        |        |                  |           |     none      |
     em4    |       Y        |        |        |                  |           |     none      |
@@ -18,41 +17,42 @@ values for ARC EM.
  em4_fpus  |       Y        |   Y    |   Y    |        Y         |     Y     |     wlh1      | fpus
  em4_fpuda |       Y        |   Y    |   Y    |        Y         |     Y     |     wlh1      | fpuda
 
-Those `-mcpu` values correspond to specific ARC EM templates that can be
-found in IPlibrary distribution. Note, however that GNU toolchain doesn't
-support some ARC features, like reduced register size or reduced register sets,
-therefore relationship between `-mcpu` values and IPlibrary templates are
-limited - they are compatible as far as GNU toolchain supports features of
-those IPlibrary templates.
+The above `-mcpu` values correspond to specific ARC EM Processor templates presented 
+in the ARChitect tool. It should be noted however that some ARC features are not currently
+supported in the GNU toolchain, for example DSP instruction support, reduced register size and
+reduced register sets.  Relationship between `-mcpu` values above and ARC EM Processor templates 
+in ARChitect tool are limited to options listed in the table.  Tables will be updated as support 
+for more options get added to the GNU toolchain.
 
-* `-mcpu=em` doesn't match any template - it is simply the most basic possible
-  ARC EM, without any optional instructions.
-* `-mcpu=em4` is a basic ARC EM core with only `-mcode-density`. It corresponds
-  to those templates: em4_mini, em4_sensor, em4_ecc, em6_mini, em5d_mini,
+* `-mcpu=em` doesn't correspond to any specific template, it simply defines the base
+  ARC EM configuration without any optional instructions.
+* `-mcpu=em4` is a base ARC EM core configuration with `-mcode-density` option. It corresponds
+  to the following ARC EM templates in ARChitect: em4_mini, em4_sensor, em4_ecc, em6_mini, em5d_mini,
   em5d_mini_v3, em5d_nrg, em7d_nrg, em9d_mini.
-* `-mcpu=arcem` doesn't target any particular - it is flag preserved for
-  compatibility with old GNU toolchain versions, where `-mcpu` used to select
+* `-mcpu=arcem` doesn't correspond to any specific template, it is legacy flag preserved for
+  compatibility with older GNU toolchain versions, where `-mcpu` used to select
   only a CPU family, while optional features were enabled or disable by
   individual `-m` options. 
-* `-mcpu=em4_dmips` is a full-features template, as far as integer operations
-  are considered. It corresponds to those IPlibrary templates: em4_dmips,
+* `-mcpu=em4_dmips` is a full-featured ARC EM configuration for integer operations. It corresponds
+  to the following ARC EM templates in ARChitect: em4_dmips,
   em4_rtos, em6_dmips, em4_dmips_v3, em4_parity, em6_dmips_v3, em6_gp,
   em5d_voice_audio, em5d_nrg_v3, em7d_nrg_v3, em7d_voice_audio, em9d_nrg,
   em9d_voice_audio, em11d_nrg and em11d_voice_audio.
-* `-mcpu=em4_fpus` is like `em4_dmips` but with single-precision floating point
-  unit. Templates: em4_dmips_fpusp, em4_dmips_fpusp_v3, em5d_nrg_fpusp and
-  em9d_nrg_fpusp.
-* `-mcpu=em4_fpuda` is like `em4_fpus` but wuth double-precision assist
-  instructions. Templates: em4_dmips_fpuspdp and em4_dmips_fpuspdp_v3.
+* `-mcpu=em4_fpus` is like `em4_dmips` but with additional support for single-precision floating point
+  unit. It corresponds to the following ARC EM templates in ARChitect: em4_dmips_fpusp, 
+  em4_dmips_fpusp_v3, em5d_nrg_fpusp and em9d_nrg_fpusp.
+* `-mcpu=em4_fpuda` is like `em4_fpus` but with additional support for double-precision assist
+  instructions. It corresponds to the following ARC EM templates in ARChitect: em4_dmips_fpuspdp 
+  and em4_dmips_fpuspdp_v3.
 
 
 ARC HS
 ------
 
-Following tables summarize what options are set by each of the possible `-mcpu`
+The following table summarize what options are set by each of the possible `-mcpu`
 values for ARC HS.
 
-   -mcpu=   | -mdiv-rem | -matomic | -mll64  | -mmpy-option= | -mfpu=
+   -mcpu=   | -mdiv-rem | -matomic | -mll64  | -mmpy-option  | -mfpu 
 ------------|-----------|----------|---------|---------------|-------
      hs     |           |    Y     |         |      none     |
     hs34    |           |    Y     |         |      mpy      |
@@ -60,28 +60,31 @@ values for ARC HS.
     hs38    |     Y     |    Y     |    Y    |   plus_qmacw  |
  hs38_linux |     Y     |    Y     |    Y    |   plus_qmacw  | fpud_all
 
-Those `-mcpu` values correspond to specific ARC HS templates that can be
-found in IPlibrary distribution. Note, however that GNU toolchain doesn't
-support some ARC features, like reduced register size or reduced register sets,
-therefore relationship between `-mcpu` values and IPlibrary templates are
-limited - they are compatible as far as GNU toolchain supports features of
-those IPlibrary templates.
+The above `-mcpu` values correspond to specific ARC HS Processor templates presented 
+in the ARChitect tool. It should be noted however that some ARC features are not currently
+supported in the GNU toolchain, for example reduced register size and
+reduced register sets.  Relationship between `-mcpu` values above and ARC HS Processor 
+templates in ARChitect tool are limited to options listed in the table.  Tables will be 
+updated as support for more options get added to the GNU toolchain.
 
 * `-mcpu=hs` corresponds to a basic ARC HS with only atomic instructions
-  enabled. It corresponds to templates hs34_base, hs36_base and hs38_base.
-* `-mcpu=hs34` is like `hs` but with a standard hardware multiplier. Templates:
-  hs34, hs36 and hs38.
+  enabled. It corresponds to the following ARC HS templates in ARChitect: hs34_base, 
+  hs36_base and hs38_base.
+* `-mcpu=hs34` is like `hs` but with with additional support for standard hardware multiplier. 
+  It corresponds to the following ARC HS templates in ARChitect: hs34, hs36 and hs38.
 * `-mcpu=archs` is a generic CPU, which corresponds to the default
-  configuration in old GCC.
-* `-mcpu=hs38` is a fully featured ARC HS, corresponding to hs38_full template.
-* `-mcpu=hs38_linux` is a fully featured ARC HS with double-precision FPU. It
-  corresponds to template hs38_slf_full.
+  configuration in older GNU toolchain versions.
+* `-mcpu=hs38` is a fully featured ARC HS.  It corresponds to the following ARC HS 
+  templates in ARChitect: hs38_full
+* `-mcpu=hs38_linux` is a fully featured ARC HS with additional support for 
+  double-precision FPU. It corresponds to the following ARC HS templates in ARChitect:
+  hs38_slf_full.
 
 
 ARC 600 and ARC 700
 -------------------
 
-Following tables summarize what options are set by each of the possible `-mcpu`
+The following table summarize what options are set by each of the possible `-mcpu`
 values for ARC 600 and ARC 700.
 
       -mcpu      | -mnorm | -mswap | -mbarrel-shifter | multiplier
