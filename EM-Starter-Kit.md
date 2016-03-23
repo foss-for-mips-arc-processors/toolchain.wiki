@@ -36,14 +36,17 @@ Here is the list of compiler flags corresponding to particular CPUs:
 
 EM SK |  CPU   |  Flags
 ------|--------|--------
-  v1  | EM4    | -mcpu=arcem -mcode-density -mswap -mnorm -mmpy-option=6 -mbarrel-shifter -mdiv-rem
-  v1  | EM6    | -mcpu=arcem -mcode-density -mswap -mnorm -mmpy-option=6 -mbarrel-shifter -mdiv-rem
- v2.1 | EM5D   | -mcpu=arcem -mcode-density -mswap -mnorm -mmpy-option=6 -mbarrel-shifter -mno-div-rem
- v2.1 | EM7D   | -mcpu=arcem -mcode-density -mswap -mnorm -mmpy-option=6 -mbarrel-shifter -mno-div-rem
- v2.1 | EM7DFPU| -mcpu=arcem -mcode-density -mswap -mnorm -mmpy-option=6 -mbarrel-shifter -mno-div-rem -mfpu=fpuda
- v2.2 | EM7D   | -mcpu=arcem -mcode-density -mswap –mnorm -mmpy-option=6 -mbarrel-shifter -mdiv-rem
- v2.2 | EM9D   | -mcpu=arcem -mcode-density -mswap –mnorm -mmpy-option=6 -mbarrel-shifter -mdiv-rem -mfpu=fpus_all
- v2.2 | EM11D  | -mcpu=arcem -mcode-density –mswap –mnorm -mmpy-option=6 -mbarrel-shifter -mdiv-rem -mfpu=fpuda
+  v1  | EM4    | -mcpu=em4_dmips -mmpy-option=wlh5
+  v1  | EM6    | -mcpu=em4_dmips -mmpy-option=wlh5
+ v2.0 | EM5D   | -mcpu=em4 -mswap -mnorm -mmpy-option=wlh3 -mbarrel-shifter
+ v2.0 | EM7D   | -mcpu=em4 -mswap -mnorm -mmpy-option=wlh3 -mbarrel-shifter
+ v2.0 | EM7DFPU| -mcpu=em4 -mswap -mnorm -mmpy-option=wlh3 -mbarrel-shifter -mfpu=fpuda_all
+ v2.1 | EM5D   | -mcpu=em4_dmips
+ v2.1 | EM7D   | -mcpu=em4_dmips
+ v2.1 | EM7DFPU| -mcpu=em4_fpuda
+ v2.2 | EM7D   | -mcpu=em4_dmips
+ v2.2 | EM9D   | -mcpu=em4_fpus -mfpu=fpus_all
+ v2.2 | EM11D  | -mcpu=em4_fpuda
 
 
 # Running an application with OpenOCD
