@@ -50,18 +50,34 @@ EM SK |  CPU   |  Flags
 
 ## Starting OpenOCD
 
+Parameters of a particular target board are described in the OpenOCD
+configuration files. OpenOCD repository from Synopsys already includes several
+configration files made specifically for Synopsys own development platforms:
+ARC EM Starter Kit and ARC SDP. Due to differences between different versions
+of ARC EM Starter Kit hardware, there are separate configuration files for
+different ARC EM Starter Kit versions:
+
+* `snps_em_sk_v1.cfg` - for ARC EM Starter Kit v1.x.
+* `snps_em_sk_v2.1.cfg` - for ARC EM Starter Kit versions 2.0 and 2.1.
+* `snps_em_sk_v2.2.cfg` - for ARC EM Starter Kit version 2.2.
+* `snps_em_sk.cfg` - this is a configuration for ARC EM Starter Kit 2.0 and
+  2.1, preserved for compatibility.
+
+Following documentation would assume the usage of the latest ARC EM Starter Kit
+version 2.2.
+
 Start OpenOCD:
 
     # On Linux (for manually built OpenOCD):
-    $ openocd  -c 'gdb_port 49101' -f board/snps_em_sk.cfg
+    $ openocd  -c 'gdb_port 49101' -f board/snps_em_sk_v2.2.cfg
 
     # On Linux (for prebuilt OpenOCD from IDE package):
     $ $ide_dir/bin/openocd -s $ide_dir/share/openocd/scripts \
-        -c 'gdb_server 49101' -f board/snps_em_sk.cfg
+        -c 'gdb_server 49101' -f board/snps_em_sk_v2.2.cfg
 
     @rem on Windows:
     > openocd -s C:\arc_gnu\share\openocd\scripts -c 'gdb_server 49101' ^
-      -f board\snps_em_sk.cfg
+      -f board\snps_em_sk_v2.2.cfg
 
 OpenOCD will be waiting for GDB connections on TCP port specified as an
 argument to `gdb_server` command, in this example it is 49101. When `gdb_port`
