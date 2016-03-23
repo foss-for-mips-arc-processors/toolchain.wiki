@@ -78,7 +78,7 @@ updated as support for more options get added to the GNU toolchain.
   templates in ARChitect: hs38_full
 * `-mcpu=hs38_linux` is a fully featured ARC HS with additional support for 
   double-precision FPU. It corresponds to the following ARC HS templates in ARChitect:
-  hs38_slf_full.
+  hs38_slc_full.
 
 
 ARC 600 and ARC 700
