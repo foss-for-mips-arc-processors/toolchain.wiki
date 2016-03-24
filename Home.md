@@ -22,7 +22,7 @@ User Guides for Debugging
 User Guides for building the GNU Toolchain and other related software packages
 ------------------------------------------------------------------------------
 
-- [Understanding GCC -mcpu option values](Understanding-GCC--mcpu-option)
+- [Understanding GCC -mcpu option values](Understanding-GCC-mcpu-option)
 - [How to build the GNU Toolchain](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/blob/arc-releases/README.md)
 - [How to build Linux with GNU tools and run on simulator](How-to-build-Linux-with-GNU-tools-and-run-on-simulator)
 - [How to build and configure openOCD for bare metal debugger of DesignWare ARC targets](https://github.com/foss-for-synopsys-dwc-arc-processors/openocd/blob/arc-0.9-dev-2015.12/doc/README.ARC)
