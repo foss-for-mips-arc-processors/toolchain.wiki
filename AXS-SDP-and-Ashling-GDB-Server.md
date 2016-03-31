@@ -23,9 +23,9 @@ section of [OpenOCD Wiki page](AXS-SDP-and-OpenOCD#building-an-application).
 Board Configuration
 ===================
 
-Board should be configured the same way as for the OpenOCD. Refer to our [wiki
-guide](AXS-SDP-and-OpenOCD) and to the User Guide of the AXC00x CPU card you are
-using.
+Board should be configured mostly the same way as for the OpenOCD. However, it might
+be needed to change some jumper settings. Refer to our [wiki guide](AXS-SDP-and-OpenOCD)
+and to the User Guide of the AXC00x CPU card you are using.
 
 
 Running Ashling GDB Server
