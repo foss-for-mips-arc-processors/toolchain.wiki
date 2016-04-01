@@ -7,10 +7,9 @@
 > further assistance.
 
 Ashling GDB Server can be used to debug application running on the AXS10x
-family of software development platforms. Users need to use latest version of
-Ashling drivers and software package available, which, at the moment of this
-writing, is 1.0.6, however it is known that this version has some problems,
-which are mentioned in Known Issues section.
+family of software development platforms. It is recommended to use latest
+version of Ashling drivers and software package available, which, at the moment
+of this writing, is 1.0.6-D.
 
 
 Building an Application
@@ -23,9 +22,11 @@ section of [OpenOCD Wiki page](AXS-SDP-and-OpenOCD#building-an-application).
 Board Configuration
 ===================
 
-Board should be configured mostly the same way as for the OpenOCD. However, it might
-be needed to change some jumper settings. Refer to our [wiki guide](AXS-SDP-and-OpenOCD)
-and to the User Guide of the AXC00x CPU card you are using.
+Board should be configured mostly the same way as for the OpenOCD, but it is
+required to change JP1402 and JP1403 jumpers - to debug with Opella-XD it is
+required to set JP1403 and unset JP1402, while for OpenOCD it is otherwise.
+Refer to our [wiki guide](AXS-SDP-and-OpenOCD) and to the User Guide of the
+AXC00x CPU card you are using for more details.
 
 
 Running Ashling GDB Server
@@ -41,19 +42,12 @@ JTAG chain:
 
 That will open GDB server connections on port 2331 (core 1) and 2332 (core 2).
 Use GDB to connect to the core you want to debug. `<ARC_REG_FILE>` is a path to
-a file with AUX register definitions for the core you are going to debug. Due
-to recent changes in toolchain, actual file that should be used depends on what
-target core is and what toolchain version is being used.
-
-* For toolchain after 2015.06 release files are located in this `toolchain`
-  repository in `extras/opella-xd` directory. In this directory there are
-  `arc600-cpu.xml`, `arc700-cpu.xml`, `arc-em-cpu.xml` and `arc-hs-cpu.xml`
-  files for GDB server, [direct link]
-  (https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/tree/arc-staging/extras/opella-xd).
-* For toolchain before 2015.06 release, files for ARC 600 and ARC 700 are
-  shipped with Ashling GDB Server, while file for EM and HS (they share one
-  file) is located [here]
-  (https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/blob/arc-4.8-dev/extras/opella-xd/arc-opella-em.xml)
+a file with AUX register definitions for the core you are going to debug.
+Actual file that should be used depends on what target core is. A set of files
+can be found in this `toolchain` repository in `extras/opella-xd` directory. In
+this directory there are `arc600-cpu.xml`, `arc700-cpu.xml`, `arc-em-cpu.xml`
+and `arc-hs-cpu.xml` files for GDB server, [direct link]
+(https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/tree/arc-staging/extras/opella-xd).
 
 To run with AXS101 with all four cores in a chain:
 
@@ -83,14 +77,13 @@ Run GDB:
 
     $ arc-elf32-gdb ./application.to.debug
 
-Specify which target core will be debugged with Ashling GDB Server. Actual
-command depends on toolchain release being used.
+Then it is required to specify description of target core that will be debugged
+with Ashling GDB Server.
 
-For Toolchain starting from 2015.06 release it is required to specify XML
-target description file appropriate for the `ARC_REG_FILE` used to start
-Ashling GDB server. XML target description files for `arc600-cpu.xml`,
-`arc700-cpu.xml`, `arc-em-cpu.xml` and `arc-hs-cpu.xml` can be found in this
-`toolchain` repository in `extras/opella-xd`, [direct
+Then it is required to specify XML target description file appropriate for the
+`ARC_REG_FILE` used to start Ashling GDB server. XML target description files
+for `arc600-cpu.xml`, `arc700-cpu.xml`, `arc-em-cpu.xml` and `arc-hs-cpu.xml`
+can be found in this `toolchain` repository in `extras/opella-xd`, [direct
 link](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/tree/arc-staging/extras/opella-xd).
 Provided files are: `opella-arc600-tdesc.xml`, `opella-arc700-tdesc.xml`,
 `opella-arcem-tdesc.xml` and `opella-archs-tdesc.xml`. It is important that
@@ -100,17 +93,8 @@ description. Also due to incompatible changes in GDB, it is required to
 disable GDB p/P remote packet.
 
     (gdb) set tdesc filename <path/to/opella-CPU-tdesc.xml>
-    (gdb) set remote P-packet 0
 
-For Toolchain before 2015.06 release instead do this:
-
-    (gdb) set arc opella-target <OPELLA_TARGET>
-
-where `<OPELLA_TARGET>` is one of `arc600`, `arc700` or `arcem` (EM and HS are
-the same in this context).
-
-Further usage is same regardless of Toolchain version used. Connect to the
-target GDB server:
+Connect to the target GDB server:
 
     (gdb) target remote <gdbserver-host>:<port-number>
 
