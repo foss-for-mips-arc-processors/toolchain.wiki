@@ -5,6 +5,10 @@ This document describes how to use GNU tools for ARC with EM Starter Kit.
 
 Software installer for Windows can be downloaded
 [here](https://github.com/foss-for-synopsys-dwc-arc-processors/arc_gnu_eclipse/releases).
+In order to use OpenOCD it is required to install appropriate WinUSB drivers,
+see [this
+page](https://github.com/foss-for-synopsys-dwc-arc-processors/arc_gnu_eclipse/wiki/How-to-Use-OpenOCD-on-Windows)
+for details.
 
 Toolchain for Linux hosts can be downloaded from the [GNU Toolchain Releases
 page](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases).
