@@ -67,7 +67,7 @@ BR2_TOOLCHAIN_EXTERNAL=y
 BR2_TOOLCHAIN_EXTERNAL_DOWNLOAD=y
 BR2_TOOLCHAIN_EXTERNAL_URL="http://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2016.03-rc1/arc_gnu_2016.03_prebuilt_uclibc_le_archs_linux_install.tar.gz"
 BR2_TOOLCHAIN_EXTERNAL_GCC_4_8=y
-BR2_TOOLCHAIN_EXTERNAL_HEADERS_4_5=y
+BR2_TOOLCHAIN_EXTERNAL_HEADERS_4_6=y
 BR2_TOOLCHAIN_EXTERNAL_LOCALE=y
 BR2_TOOLCHAIN_EXTERNAL_INET_RPC=y
 BR2_TOOLCHAIN_EXTERNAL_CXX=y
@@ -86,7 +86,7 @@ Important notes about modifying Buildroot defconfig:
 * `BR2_TOOLCHAIN_EXTERNAL_URL` should point to a valid URL of GNU Toolchain
   for ARC distributable.
 * `BR2_TOOLCHAIN_EXTERNAL_HEADERS_X_XX` should be aligned to Linux headers
-  version used for the toolchain build. It is 4.5 for toolchain release
+  version used for the toolchain build. It is 4.6 for toolchain release
   2016.03, it is 3.18 for toolchain releases 2015.06 and 2015.12, it is 3.13
   for earlier toolchain versions. This parameter identifies version of Linux
   that was used to build toolchain and is not related to version of Linux that
@@ -215,7 +215,7 @@ BR2_TOOLCHAIN_EXTERNAL=y
 BR2_TOOLCHAIN_EXTERNAL_DOWNLOAD=y
 BR2_TOOLCHAIN_EXTERNAL_URL="http://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2016.03-rc1/arc_gnu_2016.03_prebuilt_uclibc_le_archs_linux_install.tar.gz"
 BR2_TOOLCHAIN_EXTERNAL_GCC_4_8=y
-BR2_TOOLCHAIN_EXTERNAL_HEADERS_4_5=y
+BR2_TOOLCHAIN_EXTERNAL_HEADERS_4_6=y
 BR2_TOOLCHAIN_EXTERNAL_LOCALE=y
 BR2_TOOLCHAIN_EXTERNAL_INET_RPC=y
 BR2_TOOLCHAIN_EXTERNAL_CXX=y
