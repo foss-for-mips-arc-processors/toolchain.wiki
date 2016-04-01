@@ -68,6 +68,10 @@
   link stage. If you are a chip or board developer, then it is likely that you
   would want to implement libgloss specific to your hardware.
 
+
+ARC Development Systems
+-----------------------
+
 - **Q: How to reset ARC SDP board programmatically (without pressing "Reset"
   button)?**
 
@@ -86,3 +90,18 @@
 
   OpenOCD has some support for programming of FPGA's over JTAG, however it is
   not officially supported for ARC development systems.
+
+- **Q: When debugging ARC EM core in AXS101 with Ashling Opella-XD and
+  GDBserver I get an error messages and GDB shows that all memory and registers
+  are zeroes**
+
+  A: Decrease a JTAG frequency to no more than 5MHz using an Ashling GDBserver
+  option `--jtag-frequency`. This particular problem can be noted if GDBserver
+  prints:
+
+      Error: Core is running (unexpected), attempting to halt...
+      Error: Core is running (unexpected), attempting to halt...
+      Error: Unable to halt core
+
+  While GDB shows that whole memory is just zeroes and all register values are
+  also zeroes.

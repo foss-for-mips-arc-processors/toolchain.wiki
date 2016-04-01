@@ -68,6 +68,13 @@ To run Ashling GDB Server with JTAG chain of a single core:
 
     $ ./ash-arc-gdb-server --device arc --arc-reg-file <ARC_REG_FILE>
 
+Option `--jtag-frequency ...MHz` can be passed to gdbserver to change JTAG
+frequency from default 1MHz. Rule of the thumb is that maximum frequency can
+be no bigger than half of the frequency, but for cores with external memory
+that value can be much slower. Most of the cores in different SDP models can
+work safely with JTAG frequencies around 10 ~ 12 MHz. ARC EM6 in the AXS101 is
+an exception - maximum recommended frequency is 5MHz.
+
 
 Running GDB
 ===========
@@ -140,24 +147,19 @@ OpenOCD instead of Ashling GDB Server. Why this problem happens is a mystery,
 since HS36 works without problems when it is single in the JTAG chain, and HS34
 always work fine; this is likely a problem with Ashling GDB Server.
 
-*  GDB Server prints out those messages when working with ARC EM and ARC HS
-cores:
-```
-Error: Core is running (unexpected), attempting to halt...
-Error: Core is running (unexpected), attempting to halt...
-Error: Unable to halt core
-```
-   Despite "Error" status there are no known observable consequences for the
-the user. Ignore those messages.
-
-*  In Opella software version of 1.0.6 it has been observed that in some cases
-   target core may hang on application load, if target has external DDR memory
-   attached. This happens when P-packet is disabled, and since P-packet should
-   be disabled when using new GDB, effectively it is not possible to use new
-   GDB with Ashling GDBserver to debug cores that employ DDR memory.
+*  In Opella software version of 1.0.6 prior to 1.0.6-D it has been observed
+   that in some cases target core may hang on application load, if target has
+   external memory attached. This happens when P-packet is disabled, and since
+   P-packet should be disabled when using new GDB, effectively it is not
+   possible to use GDB >= 7.9 with Ashling GDBserver < 1.0.6-D to debug cores
+   that employ external memory.
 
 *  In version of 1.0.6 it has been observed that breakpoint set at "main()"
    function of application may be not hit on first run in HS34 core in AXS102.
+
+* In version 1.0.6-D it has been observed that gdbserver doesn't invalidate I$
+  of the second ARC 600 core of AXS101 - if this core hits a software
+  breakpoint it gets stuck at it forever.
 
 
 Known Issues of previous versions of Ashling software
