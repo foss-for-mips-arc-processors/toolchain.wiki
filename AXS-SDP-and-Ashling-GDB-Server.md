@@ -134,9 +134,9 @@ always work fine; this is likely a problem with Ashling GDB Server.
 *  In Opella software version of 1.0.6 prior to 1.0.6-D it has been observed
    that in some cases target core may hang on application load, if target has
    external memory attached. This happens when P-packet is disabled, and since
-   P-packet should be disabled when using new GDB, effectively it is not
-   possible to use GDB >= 7.9 with Ashling GDBserver < 1.0.6-D to debug cores
-   that employ external memory.
+   P-packet should be disabled when using new GDB with those versions of Opella
+   software, effectively it is not possible to use GDB >= 7.9 with Ashling
+   GDBserver < 1.0.6-D to debug cores that employ external memory.
 
 *  In version of 1.0.6 it has been observed that breakpoint set at "main()"
    function of application may be not hit on first run in HS34 core in AXS102.
