@@ -1,7 +1,13 @@
+> Linux Virtual Platform is an internal platform to run Linux on ARC simulator.
+> Please use ARC HS VDK for similiar functionality in commercial product.
+
+
 Abstract
 --------
 
-This document provides a step-by-step guide on building nSIM OSCI Linux Virtual Platform. Platform allows to run Linux kernel for ARC processors on the nSIM simulator.
+This document provides a step-by-step guide on building nSIM OSCI Linux Virtual
+Platform. Platform allows to run Linux kernel for ARC processors on the nSIM
+simulator.
 
 Prerequisites
 -------------
@@ -15,16 +21,26 @@ Software:
 
 Environment:
 
-* In its default configuration platform creates xterm windows, so it requires to be started from GUI. If you from terminal interface, then build platform in *headless mode*.
-* Ethernet implementation 
-* Ethernet implementation requires networking capabilities to be set for Platform binary. Setting those capabilities requires `sudo` access on host system. You can use Platform without `sudo` but without Ethernet. Capabilities can be set only on *local* file system, they can not be set on NFS. For full experience you need to have `sudo` access and run platform from local file system.
+* In its default configuration platform creates xterm windows, so it requires
+  to be started from GUI. If you from terminal interface, then build platform
+  in *headless mode*.
+* Ethernet implementation
+* Ethernet implementation requires networking capabilities to be set for
+  Platform binary. Setting those capabilities requires `sudo` access on host
+  system. You can use Platform without `sudo` but without Ethernet.
+  Capabilities can be set only on *local* file system, they can not be set on
+  NFS. For full experience you need to have `sudo` access and run platform from
+  local file system.
 
-Following document refers to $NSIM_HOME as path to nSIM installation. It is recommended to set this as an environment variable.
+Following document refers to $NSIM_HOME as path to nSIM installation. It is
+recommended to set this as an environment variable.
 
 Building SystemC and SCML libraries
 -----------------------------------
 
-**Note.** You need to create directories where you will install SystemC and SCML before building them, which is why we use `mkdir` in the instructions below.
+**Note.** You need to create directories where you will install SystemC and
+SCML before building them, which is why we use `mkdir` in the instructions
+below.
 
 Build and install SystemC:
 
@@ -49,7 +65,9 @@ The same for SCML (use `make install`, `make` will not work):
     $ popd
 
 
-Please note that **make install** command should be used for scml building and installation at once instead of separate execution of **make** and **make install**.
+Please note that **make install** command should be used for scml building and
+installation at once instead of separate execution of **make** and **make
+install**.
 
 On attempt to execute **make** after configuration this kind of error messages may appear:
 ```bash
@@ -63,9 +81,14 @@ In file included from ../../../src/scml2_testing/initiator_socket_proxy_base.cc:
  #include <scml2.h>
 ```
 
-Configure nSIM with your newly built libraries. In `$NSIM_HOME/systemc/scripts/config.sh` set `SYSTEMC_HOME` and `SCML_HOME` to the installation paths of respective libraries. Set `TLM_HOME` to the same value as `SYSTEMC_HOME`. Set `MW_HOME` to empty string, set `NSIM_HOME` to the nSIM installation path.
+Configure nSIM with your newly built libraries. In
+`$NSIM_HOME/systemc/scripts/config.sh` set `SYSTEMC_HOME` and `SCML_HOME` to
+the installation paths of respective libraries. Set `TLM_HOME` to the same
+value as `SYSTEMC_HOME`. Set `MW_HOME` to empty string, set `NSIM_HOME` to the
+nSIM installation path.
 
-Source `$NSIM_HOME/systemc/scripts/setup.sh`. This setup environment for the Platform.
+Source `$NSIM_HOME/systemc/scripts/setup.sh`. This setup environment for the
+Platform.
 
     $ . $NSIM_HOME/systemc/scripts/setup.sh
 
@@ -78,7 +101,8 @@ Build platform for ARC 700:
 
     $ make CPU=arc700
 
-Or if you want to run Linux without UART and PGU then build Platform in "headless" mode:
+Or if you want to run Linux without UART and PGU then build Platform in
+"headless" mode:
 
     $ make CPU=arc700 HEADLESS_MODE=1
 
@@ -108,17 +132,29 @@ to the valid kernel image location.
 
 Before running the Platform make sure that xterm is installed on your host.
 
-Environment variable `SC_SIGNAL_WRITE_CHECK` must be set to `DISABLE` to run Platform. Run:
+Environment variable `SC_SIGNAL_WRITE_CHECK` must be set to `DISABLE` to run
+Platform. Run:
 
     $ SC_SIGNAL_WRITE_CHECK=DISABLE ./sc_top
 
-If you've built normal Platform it will open an Xwindow with Linux terminal in it. If Ethernet is configured properly, than on your host system will be created TAP device with IP address 192.168.218.1, Linux on Platform will be available at IP 192.168.218.2. If you've built "headless" system then Ethernet will the only way to communicate with it (use `telnet 192.168.218.2` to access the system).
+If you've built normal Platform it will open an Xwindow with Linux terminal in
+it. If Ethernet is configured properly, than on your host system will be
+created TAP device with IP address 192.168.218.1, Linux on Platform will be
+available at IP 192.168.218.2. If you've built "headless" system then Ethernet
+will the only way to communicate with it (use `telnet 192.168.218.2` to access
+the system).
 
-To close system press Ctrl+C in the terminal which runs Platform (`kill -SIGINT` should work too). Command `halt` in Linux on Platform will halt the system, but Platform still will be running.
+To close system press Ctrl+C in the terminal which runs Platform (`kill
+-SIGINT` should work too). Command `halt` in Linux on Platform will halt the
+system, but Platform still will be running.
 
 Debugging bare-metal applications via GDB on the Platform
 ---------------------------------------------------------
-Make sure GDB server is enabled in the platform configuration file **properties.ini** and port number on which GDB server will accept connections is specified.
+
+Make sure GDB server is enabled in the platform configuration file
+**properties.ini** and port number on which GDB server will accept connections
+is specified.
+
 ```ini
 [bool]
 top.nsim_1./model_config/halt_on_reset: true
@@ -132,7 +168,8 @@ Now start the platform as usual:
 
     $ SC_SIGNAL_WRITE_CHECK=DISABLE ./sc_top
 
-In a separate terminal window start GDB client and proceed as with normal remote GDB debug session
+In a separate terminal window start GDB client and proceed as with normal
+remote GDB debug session
 
     $ arc-elf32-gdb -q vmlinux
     Reading symbols from vmlinux...(no debugging symbols found)...done.
