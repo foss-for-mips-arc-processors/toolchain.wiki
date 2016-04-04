@@ -1,4 +1,5 @@
-> This is a draft document and is subject to change without notice.
+> This document is obsolete. Linux Virtual appliance is not available to
+> external users. Please use ARC HS VDK.
 
 This is a manual how to create a Virtual Machine using Virtual Box that would have everything required to run and debug ARC Linux running on the SystemC model based on nSIM simulator. This document is mostly intended for the internal use.
 
