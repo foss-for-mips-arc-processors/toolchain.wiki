@@ -101,7 +101,7 @@ Running the Platform
 --------------------
 
 Build Linux image using that
-[guide](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/How-to-build-Linux-kernel-with-ARC-GNU-tools).
+[guide](How-to-build-Linux-with-GNU-tools-and-run-on-simulator).
 Copy kernel image to Platform directory or create a respective symlink to
 image. Alternatively in Platform directory edit `properties.ini` file to point
 to the valid kernel image location.
@@ -146,4 +146,3 @@ In a separate terminal window start GDB client and proceed as with normal remote
     Continuing.
     Breakpoint 1, 0x80160b0e in arc_cache_init ()
     (gdb) c
-    Continuing.
