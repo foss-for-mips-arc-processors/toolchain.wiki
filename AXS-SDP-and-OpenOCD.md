@@ -1,16 +1,15 @@
 To debug applications on the AXS10x software development platforms you can use
 OpenOCD. Please consult with [OpenOCD
-readme](https://github.com/foss-for-synopsys-dwc-arc-processors/openocd/blob/arc-0.9-dev-2015.12/doc/README.ARC)
+readme](https://github.com/foss-for-synopsys-dwc-arc-processors/openocd/blob/arc-0.9-dev-2016.03/doc/README.ARC)
 for instructions to download, build and install it.
 
-AXS SDP consists of mainboard and CPU Card:
+AXS SDP consists of mainboard and one of the CPU cards:
 - AXS101 uses AXC001 CPU card;
 - AXS102 uses AXC002 CPU card;
 - AXS103 uses AXC003 CPU card.
 
-> AXS103 with HS38x2 is not supported by OpenOCD. This system configuration
-> includes SLC, which is not supported by OpenOCD. It is possible to use
-> OpenOCD to debug AXS103 HS38x2 if SLC has been disabled manually.
+> AXS103 with HS38x2 is not supported by OpenOCD - this system configuration
+> includes SLC, which is not supported by OpenOCD. SLC cannot be disabled.
 
 
 Prerequisites
@@ -45,39 +44,38 @@ https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/tree/arc-stagi
 For example to build an application for AXS103/HS36:
 
     $ cp -a toolchain/extras/dev_systems/axs103.x memory.x
-    $ arc-elf32-gcc -Wl,-marcv2elfb --specs=nosys.specs -O2 -g \
-        -mcpu=archs -mdiv-rem -mmpy-option=9 -mll64 -matomic -mfpu=fpud_all \
-        test.c -o test.elf
+    $ arc-elf32-gcc -Wl,-marcv2elfx --specs=nosys.specs -O2 -g \
+        -mcpu=hs38_linux test.c -o test.elf
 
 Here is the list of compiler flags corresponding to particular CPUs:
 
  AXS |  CPU   | Flags
 -----|--------|------
- 101 | EM6    | -mcpu=arcem -mcode-density -mdiv-rem -mswap -mnorm -mmpy-option=3 -mbarrel-shifter
+ 101 | EM6    | -mcpu=em4_dmips -mmpy-option=3
  101 | ARC770 | -mcpu=arc700
- 101 | AS221  | -mcpu=arc600 -mswap -mnorm
- 102 | HS34   | -mcpu=archs -mdiv-rem -mmpy-option=9 -mll64 -mno-atomic -mfpu=fpud_all
- 102 | HS36   | -mcpu=archs -mdiv-rem -mmpy-option=9 -mll64 -mno-atomic -mfpu=fpud_all
- 103 | HS36   | -mcpu=archs -mdiv-rem -mmpy-option=9 -mll64 -matomic    -mfpu=fpud_all
- 103 | HS38   | -mcpu=archs -mdiv-rem -mmpy-option=9 -mll64 -matomic    -mfpu=fpud_all
+ 101 | AS221  | -mcpu=arc600_mul32x16
+ 102 | HS34   | -mcpu=hs -mdiv-rem -mmpy-option=9 -mll64 -mfpu=fpud_all
+ 102 | HS36   | -mcpu=hs -mdiv-rem -mmpy-option=9 -mll64 -mfpu=fpud_all
+ 103 | HS36   | -mcpu=hs38_linux
+ 103 | HS38   | -mcpu=hs38_linux
 
 
 
 Board Configuration
 ===================
 
-First you need to set jumpers and switches on the mainboard:
+First it is requried to set jumpers and switches on the mainboard:
 
 *  PROG_M0 (JP1508), PROG_M1 (JP1401) and BS_EN (JP1507) jumpers should be 
-   removed (default position);
+   removed (it is their default position);
 *  PROG_SRC (JP1403) jumper should be removed (default); DEBUG_SRC (JP1402)
    jumper should be placed (default); SW2501, SW2502, SW2503 and SW2401 should
    be set to their default positions according to the AXC00x CPU Card User
-   Guides depending on what CPU card you are using. Following changes should be
+   Guides depending on what CPU card is being used. Following changes should be
    applied then:
    - SW2401.10 switch should be set to "1" (moved to the left), this will
      configure bootloader to setup clocks, memory maps and initialize DDR
-     SDRAM.
+     SDRAM and then halt a CPU.
    - For the core you are going to debug choose "Boot mode" type
      "Autonomously", this is done by moving top two switches of the respective
      switch block to the position "1". Alternatively, if you leave default boot
@@ -96,23 +94,24 @@ Reset board configuration after changing any jumpers or switch position, for
 this press "Board RST" button SW2410 near the power switch. Two seven-segment
 displays should show a number respective to the core that is selected to start
 autonomously. Dot should appear on the first display as well, to notify that
-bootloader was executed in bypass mode. To sum up for the AXS101 you should see:
+bootloader was executed in bypass mode. To sum it up, for the AXS101 following
+numbers should appear:
 
-*  1.0 for the AS221 core 1
-*  2.0 for the AS221 core 2
-*  3.0 for the EM6
-*  4.0 for the ARC 770D.
+* 1.0 for the AS221 core 1
+* 2.0 for the AS221 core 2
+* 3.0 for the EM6
+* 4.0 for the ARC 770D.
 
 For the AXS102 following numbers should appear:
 
-*  1.0 for HS34
-*  2.0 for HS36.
+* 1.0 for the HS34
+* 2.0 for the HS36.
 
 For the AXS103 following numbers should appear:
--  1.0 for HS36
--  2.0 for HS34
--  3.0 for HS38 (core 0)
--  4.0 for HS38 (core 1)
+* 1.0 for the HS36
+* 2.0 for the HS34
+* 3.0 for the HS38 (core 0)
+* 4.0 for the HS38 (core 1)
 
 Running OpenOCD
 ===============
@@ -140,11 +139,13 @@ To run OpenOCD for the AXS103 platform with HS38x2:
 
     $ openocd -f board/snps_axs103_hs38.cfg
 
+Note, however, that as of version 2016.03 OpenOCD doesn't support SLC in
+HS38x2, rendering it mostly useless for HS38x2 debugging.
+
 OpenOCD will open a GDBserver connection for each CPU core on target (4 for
 AXS101, 2 for AXS102, 1 or 2 for AXS103). GDBserver for the first core listens
 on the TCP port 3333, second on port 3334 and so on. Note that OpenOCD
 discovers cores in the reverse order to core position in the JTAG chain.
-
 Therefore for AXS101 port assignment is following:
 
 *  3333 - ARC 770D
@@ -178,13 +179,13 @@ where `<gdbserver-host>` is a hostname/IP-address of the host that runs OpenOCD
 (can be omitted if it is localhost), and `<port-number>` is a number of port of
 the core you want to debug (see previous section).
 
-In most cases you need to load application into the target:
+In most cases it is needed to load application into the target:
 
     (gdb) load
 
-After that you are ready to debug your application.
+After that application is ready for debugging.
 
-If you want to debug several cores on the AXC00x card simultaneously, then start
+To debug several cores on the AXC00x card simultaneously, it is needed to start
 additional GDBs and connect to the required TCP ports. Cores are controlled
 independently from each other.
 
@@ -206,10 +207,10 @@ to learn how to connect Digilent cable to mainboard. In the nutshell:
 
 Then modify board configuration file used (`board/snps_axs101.cfg`,
 `board/snps_axs102.cfg`, etc): replace "source" of `snps_sdp.cfg` with "source"
-of `digilent-hs1.cfg` or `digilent-hs2.cfg` file, depending on what you are
-using.
+of `digilent-hs1.cfg` or `digilent-hs2.cfg` file, depending on what is being
+used.
 
-Restart OpenOCD.
+Then restart OpenOCD.
 
 
 Using OpenOCD with only one core in the JTAG chain
@@ -231,11 +232,11 @@ In this case OpenOCD is notified that HS34 is not in the JTAG chain of the
 AXC002 card. Important notes:
 
 *  Option `-c 'set HAS_XXX 0'` must precede option `-f`, because they are
-   executed in the order they appear
-*  By default all such variables are set `1`, so you need to disable each core
-   one-by-one, so for AXS101 you will need to set two variables.
+   executed in the order they appear.
+*  By default all such variables are set `1`, so it is required to disable each
+   core one-by-one, so for AXS101 it is needed to set two variables.
 *  Alternative solution is to modify `target/snps_axc001.cfg` or
-   `target/snps_axc002.cfg` files to suit your configuration, in this case
+   `target/snps_axc002.cfg` files to suit exact configuration, in this case
    there will be no need to set variables each time you run OpenOCD.
 
 Those variables are used in the `target/snps_axc001.cfg` file: `HAS_EM6`,
@@ -263,7 +264,7 @@ Troubleshooting
 *  **OpenOCD prints `JTAG scan chain interrogation failed: all zeros`**
 
    It is likely that position of JP1402 jumper does not match the debug
-   interface you are trying to use. Remove jumper if you are using separate
+   interface you are trying to use. Remove jumper if you are using external
    debug cable, or place jumper if you are using embedded FT2232 chip.
 
 *  **OpenOCD prints that is has found `UNEXPECTED` device in the JTAG chain**
