@@ -29,12 +29,11 @@ on those configurations. This "toolchain" repository includes memory maps for
 all supported EM Starter Kit versions and configurations. They can be found at
 https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/tree/arc-staging/extras/dev_systems
 
-For example for EM Starter Kit v2.1 EM5D to build an application:
+For example for EM Starter Kit v2.2 EM7D to build an application:
 
-    $ cp -a toolchain/extras/dev_systems/sk2.1_em5d.x memory.x
-    $ arc-elf32-gcc -Wl,-marcv2elfb --specs=nosys.specs -mcpu=arcem -O2 -g \
-        -mcode-density -mno-div-rem -mswap -mnorm -mmpy-option=6 \
-        -mbarrel-shifter test.c -o test.elf
+    $ cp -a toolchain/extras/dev_systems/sk2.2_em7d.x memory.x
+    $ arc-elf32-gcc -Wl,-marcv2elfx --specs=nosys.specs -mcpu=em4_dmips -O2 -g \
+         test.c -o test.elf
 
 Here is the list of compiler flags corresponding to particular CPUs:
 
@@ -118,12 +117,11 @@ int main(void) {
 }
 ```
 
-Compile it -refer to "Building application" section for details, creation of
+Compile it - refer to "Building application" section for details, creation of
 memory.x is not shown in this example:
 
-    $ arc-elf32-gcc -Wl,-marcv2elfb --specs=nosys.specs -mcpu=arcem -O2 -g \
-        -mcode-density -mno-div-rem -mswap -mnorm -mmpy-option=6 \
-        -mbarrel-shifter simepl.c -o simple_sk2.1_em5d.elf
+    $ arc-elf32-gcc -Wl,-marcv2elfx --specs=nosys.specs -mcpu=em4_dmips -O2 -g \
+        simple.c -o simple_sk2.2_em7d.elf
 
 Start GDB, connect to target and run it:
 
