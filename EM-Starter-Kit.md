@@ -79,14 +79,14 @@ Start OpenOCD:
 
     # On Linux (for prebuilt OpenOCD from IDE package):
     $ $ide_dir/bin/openocd -s $ide_dir/share/openocd/scripts \
-        -c 'gdb_server 49101' -f board/snps_em_sk_v2.2.cfg
+        -c 'gdb_port 49101' -f board/snps_em_sk_v2.2.cfg
 
     @rem on Windows:
-    > openocd -s C:\arc_gnu\share\openocd\scripts -c 'gdb_server 49101' ^
+    > openocd -s C:\arc_gnu\share\openocd\scripts -c 'gdb_port 49101' ^
       -f board\snps_em_sk_v2.2.cfg
 
 OpenOCD will be waiting for GDB connections on TCP port specified as an
-argument to `gdb_server` command, in this example it is 49101. When `gdb_port`
+argument to `gdb_port` command, in this example it is 49101. When `gdb_port`
 command hasn't been specified, OpenOCD will use its default port, which is
 3333, however this port might be already occupied by some other software. In
 our experience we had a case, where port 3333 has been occupied, however
