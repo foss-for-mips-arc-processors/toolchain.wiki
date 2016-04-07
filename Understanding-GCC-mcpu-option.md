@@ -1,22 +1,22 @@
 The GCC option `-mcpu=` for ARC does not only designate the ARC CPU family (ARC
 EM, HS, 600 or 700), but also enables the corresponding set of optional
 instructions defined for the selected configuration. Therefore a particular
-`-mcpu` value selects not only a family, but also other `-m` GCC options for
-ARC.
+`-mcpu` value selects not only a family, but also other `-m<something>` GCC
+options for ARC.
 
-Value of `-mcpu=` option not only sets various other `-m` options to particular
-values, but also selects a specific standard library build which was done for
-this particular core configuration. It is possible to override selection of
-hardware extensions by passing individual `-m*` options to compiler *after* the
-`-mcpu=` option, however standard library build used for linkage still will be
-the one matching `-mcpu=` value. Therefore, for example, option combination
-`-mcpu=em4 -mno-code-density` will generate code that doesn't use code density
-instructions, however it will be linked with standard library that has been
-built with just `-mcpu=em4`, which uses code density instructions - therefore
-final application still may use code density instructions. That's why TCF
-generator, for example, analyzes hardware features present in the configured
-processor and selects `-mcpu=` value that is the best match for this
-configuration.
+Value of `-mcpu=` option not only sets various other `-m<something>` options to
+particular values, but also selects a specific standard library build which was
+done for this particular core configuration. It is possible to override
+selection of hardware extensions by passing individual `-m<something>` options
+to compiler *after* the `-mcpu=` option, however standard library build used
+for linkage still will be the one matching `-mcpu=` value. Therefore, for
+example, option combination `-mcpu=em4 -mno-code-density` will generate code
+that doesn't use code density instructions, however it will be linked with
+standard library that has been built with just `-mcpu=em4`, which uses code
+density instructions - therefore final application still may use code density
+instructions. That's why TCF generator, for example, analyzes hardware features
+present in the configured processor and selects `-mcpu=` value that is the best
+match for this configuration.
 
 
 ARC EM
@@ -49,7 +49,7 @@ for more options get added to the GNU toolchain.
 * `-mcpu=arcem` doesn't correspond to any specific template, it is legacy flag preserved for
   compatibility with older GNU toolchain versions, where `-mcpu` used to select
   only a CPU family, while optional features were enabled or disable by
-  individual `-m` options. 
+  individual `-m<something>` options. 
 * `-mcpu=em4_dmips` is a full-featured ARC EM configuration for integer operations. It corresponds
   to the following ARC EM templates in ARChitect: em4_dmips,
   em4_rtos, em6_dmips, em4_dmips_v3, em4_parity, em6_dmips_v3, em6_gp,

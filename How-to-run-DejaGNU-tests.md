@@ -40,8 +40,8 @@ testing.
 Required environment variables are:
 
 - `ARC_MULTILIB_OPTIONS` - should be set to compiler that to be tested. Note
-  that first `-m` should be omitted, but only first. So for example this
-  variables might take value: `cpu=arcem -mnorm`.
+  that first `-m<something>` should be omitted, but only first. So for example
+  this variables might take value: `cpu=arcem -mnorm`.
 - `DEJAGNU` - should be set to path to the `site.exp` file in "toolchain"
   repository.
 - `PATH` - add toolchain installation location `bin` directory to PATH - some

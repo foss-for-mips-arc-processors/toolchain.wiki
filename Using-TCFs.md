@@ -20,7 +20,7 @@ compiler options, linker script and preprocessor defines from TCF and will pass
 them to GCC along with other options.
 
 * GCC options from `gcc_compiler` section will be passed as-is, but can be
-  overriden by `-m` options passed directly to `arc-elf32-tcf-gcc`.
+  overriden by `-m<something>` options passed directly to `arc-elf32-tcf-gcc`.
 * GNU linker script will be extracted from `gnu_linker_command_file` will be
   used as a `memory.x` file for `-Wl,marcv2elfx` linker emulation. Option
   `-Wl,-marcv2elfx` is added by this wrapper - there is no need to pass it
