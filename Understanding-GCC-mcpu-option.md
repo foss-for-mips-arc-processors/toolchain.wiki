@@ -1,6 +1,23 @@
-The GCC option `-mcpu=` for ARC does not only designate the ARC CPU family (ARC EM, HS, 600 or 700), 
-but also enables the corresponding set of optional instructions defined for the selected configuration. 
-Therefore a particular `-mcpu` value selects not only a family, but also other `-m` GCC options for ARC.
+The GCC option `-mcpu=` for ARC does not only designate the ARC CPU family (ARC
+EM, HS, 600 or 700), but also enables the corresponding set of optional
+instructions defined for the selected configuration. Therefore a particular
+`-mcpu` value selects not only a family, but also other `-m` GCC options for
+ARC.
+
+Value of `-mcpu=` option not only sets various other `-m` options to particular
+values, but also selects a specific standard library build which was done for
+this particular core configuration. It is possible to override selection of
+hardware extensions by passing individual `-m*` options to compiler *after* the
+`-mcpu=` option, however standard library build used for linkage still will be
+the one matching `-mcpu=` value. Therefore, for example, option combination
+`-mcpu=em4 -mno-code-density` will generate code that doesn't use code density
+instructions, however it will be linked with standard library that has been
+built with just `-mcpu=em4`, which uses code density instructions - therefore
+final application still may use code density instructions. That's why TCF
+generator, for example, analyzes hardware features present in the configured
+processor and selects `-mcpu=` value that is the best match for this
+configuration.
+
 
 ARC EM
 ------
