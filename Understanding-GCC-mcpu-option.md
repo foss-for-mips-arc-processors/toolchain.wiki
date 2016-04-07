@@ -43,9 +43,13 @@ for more options get added to the GNU toolchain.
 
 * `-mcpu=em` doesn't correspond to any specific template, it simply defines the base
   ARC EM configuration without any optional instructions.
-* `-mcpu=em4` is a base ARC EM core configuration with `-mcode-density` option. It corresponds
-  to the following ARC EM templates in ARChitect: em4_mini, em4_sensor, em4_ecc, em6_mini, em5d_mini,
-  em5d_mini_v3, em5d_nrg, em7d_nrg, em9d_mini.
+* `-mcpu=em4` is a base ARC EM core configuration with `-mcode-density` option.
+  It corresponds to the following ARC EM templates in ARChitect: em4_mini,
+  em4_sensor, em4_ecc, em6_mini, em5d_mini, em5d_mini_v3, em5d_nrg, em7d_nrg,
+  em9d_mini. Note, however, that those `mini` templates has a reduced core
+  register file, which is not supported by the GNU toolchain, so application
+  compiled with such TCF or `-mcpu=em4` will not run on an nSIM using this
+  TCF - it is requried to add `nsim_isa_rgf_num_regs=32` to nSIM options.
 * `-mcpu=arcem` doesn't correspond to any specific template, it is legacy flag preserved for
   compatibility with older GNU toolchain versions, where `-mcpu` used to select
   only a CPU family, while optional features were enabled or disable by
