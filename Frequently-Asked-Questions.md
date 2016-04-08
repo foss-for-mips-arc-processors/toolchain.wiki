@@ -68,6 +68,18 @@
   link stage. If you are a chip or board developer, then it is likely that you
   would want to implement libgloss specific to your hardware.
 
+- **Q: I've opened hs38.tcf and gcc options include `-mcpu=hs34`. Why hs34
+  instead of hs38?**
+
+  A: Possible values of `-mcpu=` options are orthogonal to names of IPlib
+  templates and respective TCF. GCC option `-mcpu=` supports both `hs34` and
+  `hs38` values, but they are different - `hs38` enables more features, like
+  `-mll64` which are not present in `hs34`. ARC HS IPlib template hs38 doesn't
+  contain double-word load/store, therefore `-mcpu=hs38` is not compatible with
+  this template. `-mcpu=hs34`, however, is compatible and that is why TCF
+  generator uses this value. See [`-mcpu`
+  explanation](Understanding-GCC-mcpu-option) for a full list of possible
+  `-mcpu` values and what IPlibrary templates they correspond to.
 
 ARC Development Systems
 -----------------------
