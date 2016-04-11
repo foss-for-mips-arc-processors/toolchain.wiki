@@ -73,6 +73,8 @@ has a higher precedence then options in TCF, so it is possible to use TCF as a
 Memory map
 ----------
 
+Please refer to [main page about GNU linker for ARC](Linker) for more details.
+
 TCF doesn't contain a linker script for GNU linker in the strict meaning of this
 term. Instead TCF contains a special memory map, which can be used together with
 a linker emulation called "arcv2elfx". This linker emulation reads a

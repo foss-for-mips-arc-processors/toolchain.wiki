@@ -6,8 +6,14 @@ Latest prebuilt versions of the GNU Toolchain for DesignWare ARC Processors can
 be downloaded from the [Releases
 page](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases)
 
-Answers to frequently asked questions can be found
-[here](Frequently-Asked-Questions).
+General Topics
+--------------
+
+* [Understanding GCC -mcpu option values](Understanding-GCC-mcpu-option)
+* [Using TCFs](Using-TCFs)
+* [Linker scripts and memory.x files](Linker)
+* [Frequently asked questions](Frequently-Asked-Questions).
+
 
 User Guides for Debugging
 ---------------------
@@ -19,11 +25,10 @@ User Guides for Debugging
 - [How to debug Linux applications](Debugging-Linux-Software)
 - [Using KGDB to debug Linux](Using-KGDB-to-debug-Linux)
 
+
 User Guides for building the GNU Toolchain and other related software packages
 ------------------------------------------------------------------------------
 
-- [Understanding GCC -mcpu option values](Understanding-GCC-mcpu-option)
-- [Using TCFs](Using-TCFs)
 - [How to build the GNU Toolchain](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/blob/arc-releases/README.md)
 - [How to build Linux with GNU tools and run on simulator](How-to-build-Linux-with-GNU-tools-and-run-on-simulator)
 - [How to build and configure openOCD for bare metal debugger of DesignWare ARC targets](https://github.com/foss-for-synopsys-dwc-arc-processors/openocd/blob/arc-0.9-dev-2015.12/doc/README.ARC)

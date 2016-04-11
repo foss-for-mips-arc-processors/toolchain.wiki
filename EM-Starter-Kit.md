@@ -23,11 +23,16 @@ To learn how to build and debug application with Eclipse IDE, please use IDE
 User Guide:
 https://github.com/foss-for-synopsys-dwc-arc-processors/arc_gnu_eclipse/wiki .
 
-Different core templates in EM Starter Kit use different memory maps, and
-custom linker scripts are required to compile applications that work properly
-on those configurations. This "toolchain" repository includes memory maps for
-all supported EM Starter Kit versions and configurations. They can be found at
+Different core templates in EM Starter Kit use different memory map, so
+different memory map files are required to compile applications that work
+properly on those configurations. This "toolchain" repository includes memory
+maps for all supported EM Starter Kit versions and configurations. They can be
+found at
 https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/tree/arc-staging/extras/dev_systems
+Memory map files in that directory have `.x` extension and file to be used
+should be renamed to `memory.x`, because `arcv2elfx` linker emulation doesn't
+support ability to override that file name. Please refer to (linker
+page)[Linker] for more details about `memory.x` files.
 
 For example for EM Starter Kit v2.2 EM7D to build an application:
 

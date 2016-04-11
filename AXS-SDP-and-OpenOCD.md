@@ -40,6 +40,10 @@ A memory map appropriate to the selected board should be used to link
 applications.  This "toolchain" repository includes memory maps for all ARC SDP
 systems. They can be found at
 https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/tree/arc-staging/extras/dev_systems
+Memory map files in that directory have `.x` extension and file to be used
+should be renamed to `memory.x`, because `arcv2elfx` linker emulation doesn't
+support ability to override that file name. Please refer to (linker
+page)[Linker] for more details about `memory.x` files.
 
 For example to build an application for AXS103/HS36:
 
