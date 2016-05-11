@@ -49,3 +49,13 @@ The work-around is to use linker option `-Wl,-z,max-page-size=16384`
 
 
 ***
+
+### 9001032375: Debugger options are not displayed while debugging through IDE on Ubuntu
+#### Description: 
+In 'Debug Configurations' dialog of IDE it is possible to choose ARC GDB Server to be used for 'ARC C/C++ application' configuration. For each available server there are some specific options which should be displayed only if this server is chosen. However, when changing ARC GDB Server's value on Ubuntu, these options do not appear.
+
+#### Workaround: 
+Select ARC GDB server, press 'Apply', then close debug configuration dialog and open it again. This way
+all the necessary fields become visible.
+
+***
