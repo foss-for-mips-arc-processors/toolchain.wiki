@@ -87,7 +87,7 @@ Start OpenOCD:
         -c 'gdb_port 49101' -f board/snps_em_sk_v2.2.cfg
 
     @rem on Windows:
-    > openocd -s C:\arc_gnu\share\openocd\scripts -c gdb_port 49101 ^
+    > openocd -s C:\arc_gnu\share\openocd\scripts -c "gdb_port 49101" ^
       -f board\snps_em_sk_v2.2.cfg
 
 OpenOCD will be waiting for GDB connections on TCP port specified as an
