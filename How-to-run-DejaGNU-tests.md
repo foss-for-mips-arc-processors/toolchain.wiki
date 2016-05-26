@@ -48,6 +48,7 @@ Required environment variables are:
   of the internal checks in the GNU testsuite often ignore tool variables set
   in site.exp and instead expect that tools are in the PATH.
 - `NSIM_HOME` - should point to location where nSIM has been untarred.
+- `ARC_GCC_COMPAT_SUITE` - set to 0 if you are not going to run compatibility tests.
 
 Some actions are specific to particular GNU projects:
 
@@ -98,3 +99,25 @@ suitable to run GDB testsuite.
 If `example_run.sh` is being used, then assuming that it has been configured
 properly, then running is as simple as invoking it.
 
+Compatibility tests
+-------------------
+
+GCC contains a set of compatibility tests named `compat.exp`. It allows to test compatibility of ARC GNU gcc compiler and proprietary Synopsys MetaWare ccac compiler for ARC EM and ARC HS targets. If you want to run these tests it is necessary to configure additional variables in `site.exp` file:
+
+- `set is_gcc_compat_suite "0"` - enable support of compatibility tests from gcc.
+- `set ALT_CC_UNDER_TEST "path/to/ccac"`
+- `set ALT_CXX_UNDER_TEST "path/to/ccac"`
+- `set COMPAT_OPTIONS [list [list "options for gcc" "options for ccac"]]`
+- `set COMPAT_SKIPS [list {ATTRIBUTE}]` - disable tests with packed structures to avoid unaligned access errors.
+
+Then `runtest` program must be invoked with an additional option `compat.exp`:
+
+    $ runtest --tool=<project-to-test> --target_board=<board> --target=arc-default-elf32 compat.exp
+
+Also you can use `example_run.sh` and `example_site.exp` to simplify configuration and set these environment variables in `example_run.sh`:
+
+- `runtestflags` - set to `compat.exp` to run compatibility tests only.
+- `ARC_GCC_COMPAT_SUITE` - set to 1.
+- `GCC_COMPAT_CCAC_PATH` - path to Synopsys MetaWare ccac executable.
+- `GCC_COMPAT_GCC_OPTIONS` - options for gcc.
+- `GCC_COMPAT_CCAC_OPTIONS` - options for ccac.
