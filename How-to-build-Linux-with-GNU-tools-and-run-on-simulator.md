@@ -65,7 +65,7 @@ BR2_arcle=y
 BR2_archs38=y
 BR2_TOOLCHAIN_EXTERNAL=y
 BR2_TOOLCHAIN_EXTERNAL_DOWNLOAD=y
-BR2_TOOLCHAIN_EXTERNAL_URL="http://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2016.03-rc1/arc_gnu_2016.03_prebuilt_uclibc_le_archs_linux_install.tar.gz"
+BR2_TOOLCHAIN_EXTERNAL_URL="http://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2016.03/arc_gnu_2016.03_prebuilt_uclibc_le_archs_linux_install.tar.gz"
 BR2_TOOLCHAIN_EXTERNAL_GCC_4_8=y
 BR2_TOOLCHAIN_EXTERNAL_HEADERS_4_6=y
 BR2_TOOLCHAIN_EXTERNAL_LOCALE=y
@@ -168,9 +168,9 @@ Linux for ARC 770 processors
 Process of building kernel for ARC 770 is similar to what is for ARC HS. It is
 required only to change several option in Buildroot defconfig:
   - `BR2_archs38=y` with `BR2_arc770d=y`
-  - `BR2_TOOLCHAIN_EXTERNAL_URL="http://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2016.03-rc1/arc_gnu_2016.03_prebuilt_uclibc_le_archs_linux_install.tar.gz"`
+  - `BR2_TOOLCHAIN_EXTERNAL_URL="http://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2016.03/arc_gnu_2016.03_prebuilt_uclibc_le_archs_linux_install.tar.gz"`
     with
-    `BR2_TOOLCHAIN_EXTERNAL_URL="http://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2016.03-rc1/arc_gnu_2016.03_prebuilt_uclibc_le_arc700_linux_install.tar.gz"`
+    `BR2_TOOLCHAIN_EXTERNAL_URL="http://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2016.03/arc_gnu_2016.03_prebuilt_uclibc_le_arc700_linux_install.tar.gz"`
   - `BR2_LINUX_KERNEL_DEFCONFIG="nsim_hs"` with
     `BR2_LINUX_KERNEL_DEFCONFIG="nsim_700"`
 
@@ -213,7 +213,7 @@ BR2_arcle=y
 BR2_archs38=y
 BR2_TOOLCHAIN_EXTERNAL=y
 BR2_TOOLCHAIN_EXTERNAL_DOWNLOAD=y
-BR2_TOOLCHAIN_EXTERNAL_URL="http://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2016.03-rc1/arc_gnu_2016.03_prebuilt_uclibc_le_archs_linux_install.tar.gz"
+BR2_TOOLCHAIN_EXTERNAL_URL="http://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2016.03/arc_gnu_2016.03_prebuilt_uclibc_le_archs_linux_install.tar.gz"
 BR2_TOOLCHAIN_EXTERNAL_GCC_4_8=y
 BR2_TOOLCHAIN_EXTERNAL_HEADERS_4_6=y
 BR2_TOOLCHAIN_EXTERNAL_LOCALE=y
