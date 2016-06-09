@@ -15,8 +15,8 @@ Prerequisites
 Software:
 
 * libSDL development package needs to be installed
-* [SystemC 2.3.0](http://www.accellera.org/downloads/standards/systemc)
-* [SCML 2.1.3](http://www.synopsys.com/cgi-bin/slcw/kits/reg.cgi)
+* [SystemC 2.3.1](http://www.accellera.org/downloads/standards/systemc)
+* [SCML 2.3.3](http://www.synopsys.com/cgi-bin/slcw/kits/reg.cgi)
 * nSIM 2013.06 or later
 
 Environment:
@@ -44,9 +44,9 @@ below.
 
 Build and install SystemC:
 
-    $ tar xzf systemc-2.3.0.tgz
-    $ mkdir systemc-2.3.0/BUILD
-    $ pushd systemc-2.3.0/BUILD
+    $ tar xzf systemc-2.3.1.tgz
+    $ mkdir systemc-2.3.1/BUILD
+    $ pushd systemc-2.3.1/BUILD
     $ mkdir -p /path/to/systemc-install
     $ ../configure --prefix=/path/to/systemc-install
     $ make
@@ -55,9 +55,9 @@ Build and install SystemC:
 
 The same for SCML (use `make install`, `make` will not work):
 
-    $ tar xzf scml-2.1.3.tgz
-    $ mkdir scml-2.1.3/BUILD
-    $ pushd scml-2.1.3/BUILD
+    $ tar xzf scml-2.3.1.tgz
+    $ mkdir scml-2.3.1/BUILD
+    $ pushd scml-2.3.1/BUILD
     $ mkdir -p /path/to/scml-install
     $ ../configure --prefix=/path/to/scml-install \
       --with-systemc=/path/to/systemc-install CPPFLAGS='-fpermissive'
@@ -114,6 +114,10 @@ Same options apply for ARC HS model:
 
     $ make CPU=archs
 
+Note that archs is selected by default, so you can build Platform for ARC HS using:
+
+    $ make
+
 With HS you can also build dual-core model:
 
     $ make CPU=archs NUM_CORES=2
@@ -125,7 +129,11 @@ Running the Platform
 --------------------
 
 Build Linux image using that
-[guide](How-to-build-Linux-with-GNU-tools-and-run-on-simulator).
+[guide](How-to-build-Linux-with-GNU-tools-and-run-on-simulator).  
+**Note.** The following [patch](http://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/patch/drivers/net/ethernet/ezchip?id=86651650d16a359e4142c6a8b0467c87e48c4c94) should be applied to the kernel before build. Add this patch to your `$(buildroot)/linux/` directory and it will be applied before linux being built.To do this you can just execute the following command in your linux source directory:  
+
+    $ git format-patch -1 86651650d16a359e4142c6a8b0467c87e48c4c94 -o $(buildroot)/linux/
+  
 Copy kernel image to Platform directory or create a respective symlink to
 image. Alternatively in Platform directory edit `properties.ini` file to point
 to the valid kernel image location.
