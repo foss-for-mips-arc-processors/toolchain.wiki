@@ -10,6 +10,7 @@ General Topics
 --------------
 
 * [Understanding GCC -mcpu option values](Understanding-GCC-mcpu-option)
+* [Building a baremetal application](Building-a-baremetal-application)
 * [Using TCFs](Using-TCFs)
 * [Linker scripts and memory.x files](Linker)
 * [Frequently asked questions](Frequently-Asked-Questions).
