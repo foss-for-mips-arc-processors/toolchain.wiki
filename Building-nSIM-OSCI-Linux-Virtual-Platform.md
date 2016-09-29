@@ -130,7 +130,7 @@ Running the Platform
 
 Build Linux image using that
 [guide](How-to-build-Linux-with-GNU-tools-and-run-on-simulator).  
-**Note.** The following [patch](http://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/patch/drivers/net/ethernet/ezchip?id=86651650d16a359e4142c6a8b0467c87e48c4c94) should be applied to the kernel before build. Add this patch to your `$(buildroot)/linux/` directory and it will be applied before linux being built.To do this you can just execute the following command in your linux source directory:  
+**Note.** If you use kernel version < 4.7 the following [patch](http://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/patch/drivers/net/ethernet/ezchip?id=86651650d16a359e4142c6a8b0467c87e48c4c94) should be applied to the kernel before build. Add this patch to your `$(buildroot)/linux/` directory and it will be applied before linux being built.To do this you can just execute the following command in your linux source directory:  
 
     $ git format-patch -1 86651650d16a359e4142c6a8b0467c87e48c4c94 -o $(buildroot)/linux/
   
@@ -140,13 +140,27 @@ to the valid kernel image location.
 
 Before running the Platform make sure that xterm is installed on your host.
 
-Environment variable `SC_SIGNAL_WRITE_CHECK` must be set to `DISABLE` to run
+Generate a pair of PTY devices using socat:
+
+    $ socat -d -d pty pty
+    2016/09/26 20:14:24 socat[27753] N PTY is /dev/pts/33
+    2016/09/26 20:14:24 socat[27753] N PTY is /dev/pts/34
+
+Then connect to one of PTYs with minicom as a regular COM port:
+
+    $ minicom -D /dev/pts/33
+
+Pass the second PTY to sc_top binary. Environment variable `SC_SIGNAL_WRITE_CHECK` must be set to `DISABLE` to run
 Platform. Run:
 
-    $ SC_SIGNAL_WRITE_CHECK=DISABLE ./sc_top
+    $ SC_SIGNAL_WRITE_CHECK=DISABLE ./sc_top -s /dev/pts/34
 
-If you've built normal Platform it will open an Xwindow with Linux terminal in
-it. If Ethernet is configured properly, than on your host system will be
+If you want to start Platform with an Xwindow pass **-l** to sc_top binary. 
+Platform will open an Xwindow with Linux terminal in it. 
+
+    $ SC_SIGNAL_WRITE_CHECK=DISABLE ./sc_top -l -s /dev/pts/34
+
+If Ethernet is configured properly, than on your host system will be
 created TAP device with IP address 192.168.218.1, Linux on Platform will be
 available at IP 192.168.218.2. If you've built "headless" system then Ethernet
 will the only way to communicate with it (use `telnet 192.168.218.2` to access
@@ -172,9 +186,9 @@ top.nsim_1./debugger_config/gdb_server/enabled: true
 top.nsim_1./debugger_config/gdb_server/port: 12345
 ```
 
-Now start the platform as usual:
+Now start the platform as described in previous paragraph:
 
-    $ SC_SIGNAL_WRITE_CHECK=DISABLE ./sc_top
+    $ SC_SIGNAL_WRITE_CHECK=DISABLE ./sc_top -s /dev/pts/34
 
 In a separate terminal window start GDB client and proceed as with normal
 remote GDB debug session
