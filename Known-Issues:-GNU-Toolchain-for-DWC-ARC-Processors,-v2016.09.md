@@ -1,3 +1,13 @@
+### 9000631432: Deja-gnu failures with options -flto and -fno-fat-lto-objects
+
+#### Description: 
+Some deja-gnu GCC tests fail for uClibc toolchain when using the combination of -flto and -fno-fat-lto-objects options. 
+
+#### Workaround: 
+Don't use -fno-flat-objects option when compiling with FTO.
+ 
+***
+
 ### 9000658992: GDB for Linux complains about missing SO symbols with sysroot set
 
 #### Description: 
