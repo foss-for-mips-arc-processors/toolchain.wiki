@@ -19,3 +19,9 @@ There are no negative effects from these messages and debugging works fine.
 Start gdbserver with full path to target program, for example `gdbserver :10000 /usr/bin/hello`.  
 
 ***
+
+In addition to internally found issues listed above, you can browse through community reports Issues reported on github: 
+- Toolchain Issues
+- GCC Issues
+- Binutils Issues
+- IDE Issues
