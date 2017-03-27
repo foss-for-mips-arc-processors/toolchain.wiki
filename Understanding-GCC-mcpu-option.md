@@ -25,14 +25,14 @@ ARC EM
 The following table summarize what options are set by each of the possible `-mcpu`
 values for ARC EM.
 
-  -mcpu=   | -mcode-density | -mnorm | -mswap | -mbarrel-shifter | -mdiv-rem | -mmpy-option  | -mfpu
------------|----------------|--------|--------|------------------|-----------|---------------|-------
-    em     |                |        |        |                  |           |     none      |
-    em4    |       Y        |        |        |                  |           |     none      |
-   arcem   |       Y        |        |        |        Y         |           |     wlh1      |
- em4_dmips |       Y        |   Y    |   Y    |        Y         |     Y     |     wlh1      |
- em4_fpus  |       Y        |   Y    |   Y    |        Y         |     Y     |     wlh1      | fpus
- em4_fpuda |       Y        |   Y    |   Y    |        Y         |     Y     |     wlh1      | fpuda
+|  -mcpu=   | -mcode-density | -mnorm | -mswap | -mbarrel-shifter | -mdiv-rem | -mmpy-option  | -mfpu
+|-----------|----------------|--------|--------|------------------|-----------|---------------|-------
+|    em     |                |        |        |                  |           |     none      |
+|    em4    |       Y        |        |        |                  |           |     none      |
+|   arcem   |       Y        |        |        |        Y         |           |     wlh1      |
+| em4_dmips |       Y        |   Y    |   Y    |        Y         |     Y     |     wlh1      |
+| em4_fpus  |       Y        |   Y    |   Y    |        Y         |     Y     |     wlh1      | fpus
+| em4_fpuda |       Y        |   Y    |   Y    |        Y         |     Y     |     wlh1      | fpuda
 
 The above `-mcpu` values correspond to specific ARC EM Processor templates presented 
 in the ARChitect tool. It should be noted however that some ARC features are not currently
@@ -73,13 +73,13 @@ ARC HS
 The following table summarize what options are set by each of the possible `-mcpu`
 values for ARC HS.
 
-   -mcpu=   | -mdiv-rem | -matomic | -mll64  | -mmpy-option  | -mfpu 
-------------|-----------|----------|---------|---------------|-------
-     hs     |           |    Y     |         |      none     |
-    hs34    |           |    Y     |         |      mpy      |
-   archs    |     Y     |    Y     |    Y    |      mpy      |
-    hs38    |     Y     |    Y     |    Y    |   plus_qmacw  |
- hs38_linux |     Y     |    Y     |    Y    |   plus_qmacw  | fpud_all
+|   -mcpu=   | -mdiv-rem | -matomic | -mll64  | -mmpy-option  | -mfpu 
+|------------|-----------|----------|---------|---------------|-------
+|     hs     |           |    Y     |         |      none     |
+|    hs34    |           |    Y     |         |      mpy      |
+|   archs    |     Y     |    Y     |    Y    |      mpy      |
+|    hs38    |     Y     |    Y     |    Y    |   plus_qmacw  |
+| hs38_linux |     Y     |    Y     |    Y    |   plus_qmacw  | fpud_all
 
 The above `-mcpu` values correspond to specific ARC HS Processor templates presented 
 in the ARChitect tool. It should be noted however that some ARC features are not currently
@@ -108,16 +108,16 @@ ARC 600 and ARC 700
 The following table summarize what options are set by each of the possible `-mcpu`
 values for ARC 600 and ARC 700.
 
-      -mcpu      | -mnorm | -mswap | -mbarrel-shifter | multiplier
------------------|--------|--------|------------------|------------
-     arc700      |    Y   |   Y    |        Y         |   -mmpy
-     arc600      |        |        |        Y         |
-   arc600_norm   |    Y   |        |        Y         |
-  arc600_mul64   |    Y   |        |        Y         |  -mmul64
- arc600_mul32x16 |    Y   |        |        Y         | -mmul32x16
-     arc601      |        |        |                  |
-   arc601_norm   |    Y   |        |                  |
-  arc601_mul64   |    Y   |        |                  |  -mmul64
- arc601_mul32x16 |    Y   |        |                  | -mmul32x16
+|      -mcpu      | -mnorm | -mswap | -mbarrel-shifter | multiplier
+|-----------------|--------|--------|------------------|------------
+|     arc700      |    Y   |   Y    |        Y         |   -mmpy
+|     arc600      |        |        |        Y         |
+|   arc600_norm   |    Y   |        |        Y         |
+|  arc600_mul64   |    Y   |        |        Y         |  -mmul64
+| arc600_mul32x16 |    Y   |        |        Y         | -mmul32x16
+|     arc601      |        |        |                  |
+|   arc601_norm   |    Y   |        |                  |
+|  arc601_mul64   |    Y   |        |                  |  -mmul64
+| arc601_mul32x16 |    Y   |        |                  | -mmul32x16
 
 
