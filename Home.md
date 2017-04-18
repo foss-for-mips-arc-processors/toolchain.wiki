@@ -21,7 +21,7 @@ Compiler-specific topics
 
 * [Support for ARC custom extensions](/foss-for-synopsys-dwc-arc-processors/gcc/wiki/GCC-support-for-ARC-custom-extensions)
 * [Impact of 64-bit integral operation on GCC toolchain](/foss-for-synopsys-dwc-arc-processors/gcc/wiki/64_bit_operations)
-* [Understanding compiler options](/foss-for-synopsys-dwc-arc-processors/gcc/wiki/compiler_options)
+* [Understanding compiler options](/foss-for-synopsys-dwc-arc-processors/gcc/wiki/Understanding-compiler-options)
 
 
 User Guides for Debugging
