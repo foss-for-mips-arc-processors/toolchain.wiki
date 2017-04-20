@@ -1,3 +1,7 @@
+> Please see our [documentation
+> site](https://foss-for-synopsys-dwc-arc-processors.github.io/toolchain/linux/debugging.html)
+> for the latest version of this page.
+
 This article describes how to debug user-space applications on the Linux on ARC.
 
 

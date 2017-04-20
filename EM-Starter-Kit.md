@@ -1,3 +1,7 @@
+> Please see our [documentation
+> site](https://foss-for-synopsys-dwc-arc-processors.github.io/toolchain/baremetal/em-starter-kit.html)
+> for the latest version of this page.
+
 This document describes how to use GNU tools for ARC with EM Starter Kit.
 
 

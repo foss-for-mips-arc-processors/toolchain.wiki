@@ -1,3 +1,7 @@
+> Please see our [documentation
+> site](https://foss-for-synopsys-dwc-arc-processors.github.io/toolchain/baremetal/openocd-axs.html)
+> for the latest version of this page.
+
 To debug applications on the AXS10x software development platforms you can use
 OpenOCD. Please consult with [OpenOCD
 readme](https://github.com/foss-for-synopsys-dwc-arc-processors/openocd/blob/arc-0.9-dev-2016.03/doc/README.ARC)

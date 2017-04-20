@@ -1,3 +1,7 @@
+> Please see our [documentation
+> site](https://foss-for-synopsys-dwc-arc-processors.github.io/toolchain/other/dejagnu.html)
+> for the latest version of this page.
+
 This article describes how to run testsuites of GNU projects for ARC. This
 article covers only baremetal toolchain. Tests can be run on different
 platforms - simulators or hardware platforms; this document covers only free

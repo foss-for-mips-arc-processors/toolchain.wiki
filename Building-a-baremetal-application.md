@@ -1,3 +1,7 @@
+> Please see our [documentation
+> site](https://foss-for-synopsys-dwc-arc-processors.github.io/toolchain/baremetal/hostlink.html)
+> for the latest version of this page.
+
 Newlib project is split into two parts: newlib and libgloss. Newlib implements
 system-agnostic function, like string formatting used in `vprintf()` or in math
 library, while libgloss implements system-specific functions, like `_read()` or

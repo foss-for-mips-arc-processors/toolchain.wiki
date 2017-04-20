@@ -1,3 +1,7 @@
+> Please see our [documentation
+> site](https://foss-for-synopsys-dwc-arc-processors.github.io/toolchain/baremetal/ashling-axs.html)
+> for the latest version of this page.
+
 > Note: the Ashling GDB Server software for ARC is implemented by Ashling and
 > delivered as part of the Ashling Opella-XD probe for ARC processors product.
 > This guide aims to provide all necessary information to successfully debug

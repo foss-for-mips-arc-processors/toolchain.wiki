@@ -1,3 +1,7 @@
+> Please see our [documentation
+> site](https://foss-for-synopsys-dwc-arc-processors.github.io/toolchain)
+> for the latest version of this page.
+
 Welcome to the GNU Toolchain for DesignWare ARC Processors wiki. This site
 provides useful User Guides and various how-to instructions for the GNU
 toolchain.

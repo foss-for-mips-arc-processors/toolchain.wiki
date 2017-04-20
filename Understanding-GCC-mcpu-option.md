@@ -1,3 +1,7 @@
+> Please see our [documentation
+> site](https://foss-for-synopsys-dwc-arc-processors.github.io/toolchain/baremetal/gcc-mcpu.html)
+> for the latest version of this page.
+
 The GCC option `-mcpu=` for ARC does not only designate the ARC CPU family (ARC
 EM, HS, 600 or 700), but also enables the corresponding set of optional
 instructions defined for the selected configuration. Therefore a particular

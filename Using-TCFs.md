@@ -1,3 +1,7 @@
+> Please see our [documentation
+> site](https://foss-for-synopsys-dwc-arc-processors.github.io/toolchain/baremetal/tcf.html)
+> for the latest version of this page.
+
 General description
 -------------------
 

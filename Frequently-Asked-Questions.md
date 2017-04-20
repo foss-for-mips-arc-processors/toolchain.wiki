@@ -1,3 +1,7 @@
+> Please see our [documentation
+> site](https://foss-for-synopsys-dwc-arc-processors.github.io/toolchain/faq.html)
+> for the latest version of this page.
+
 - **Q: How to change heap and stack size in baremetal applications?**
 
   A: To change size of heap in baremetal applications the following option should

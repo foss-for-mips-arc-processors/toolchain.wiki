@@ -1,3 +1,7 @@
+> Please see our [documentation
+> site](https://foss-for-synopsys-dwc-arc-processors.github.io/toolchain/linux/kernel-build.html)
+> for the latest version of this page.
+
 This document describes how to build Linux kernel image from the perspective
 of toolchain developer. This document doesn't aim to replace more complete and
 thorough Linux-focused user guides and how to so. This document answers the
