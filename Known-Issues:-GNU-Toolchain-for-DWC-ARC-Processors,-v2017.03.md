@@ -1,12 +1,3 @@
-### 9001123869: Debugging using Ashling Opella XD not working from GNU IDE on Windows
-
-#### Description: 
-Debugging using Ashling Opella-XD Probe is not working when used from the GNU IDE on  Windows hosts.   This is seen intermittently on various development platforms and seems to be timing related
-
-#### Workaround: 
-If you need to use Ashling Probe we recommend debugging from the command line. 
- 
-***
 
 ### 9000631432: Deja-gnu failures with options -flto and -fno-fat-lto-objects
 
