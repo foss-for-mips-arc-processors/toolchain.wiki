@@ -84,6 +84,8 @@ values for ARC HS.
 |   archs    |     Y     |    Y     |    Y    |      mpy      |
 |    hs38    |     Y     |    Y     |    Y    |   plus_qmacw  |
 | hs38_linux |     Y     |    Y     |    Y    |   plus_qmacw  | fpud_all
+|    hs4x    |     Y     |    Y     |    Y    |   plus_qmacw  |
+|   hs4xd    |     Y     |    Y     |    Y    |   plus_qmacw  |
 
 The above `-mcpu` values correspond to specific ARC HS Processor templates presented 
 in the ARChitect tool. It should be noted however that some ARC features are not currently
