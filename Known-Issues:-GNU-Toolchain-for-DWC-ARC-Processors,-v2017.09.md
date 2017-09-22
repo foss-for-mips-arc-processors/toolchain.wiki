@@ -22,7 +22,7 @@ Start gdbserver with full path to target program, for example `gdbserver :10000 
 ***
 
 
-###In addition to internally found issues listed above, you can browse through community reported Issues against various components: 
+### In addition to internally found issues listed above, you can browse through community reported Issues against various components: 
 - Toolchain [Issues](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/issues)
 - GCC [Issues](https://github.com/foss-for-synopsys-dwc-arc-processors/gcc/issues)
 - Binutils & GDB [Issues](https://github.com/foss-for-synopsys-dwc-arc-processors/binutils-gdb/issues)
