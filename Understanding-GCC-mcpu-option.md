@@ -106,6 +106,9 @@ updated as support for more options get added to the GNU toolchain.
 * `-mcpu=hs38_linux` is a fully featured ARC HS with additional support for 
   double-precision FPU. It corresponds to the following ARC HS templates in ARChitect:
   hs38_slc_full.
+* `-mcpu=hs4x` is like `hs38` but employs a different scheduler to take advantage of the 
+   delayed multiplier unit, and double integer pipes.
+* `-mcpu=hs4xd` is like `hs4x` with a tuned scheduler for this cpu.
 
 
 ARC 600 and ARC 700
