@@ -15,9 +15,9 @@ Prerequisites
 Software:
 
 * libSDL development package needs to be installed
-* [SystemC 2.3.1](http://www.accellera.org/downloads/standards/systemc)
-* [SCML 2.3.3](http://www.synopsys.com/cgi-bin/slcw/kits/reg.cgi)
-* nSIM 2013.06 or later
+* [SystemC 2.3.2](http://www.accellera.org/downloads/standards/systemc)
+* [SCML 2.4.1](http://www.synopsys.com/cgi-bin/slcw/kits/reg.cgi)
+* nSIM 2013.06 (the newer the better)
 
 Environment:
 
@@ -44,9 +44,9 @@ below.
 
 Build and install SystemC:
 
-    $ tar xzf systemc-2.3.1.tgz
-    $ mkdir systemc-2.3.1/BUILD
-    $ pushd systemc-2.3.1/BUILD
+    $ tar xzf systemc-2.3.2.tar.gz
+    $ mkdir systemc-2.3.2/BUILD
+    $ pushd systemc-2.3.2/BUILD
     $ mkdir -p /path/to/systemc-install
     $ ../configure --prefix=/path/to/systemc-install
     $ make
@@ -55,15 +55,14 @@ Build and install SystemC:
 
 The same for SCML (use `make install`, `make` will not work):
 
-    $ tar xzf scml-2.3.1.tgz
-    $ mkdir scml-2.3.1/BUILD
-    $ pushd scml-2.3.1/BUILD
+    $ tar xzf scml-2.4.1-20170405.tgz
+    $ mkdir scml-2.4.1/BUILD
+    $ pushd scml-2.4.1/BUILD
     $ mkdir -p /path/to/scml-install
     $ ../configure --prefix=/path/to/scml-install \
       --with-systemc=/path/to/systemc-install CPPFLAGS='-fpermissive'
     $ make install
     $ popd
-
 
 Please note that **make install** command should be used for scml building and
 installation at once instead of separate execution of **make** and **make
@@ -80,6 +79,8 @@ In file included from ../../../src/scml2_testing/initiator_socket_proxy_base.cc:
 ../../../src/scml2_testing/../scml2_testing/initiator_socket_proxy_base.h:14:19: fatal error: scml2.h: No such file or directory
  #include <scml2.h>
 ```
+
+Now with SCML 2.4.1 it is possible to run `make` and `make install` separately which was not the case for say v2.3.3.
 
 Configure nSIM with your newly built libraries. In
 `$NSIM_HOME/systemc/scripts/config.sh` set `SYSTEMC_HOME` and `SCML_HOME` to
