@@ -8,6 +8,14 @@ There are no negative effects from these messages and debugging works fine.
 #### Workaround: 
 Start gdbserver with full path to target program, for example `gdbserver :10000 /usr/bin/hello`.  
 
+### 9001341752- GNU IDE – Build failed when the project name has a space
+
+#### Description: 
+When using the IDE, building a project will fail if there is a white space in the project name anywhere.
+
+#### Workaround: 
+Please make sure there are no spaces in the path and project name.  
+
 ***
 
 ### In addition to internally found issues listed above, you can browse through community reported Issues against various components: 
