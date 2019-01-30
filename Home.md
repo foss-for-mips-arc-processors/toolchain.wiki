@@ -12,6 +12,7 @@ page](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases
 
 General Topics
 --------------
+
 * [ARCv2 ELF ABI Specification[(ARCv2-ELF-ABI-Specification)
 * [Understanding GCC -mcpu option values](Understanding-GCC-mcpu-option)
 * [Building a baremetal application](Building-a-baremetal-application)
